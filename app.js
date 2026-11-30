@@ -1296,6 +1296,9 @@ ${t} #nf-wall{background:var(--bg)!important}
 ${t} .card,${t} .item,${t} .vcard,${t} .set-tile,${t} .kpi,${t} .nfw,${t} .tcard,${t} .col,${t} .lhcard{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 ${t} .topbar,${t}.apple-blur .topbar,${t} .tabbar,${t}.apple-blur .tabbar,${t} .side,${t}.apple-blur .side{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 ${t} .topbar,${t}.apple-blur .topbar{background:var(--bg)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+/* v11.271: the side menu was still the v8.37b glass on an accent + gold glow («ليه ده بنفس الألوان القديمة») — flat like the rest */
+${t} #side.side.nfsm{background:var(--side-bg)!important;background-image:none!important;border-inline-start:1px solid var(--line)!important}
+${t} #side.side.nfsm>.brand,${t} #side.side.nfsm>.userchip,${t} #side.side.nfsm>.nftogs>*,${t} #side.side.nfsm.nfsm-open>.acct,${t} #side.side.nfsm.nfsm-open>.acmenu{background:var(--surface-2)!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--line)!important;box-shadow:none!important}
 
 ${t} .topbar .tb-actions>*{border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:12px!important}
 ${t} .btn{box-shadow:none!important}
