@@ -21,6 +21,8 @@ public class GeofenceReceiver extends BroadcastReceiver {
         final List<Geofence> list = ev.getTriggeringGeofences();
         if (list == null || list.isEmpty()) return;
         final Context app = context.getApplicationContext();
+        // v11.298: arriving at the factory / site opens the work window's 10-minute place (a geofence event may start it)
+        if ("enter".equals(kind)) WorkPingService.startIfDue(app);
         final PendingResult pr = goAsync();
         new Thread(() -> {
             try {

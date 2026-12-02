@@ -9,5 +9,7 @@ public class GeoBootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         try { GeoStore.register(context.getApplicationContext()); } catch (Exception ignored) { }
+        // v11.298: the phone restarted inside the work window → the 10-minute place goes on
+        try { WorkPingService.startIfDue(context.getApplicationContext()); } catch (Exception ignored) { }
     }
 }

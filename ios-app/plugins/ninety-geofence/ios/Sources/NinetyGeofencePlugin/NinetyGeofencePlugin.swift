@@ -1,6 +1,7 @@
 // Ninety — native geofence (v8.14, brief claude/geofence-brief.md). iPhone: region monitoring (CLCircularRegion) — iOS relaunches the
 // app in the background on enter / exit even when it was closed; the event goes to the factory server (Edge geo-ping) with a device token.
 // JS: Capacitor.Plugins.NinetyGeofence.status() · .request() · .setup({ url, token, regions: [{ id, lat, lng, radius }] }) · .clear()
+// v11.24 .tripStart / .tripStop / .tripStatus · v11.298 .workStart({ url, token, plan }) / .workStop() / .workStatus()
 import Foundation
 import CoreLocation
 import UIKit
@@ -206,6 +207,140 @@ final class NinetyTripCore: NSObject, CLLocationManagerDelegate {
     }
 }
 
+// v11.298 — «اللوكيشن كل 10 دقايق» (owner 1 Dec 2026), the iPhone way: iOS does not let an app wake itself every 10 minutes, so the
+// phone sends its approximate place when it MOVES — leaving a 150 m circle around the last place, or the system's «significant change»
+// (cell towers, almost no battery) — plus whenever the app is opened. No GPS, no blue bar. Only inside the work window the server gave
+// (Edge geo-ping action «ping»; the answer carries the next window). Standing still = no new point (the last place stays true).
+final class NinetyWorkCore: NSObject, CLLocationManagerDelegate {
+    static let shared = NinetyWorkCore()
+    let manager = CLLocationManager()
+    private let ud = UserDefaults.standard
+    private var buf: [[String: Any]] = []
+    private var sending = false
+    private let fmt: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return f
+    }()
+    static let hereId = "nfw.here"
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        manager.allowsBackgroundLocationUpdates = false
+        if let a = ud.array(forKey: "nf.work.buf") as? [[String: Any]] { buf = a }
+    }
+
+    var enabled: Bool { ud.string(forKey: "nf.work.token") != nil && !ud.bool(forKey: "nf.work.off") }
+    private func ms(_ k: String) -> Double { ud.double(forKey: k) }
+
+    /// inside the window the server gave last; a stale plan (another day) → a local guess 08:45–21:00 until the server answers
+    func inWindow() -> Bool {
+        guard enabled else { return false }
+        let now = Date().timeIntervalSince1970 * 1000
+        let from = ms("nf.work.from"), until = ms("nf.work.until"), next = ms("nf.work.next")
+        if until > 0 && now < until && now >= from - 15 * 60_000 { return true }
+        if next > now { return false }
+        let c = Calendar.current.dateComponents([.hour, .minute], from: Date())
+        let m = (c.hour ?? 0) * 60 + (c.minute ?? 0)
+        return m >= 8 * 60 + 45 && m < 21 * 60
+    }
+
+    func savePlan(_ p: [String: Any]?) {
+        guard let p = p else { return }
+        let num: (String) -> Double = { k in (p[k] as? NSNumber)?.doubleValue ?? 0 }
+        ud.set(num("from"), forKey: "nf.work.from"); ud.set(num("until"), forKey: "nf.work.until"); ud.set(num("next"), forKey: "nf.work.next")
+    }
+
+    func start(url: String, token: String, plan: [String: Any]?) {
+        ud.set(url, forKey: "nf.work.url"); ud.set(token, forKey: "nf.work.token"); ud.set(false, forKey: "nf.work.off")
+        savePlan(plan)
+        resume()
+        if inWindow() && manager.authorizationStatus == .authorizedAlways { manager.requestLocation() }
+    }
+
+    /// at launch (also a background relaunch by iOS for a significant change / leaving the circle)
+    func resume() {
+        guard enabled, manager.authorizationStatus == .authorizedAlways,
+              CLLocationManager.significantLocationChangeMonitoringAvailable() else { return }
+        manager.startMonitoringSignificantLocationChanges()
+    }
+
+    func stop() {
+        manager.stopMonitoringSignificantLocationChanges()
+        for r in manager.monitoredRegions where r.identifier == NinetyWorkCore.hereId { manager.stopMonitoring(for: r) }
+        ud.set(true, forKey: "nf.work.off"); buf = []; ud.removeObject(forKey: "nf.work.buf")
+    }
+
+    private func setHere(_ l: CLLocation) {
+        guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) else { return }
+        for r in manager.monitoredRegions where r.identifier == NinetyWorkCore.hereId { manager.stopMonitoring(for: r) }
+        let reg = CLCircularRegion(center: l.coordinate, radius: max(150, min(l.horizontalAccuracy, 400)), identifier: NinetyWorkCore.hereId)
+        reg.notifyOnEntry = false; reg.notifyOnExit = true
+        manager.startMonitoring(for: reg)
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard enabled, let l = locations.last, l.horizontalAccuracy >= 0 else { return }
+        setHere(l)
+        guard inWindow() else { return }
+        let last = ud.double(forKey: "nf.work.lastAt")
+        let now = Date().timeIntervalSince1970
+        if now - last < 240 && !ud.bool(forKey: "nf.work.force") { return }
+        ud.set(false, forKey: "nf.work.force"); ud.set(now, forKey: "nf.work.lastAt")
+        buf.append([
+            "lat": (l.coordinate.latitude * 1e5).rounded() / 1e5,
+            "lng": (l.coordinate.longitude * 1e5).rounded() / 1e5,
+            "at": fmt.string(from: abs(l.timestamp.timeIntervalSinceNow) < 900 ? l.timestamp : Date()),
+            "acc": Int(l.horizontalAccuracy.rounded()),
+            "src": "i"
+        ])
+        if buf.count > 200 { buf = Array(buf.suffix(200)) }
+        ud.set(buf, forKey: "nf.work.buf")
+        flush()
+    }
+
+    func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
+        guard region.identifier == NinetyWorkCore.hereId, enabled else { return }
+        ud.set(true, forKey: "nf.work.force")
+        manager.requestLocation()
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        if manager.authorizationStatus == .authorizedAlways { resume() }
+    }
+
+    func flush() {
+        guard !sending, !buf.isEmpty,
+              let u = ud.string(forKey: "nf.work.url"), let t = ud.string(forKey: "nf.work.token"),
+              let target = URL(string: u) else { return }
+        let batch = buf
+        sending = true
+        var bg: UIBackgroundTaskIdentifier = .invalid
+        bg = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(bg); bg = .invalid }
+        var req = URLRequest(url: target, timeoutInterval: 20)
+        req.httpMethod = "POST"; req.setValue("application/json", forHTTPHeaderField: "content-type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["action": "ping", "token": t, "pts": batch, "plat": "ios"])
+        URLSession.shared.dataTask(with: req) { data, resp, _ in
+            DispatchQueue.main.async {
+                self.sending = false
+                let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+                if code == 200 {
+                    self.buf = Array(self.buf.dropFirst(min(batch.count, self.buf.count)))
+                    self.ud.set(self.buf, forKey: "nf.work.buf")
+                    if let d = data, let j = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] { self.savePlan(j["plan"] as? [String: Any]) }
+                } else if code == 403 {
+                    self.stop()
+                }
+                if bg != .invalid { UIApplication.shared.endBackgroundTask(bg); bg = .invalid }
+            }
+        }.resume()
+    }
+}
+
 @objc(NinetyGeofencePlugin)
 public class NinetyGeofencePlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "NinetyGeofencePlugin"
@@ -217,13 +352,16 @@ public class NinetyGeofencePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "tripStart", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "tripStop", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "tripStatus", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "tripStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "workStart", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "workStop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "workStatus", returnType: CAPPluginReturnPromise)
     ]
 
     override public func load() {
         // the shared core owns the CLLocationManager delegate from launch, so a background relaunch on a region event is handled
         _ = NinetyGeoCore.shared
-        DispatchQueue.main.async { NinetyTripCore.shared.resumeIfNeeded() }
+        DispatchQueue.main.async { NinetyTripCore.shared.resumeIfNeeded(); NinetyWorkCore.shared.resume() }
     }
 
     private func st() -> [String: Any] {
@@ -284,6 +422,28 @@ public class NinetyGeofencePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func clear(_ call: CAPPluginCall) {
-        DispatchQueue.main.async { NinetyGeoCore.shared.clear(); call.resolve(self.st()) }
+        DispatchQueue.main.async { NinetyWorkCore.shared.stop(); NinetyGeoCore.shared.clear(); call.resolve(self.st()) }
+    }
+
+    // v11.298 — the 10-minute place in the work window (NinetyWorkCore)
+    @objc func workStart(_ call: CAPPluginCall) {
+        guard let url = call.getString("url"), let token = call.getString("token") else { call.reject("url / token missing"); return }
+        let plan = call.options["plan"] as? [String: Any]
+        DispatchQueue.main.async { NinetyWorkCore.shared.start(url: url, token: token, plan: plan); call.resolve(self.workSt()) }
+    }
+
+    @objc func workStop(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { NinetyWorkCore.shared.stop(); call.resolve(self.workSt()) }
+    }
+
+    @objc func workStatus(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { call.resolve(self.workSt()) }
+    }
+
+    private func workSt() -> [String: Any] {
+        let w = NinetyWorkCore.shared; let ud = UserDefaults.standard
+        return ["running": w.enabled && w.inWindow(), "enabled": w.enabled, "from": ud.double(forKey: "nf.work.from"), "until": ud.double(forKey: "nf.work.until"),
+                "next": ud.double(forKey: "nf.work.next"), "lastAt": ud.double(forKey: "nf.work.lastAt") * 1000,
+                "pending": (ud.array(forKey: "nf.work.buf") ?? []).count, "background": w.manager.authorizationStatus == .authorizedAlways, "platform": "ios"]
     }
 }

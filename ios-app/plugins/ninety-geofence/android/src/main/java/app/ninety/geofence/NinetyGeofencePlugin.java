@@ -121,8 +121,46 @@ public class NinetyGeofencePlugin extends Plugin {
         o.put("pending", n); o.put("platform", "android"); call.resolve(o);
     }
 
+    /* v11.298 — «اللوكيشن كل 10 دقايق» in the work window (WorkPingService). plan = { on, from, until, next } (ms) from the server. */
+    @PluginMethod
+    public void workStart(PluginCall call) {
+        String url = call.getString("url"), token = call.getString("token");
+        if (url == null || token == null) { call.reject("url / token missing"); return; }
+        Context c = getContext();
+        WorkPingService.prefs(c).edit().putString("url", url).putString("token", token).putBoolean("off", false).apply();
+        JSObject plan = call.getObject("plan");
+        if (plan != null) WorkPingService.savePlan(c, plan);
+        if (WorkPingService.inWindow(c)) WorkPingService.startIfDue(c); else if (WorkPingService.running) WorkPingService.stop(c);
+        call.resolve(workSt());
+    }
+
+    @PluginMethod
+    public void workStop(PluginCall call) {
+        Context c = getContext();
+        WorkPingService.prefs(c).edit().putBoolean("off", true).remove("pending").apply();
+        WorkPingService.stop(c);
+        call.resolve(workSt());
+    }
+
+    @PluginMethod
+    public void workStatus(PluginCall call) { call.resolve(workSt()); }
+
+    private JSObject workSt() {
+        android.content.SharedPreferences p = WorkPingService.prefs(getContext());
+        JSObject o = new JSObject();
+        o.put("running", WorkPingService.running);
+        o.put("enabled", p.getString("token", null) != null && !p.getBoolean("off", false));
+        o.put("from", p.getLong("from", 0L)); o.put("until", p.getLong("until", 0L)); o.put("next", p.getLong("next", 0L));
+        o.put("lastAt", p.getLong("lastAt", 0L)); o.put("sentAt", p.getLong("sentAt", 0L));
+        int n = 0; try { n = new org.json.JSONArray(p.getString("pending", "[]")).length(); } catch (Exception ignored) { }
+        o.put("pending", n); o.put("background", GeoStore.hasBackground(getContext())); o.put("platform", "android");
+        return o;
+    }
+
     @PluginMethod
     public void clear(PluginCall call) {
+        WorkPingService.prefs(getContext()).edit().putBoolean("off", true).remove("pending").apply();
+        WorkPingService.stop(getContext());
         GeoStore.clear(getContext());
         call.resolve(st());
     }

@@ -10,7 +10,8 @@ d.update({
     'NSPhotoLibraryUsageDescription': 'Ninety lets you attach photos from your library to tasks and requests.',
     'NSPhotoLibraryAddUsageDescription': 'Ninety saves files you export (reports, PDFs) to your photo library.',
     'NSLocationWhenInUseUsageDescription': 'Ninety checks your location when you punch in or out, confirm arrival at an errand, and records the route of a delivery trip you started.',
-    'NSLocationAlwaysAndWhenInUseUsageDescription': 'During a delivery trip you started, Ninety keeps recording the route while the phone is locked, so the fleet manager sees the truck live. Ninety can also send you a friendly reminder to punch in or out when you start or finish your day at work.',
+    # v11.298: the work-hours place (9 AM – 9 PM, later only on an installation / overtime task) is named here too
+    'NSLocationAlwaysAndWhenInUseUsageDescription': 'During work hours (9 AM to 9 PM, and later only on an installation or overtime task) Ninety records your approximate location when you move, to confirm attendance and overtime; it is kept 7 days. During a delivery trip you started, Ninety records the route while the phone is locked, so the fleet manager sees the truck live. Ninety can also remind you to punch in or out.',
     'NSMicrophoneUsageDescription': 'Ninety uses the microphone for team calls and voice notes.',
     'NSFaceIDUsageDescription': 'Ninety uses Face ID to confirm it is you when you punch in.',
     'NFCReaderUsageDescription': 'Ninety reads the office door NFC sticker to open the door.',
