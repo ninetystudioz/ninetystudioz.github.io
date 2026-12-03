@@ -90,7 +90,10 @@ public final class GeoStore {
         }
     }
 
-    /** POST {action:'event', token, ev, region} to the factory server (Edge geo-ping). Runs off the main thread. */
+    /**
+     * POST {action:'event', token, ev, region} to the factory server (Edge geo-ping). Runs off the main thread.
+     * v12.5: when the answer names the trip this person is driving now ({ trip: { id } }), the trip recorder starts (app closed).
+     */
     static void send(Context c, String ev, String region) {
         String url = prefs(c).getString("url", null), token = prefs(c).getString("token", null);
         if (url == null || token == null) return;
@@ -102,7 +105,18 @@ public final class GeoStore {
             con.setRequestMethod("POST"); con.setConnectTimeout(15000); con.setReadTimeout(15000); con.setDoOutput(true);
             con.setRequestProperty("content-type", "application/json");
             try (OutputStream os = con.getOutputStream()) { os.write(b.toString().getBytes(StandardCharsets.UTF_8)); }
-            con.getResponseCode();
+            if (con.getResponseCode() == 200) {
+                String body = "";
+                try (java.io.InputStream is = con.getInputStream(); java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream()) {
+                    byte[] buf = new byte[2048]; int n;
+                    while ((n = is.read(buf)) > 0) bo.write(buf, 0, n);
+                    body = bo.toString("UTF-8");
+                } catch (Exception ignored) { }
+                try {
+                    JSONObject trip = new JSONObject(body).optJSONObject("trip");
+                    if (trip != null) TripTrackService.startFor(c, url, token, trip.optString("id", ""));
+                } catch (Exception ignored) { }
+            }
         } catch (Exception ignored) {
         } finally {
             if (con != null) con.disconnect();

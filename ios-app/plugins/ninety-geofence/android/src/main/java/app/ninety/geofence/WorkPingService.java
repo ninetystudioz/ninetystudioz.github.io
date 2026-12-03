@@ -316,8 +316,12 @@ public class WorkPingService extends Service {
                     p.edit().putString("pending", pending.toString()).putLong("sentAt", System.currentTimeMillis()).apply();
                 }
                 try {
-                    JSONObject plan = new JSONObject(body).optJSONObject("plan");
+                    JSONObject root = new JSONObject(body);
+                    JSONObject plan = root.optJSONObject("plan");
                     if (plan != null) { savePlan(this, plan); stop = !plan.optBoolean("on", false); }
+                    /* v12.5: the server names the trip this driver is on → the trip recorder starts by itself (app closed) */
+                    JSONObject trip = root.optJSONObject("trip");
+                    if (trip != null) TripTrackService.startFor(getApplicationContext(), url, token, trip.optString("id", ""));
                 } catch (Exception ignored) { }
             } else if (code == 403) {
                 p.edit().putBoolean("off", true).remove("pending").apply();
