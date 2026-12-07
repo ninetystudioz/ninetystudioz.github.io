@@ -91,6 +91,7 @@ button{font:inherit;cursor:pointer}
 .ch h3{font-size:22px;margin:6px 0 0;line-height:1.25;font-weight:300;color:var(--ink);overflow-wrap:anywhere}
 .chip,.st{font-size:12px;font-weight:500;padding:5px 10px;border-radius:0;white-space:nowrap;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
 .chip.done,.st.done{background:var(--green);border-color:var(--green);color:#fff}
+.chip.hold,.st.hold{background:#fbf3e2;border-color:#e3c98a;color:#7a5a12}
 .chip.part,.st.part{background:var(--cream);border-color:var(--line);color:var(--green)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 4px;font-size:13px;color:var(--text-2)}
 .meta b{font-weight:500;color:var(--ink)}
@@ -305,7 +306,7 @@ body.staff [data-act="out"]{display:none}
       sub: 'موقف توريد lōf لكل مقاول: الكميات المتعاقد عليها، اللي اتورّد، المتبقي، وموعد التسليم المتفق عليه.',
       upd: 'آخر تحديث', contracts: 'تعاقدات', pieces: 'إجمالي القطع', delivered: 'تم توريده', left: 'المتبقي', of: 'من',
       secT: 'المقاولون', secS: 'حسب أمر التوريد / العقد', one: 'عقد واحد', many: 'عقود', ctrs: 'مقاولين', allc: 'رجوع لكل المقاولين', po: 'أمر توريد', contract: 'عقد', dated: 'بتاريخ', due: 'موعد التسليم', lastDel: 'آخر توريد',
-      st: { done: 'تم التوريد بالكامل', part: 'توريد جزئي', work: 'قيد التصنيع' }, nowSt: 'الموقف الحالي', back: '↩ السيستم',
+      st: { done: 'تم التوريد بالكامل', part: 'توريد جزئي', work: 'قيد التصنيع', hold: 'متوقف مؤقتًا' }, holdT: 'متوقف مؤقتًا', nowSt: 'الموقف الحالي', back: '↩ السيستم',
       item: 'البند', qty: 'المتعاقد', got: 'تم', rem: 'المتبقي', dels: 'أذون التسليم', prior: 'توريد سابق (قبل التسجيل على النظام)', conf: 'توريد مؤكَّد', none: 'لم يتم توريد أي كميات بعد.', dn: 'إذن',
       foot: 'البيانات مأخوذة مباشرة من نظام مصنع lōf وتتحدّث تلقائياً. الكميات فقط — بدون أسعار.', repEy: 'Site Furniture — حالة التوريدات', repT: 'حالة توريدات المقاولين', repSum: 'ملخص التعاقدات', repDet: 'تفاصيل التعاقدات', contractor: 'المقاول', project: 'المشروع (حسب المستند)', ref: 'المرجع', prog: 'التقدّم', status: 'الحالة', asOf: 'بتاريخ', page: 'صفحة', repFoot: 'lōf outdoor furniture — كميات فقط، بدون أسعار', coverSub: 'موقف توريد الفرش الخارجي لكل مقاول: الكميات المتعاقد عليها، ما تم توريده بأذون تسليم موقّعة، المتبقي، وموعد التسليم.', allDone: 'اكتمل', pct: '٪'
     },
@@ -317,7 +318,7 @@ body.staff [data-act="out"]{display:none}
       sub: 'lōf supply position per contractor: contracted quantities, what was delivered, what is left and the agreed delivery date.',
       upd: 'Last updated', contracts: 'Contracts', pieces: 'Total pieces', delivered: 'Delivered', left: 'Remaining', of: 'of',
       secT: 'Contractors', secS: 'by purchase order / contract', one: '1 contract', many: 'contracts', ctrs: 'contractors', allc: '← All contractors', po: 'PO', contract: 'Contract', dated: 'dated', due: 'Delivery date', lastDel: 'Last delivery',
-      st: { done: 'Fully delivered', part: 'Partly delivered', work: 'In production' }, nowSt: 'Current status', back: '↩ System',
+      st: { done: 'Fully delivered', part: 'Partly delivered', work: 'In production', hold: 'On hold' }, holdT: 'On hold', nowSt: 'Current status', back: '↩ System',
       item: 'Item', qty: 'Contracted', got: 'Delivered', rem: 'Left', dels: 'Delivery notes', prior: 'Earlier delivery (before system records)', conf: 'Confirmed delivery', none: 'Nothing delivered yet.', dn: 'Note',
       foot: 'Data comes straight from the lōf factory system and updates automatically. Quantities only — no prices.', repEy: 'Site Furniture — supply status', repT: 'Contractors\' supply status', repSum: 'Contracts summary', repDet: 'Contract details', contractor: 'Contractor', project: 'Project (as on the document)', ref: 'Reference', prog: 'Progress', status: 'Status', asOf: 'As of', page: 'Page', repFoot: 'lōf outdoor furniture — quantities only, no prices', coverSub: 'Site furniture supply position per contractor: contracted quantities, what was delivered on signed delivery notes, what is left and the delivery date.', allDone: 'complete', pct: '%'
     }
@@ -383,14 +384,16 @@ body.staff [data-act="out"]{display:none}
     try { report(); } catch (e) { /* the print report is extra */ }
   }
   var CUR = null;
+  var SS = function (c) { return c.hold && c.state !== 'done' ? 'hold' : c.state; }; /* 7 Dec 2026: a contract on hold */
+  var DUE = function (c) { return c.hold ? T('holdT') : dt(c.due); };
   function kpi(l, v, cls) { return '<div class="kpi ' + (cls || '') + '"><div class="l">' + esc(l) + '</div><div class="v num">' + esc(v) + '</div></div>'; }
   function card(c) {
     var p = pct(c.done, c.qty);
     var h = '<article class="card"><div class="cl"><div class="ch"><div class="who"><div class="co">' + esc(L(c.contractor)) + '</div><h3>' + esc(L(c.name)) + '</h3></div>';
-    h += '<span class="chip ' + esc(c.state) + '">' + esc(T('st')[c.state] || '') + '</span></div>';
+    h += '<span class="chip ' + esc(SS(c)) + '">' + esc(T('st')[SS(c)] || '') + '</span></div>';
     h += '<div class="meta"><span><span class="k">' + esc(c.refKind === 'contract' ? T('contract') : T('po')) + '</span><b class="num">' + esc(R(c.ref)) + '</b></span>';
     if (c.refDate) h += '<span><span class="k">' + esc(T('dated')) + '</span><b class="num">' + esc(dt(c.refDate)) + '</b></span>';
-    if (c.state !== 'done' && c.due) h += '<span><span class="k">' + esc(T('due')) + '</span><b class="num">' + esc(dt(c.due)) + '</b></span>';
+    if (c.state !== 'done' && (c.due || c.hold)) h += '<span><span class="k">' + esc(T('due')) + '</span><b class="num">' + esc(DUE(c)) + '</b></span>';
     if (c.lastDel) h += '<span><span class="k">' + esc(T('lastDel')) + '</span><b class="num">' + esc(dt(c.lastDel)) + '</b></span>';
     h += '</div>';
     if (c.note && L(c.note)) h += '<div class="snote"><span class="k">' + esc(T('nowSt')) + '</span>' + esc(L(c.note)) + '</div>';
@@ -416,7 +419,7 @@ body.staff [data-act="out"]{display:none}
     /* summary */
     var rows = cs.map(function (c) { var p = pct(c.done, c.qty);
       return '<tr><td class="nm"><b>' + esc(L(c.contractor)) + '</b></td><td class="nm"><b>' + esc(L(c.name)) + '</b><span class="num">' + esc(R(c.ref)) + '</span></td><td class="c num">' + c.qty + '</td><td class="c num">' + c.done + '</td><td class="c num">' + (c.qty - c.done) + '</td>' +
-        '<td><div class="mb"><i><em style="width:' + p + '%"></em></i><span class="num">' + p + '%</span></div></td><td class="c num">' + (c.state === 'done' ? '—' : esc(dt(c.due))) + '</td><td><span class="st ' + esc(c.state) + '">' + esc(T('st')[c.state] || '') + '</span>' + (c.note && L(c.note) ? '<span class="rn">' + esc(L(c.note)) + '</span>' : '') + '</td></tr>'; }).join('');
+        '<td><div class="mb"><i><em style="width:' + p + '%"></em></i><span class="num">' + p + '%</span></div></td><td class="c num">' + (c.state === 'done' ? '—' : esc(DUE(c))) + '</td><td><span class="st ' + esc(SS(c)) + '">' + esc(T('st')[SS(c)] || '') + '</span>' + (c.note && L(c.note) ? '<span class="rn">' + esc(L(c.note)) + '</span>' : '') + '</td></tr>'; }).join('');
     pages.push('<section class="pg">' + head(T('repSum')) +
       '<div class="rk"><div><span>' + esc(T('contracts')) + '</span><b class="num">' + cs.length + '</b></div><div><span>' + esc(T('pieces')) + '</span><b class="num">' + q + '</b></div><div class="g"><span>' + esc(T('delivered')) + '</span><b class="num">' + g + '</b></div><div><span>' + esc(T('left')) + '</span><b class="num">' + (q - g) + '</b></div></div>' +
       '<table class="rt"><thead><tr><th>' + esc(T('contractor')) + '</th><th>' + esc(T('project')) + '</th><th class="c">' + esc(T('qty')) + '</th><th class="c">' + esc(T('got')) + '</th><th class="c">' + esc(T('rem')) + '</th><th>' + esc(T('prog')) + '</th><th class="c">' + esc(T('due')) + '</th><th>' + esc(T('status')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>@@FOOT@@</section>');
@@ -455,8 +458,8 @@ body.staff [data-act="out"]{display:none}
     var p = pct(c.done, c.qty);
     var h = '<div class="cc"><div class="co">' + esc(L(c.contractor)) + '</div><h3>' + esc(L(c.name)) + '</h3><div class="mt"><span><span class="k">' + esc(c.refKind === 'contract' ? T('contract') : T('po')) + '</span><b class="num">' + esc(R(c.ref)) + '</b></span>' +
       (c.refDate ? '<span><span class="k">' + esc(T('dated')) + '</span><b class="num">' + esc(dt(c.refDate)) + '</b></span>' : '') +
-      (c.state !== 'done' && c.due ? '<span><span class="k">' + esc(T('due')) + '</span><b class="num">' + esc(dt(c.due)) + '</b></span>' : '') +
-      '<span class="st ' + esc(c.state) + '">' + esc(T('st')[c.state] || '') + '</span></div>' +
+      (c.state !== 'done' && (c.due || c.hold) ? '<span><span class="k">' + esc(T('due')) + '</span><b class="num">' + esc(DUE(c)) + '</b></span>' : '') +
+      '<span class="st ' + esc(SS(c)) + '">' + esc(T('st')[SS(c)] || '') + '</span></div>' +
       '<div class="pr"><span>' + esc(T('delivered')) + ' <b class="num">' + c.done + '</b> ' + esc(T('of')) + ' <b class="num">' + c.qty + '</b></span><b class="num">' + p + '%</b></div><div class="bar"><em style="width:' + p + '%"></em></div>' + (c.note && L(c.note) ? '<div class="rn">' + esc(L(c.note)) + '</div>' : '');
     h += '<table><thead><tr><th>' + esc(T('item')) + '</th><th class="n">' + esc(T('qty')) + '</th><th class="n">' + esc(T('got')) + '</th><th class="n">' + esc(T('rem')) + '</th></tr></thead><tbody>' + (c.items || []).map(function (it) {
       return '<tr><td class="it">' + esc(lang === 'en' ? it.en : it.ar) + '</td><td class="n num">' + it.qty + '</td><td class="n num ' + (it.done ? 'ok' : 'zero') + '">' + it.done + '</td><td class="n num ' + (it.left ? 'left' : 'zero') + '">' + it.left + '</td></tr>'; }).join('') + '</tbody></table>';
