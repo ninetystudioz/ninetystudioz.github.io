@@ -309,6 +309,7 @@ body.staff [data-act="out"]{display:none}
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var L = function (o) { return o ? (lang === 'en' ? (o.en || o.ar || '') : (o.ar || o.en || '')) : ''; };
+  var R = function (r) { return r && typeof r === 'object' ? L(r) : String(r || ''); }; /* 7 Dec 2026: the contract reference can be {ar,en} */
   var dt = function (s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : '—'; };
   var stamp = function (iso) { try { return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)); } catch (e) { return String(iso || '').slice(0, 16); } };
   var pct = function (a, b) { return b > 0 ? Math.round(a * 100 / b) : 0; };
@@ -354,7 +355,7 @@ body.staff [data-act="out"]{display:none}
     var p = pct(c.done, c.qty);
     var h = '<article class="card"><div class="ch"><div class="who"><div class="co">' + esc(L(c.contractor)) + '</div><h3>' + esc(L(c.name)) + '</h3></div>';
     h += '<span class="chip ' + esc(c.state) + '">' + esc(T('st')[c.state] || '') + '</span></div>';
-    h += '<div class="meta"><span><span class="k">' + esc(c.refKind === 'contract' ? T('contract') : T('po')) + '</span><b class="num">' + esc(c.ref) + '</b></span>';
+    h += '<div class="meta"><span><span class="k">' + esc(c.refKind === 'contract' ? T('contract') : T('po')) + '</span><b class="num">' + esc(R(c.ref)) + '</b></span>';
     if (c.refDate) h += '<span><span class="k">' + esc(T('dated')) + '</span><b class="num">' + esc(dt(c.refDate)) + '</b></span>';
     if (c.state !== 'done' && c.due) h += '<span><span class="k">' + esc(T('due')) + '</span><b class="num">' + esc(dt(c.due)) + '</b></span>';
     if (c.lastDel) h += '<span><span class="k">' + esc(T('lastDel')) + '</span><b class="num">' + esc(dt(c.lastDel)) + '</b></span>';
@@ -366,16 +367,7 @@ body.staff [data-act="out"]{display:none}
       h += '<tr><td class="it">' + esc(lang === 'en' ? it.en : it.ar) + (it.code ? '<span class="code num">' + esc(it.code) + '</span>' : '') + '</td><td class="n num">' + it.qty + '</td><td class="n num ' + (it.done ? 'ok' : 'zero') + '">' + it.done + '</td><td class="n num ' + (it.left ? 'left' : 'zero') + '">' + it.left + '</td></tr>';
     });
     h += '</tbody></table>';
-    var ds = c.deliveries || [];
-    if (!ds.length) h += '<div class="empty">' + esc(T('none')) + '</div>';
-    else {
-      h += '<details><summary>' + esc(T('dels')) + ' (<span class="num">' + ds.length + '</span>)</summary><ul class="dl">';
-      ds.forEach(function (z) {
-        h += '<li><div class="h"><span>' + dlab(z) + '</span><span class="num">' + (z.date ? esc(dt(z.date)) : '') + '</span></div>';
-        h += '<div class="ln">' + z.lines.map(function (l) { return '<span class="num">' + l.qty + '</span> × ' + esc(lang === 'en' ? l.en : l.ar); }).join(' · ') + '</div></li>';
-      });
-      h += '</ul></details>';
-    }
+    /* 7 Dec 2026 (owner): the delivery notes are not shown to the client — contracted / delivered / left only */
     return h + '</article>';
   }
 
@@ -390,7 +382,7 @@ body.staff [data-act="out"]{display:none}
       '<div class="dt">' + esc(T('asOf')) + ' <span class="num">' + esc(day) + '</span></div></section>');
     /* summary */
     var rows = cs.map(function (c) { var p = pct(c.done, c.qty);
-      return '<tr><td class="nm"><b>' + esc(L(c.contractor)) + '</b></td><td class="nm"><b>' + esc(L(c.name)) + '</b><span class="num">' + esc(c.ref) + '</span></td><td class="c num">' + c.qty + '</td><td class="c num">' + c.done + '</td><td class="c num">' + (c.qty - c.done) + '</td>' +
+      return '<tr><td class="nm"><b>' + esc(L(c.contractor)) + '</b></td><td class="nm"><b>' + esc(L(c.name)) + '</b><span class="num">' + esc(R(c.ref)) + '</span></td><td class="c num">' + c.qty + '</td><td class="c num">' + c.done + '</td><td class="c num">' + (c.qty - c.done) + '</td>' +
         '<td><div class="mb"><i><em style="width:' + p + '%"></em></i><span class="num">' + p + '%</span></div></td><td class="c num">' + (c.state === 'done' ? '—' : esc(dt(c.due))) + '</td><td><span class="st ' + esc(c.state) + '">' + esc(T('st')[c.state] || '') + '</span>' + (c.note && L(c.note) ? '<span class="rn">' + esc(L(c.note)) + '</span>' : '') + '</td></tr>'; }).join('');
     pages.push('<section class="pg">' + head(T('repSum')) +
       '<div class="rk"><div><span>' + esc(T('contracts')) + '</span><b class="num">' + cs.length + '</b></div><div><span>' + esc(T('pieces')) + '</span><b class="num">' + q + '</b></div><div class="g"><span>' + esc(T('delivered')) + '</span><b class="num">' + g + '</b></div><div><span>' + esc(T('left')) + '</span><b class="num">' + (q - g) + '</b></div></div>' +
@@ -428,16 +420,13 @@ body.staff [data-act="out"]{display:none}
   function dlab(z) { return z.prior ? esc(T('prior')) : (!z.no || /^سابق/.test(z.no)) ? esc(T('conf')) : esc(T('dn')) + ' <span class="num">' + esc(z.no) + '</span>'; }
   function rcard(c) {
     var p = pct(c.done, c.qty);
-    var h = '<div class="cc"><div class="co">' + esc(L(c.contractor)) + '</div><h3>' + esc(L(c.name)) + '</h3><div class="mt"><span><span class="k">' + esc(c.refKind === 'contract' ? T('contract') : T('po')) + '</span><b class="num">' + esc(c.ref) + '</b></span>' +
+    var h = '<div class="cc"><div class="co">' + esc(L(c.contractor)) + '</div><h3>' + esc(L(c.name)) + '</h3><div class="mt"><span><span class="k">' + esc(c.refKind === 'contract' ? T('contract') : T('po')) + '</span><b class="num">' + esc(R(c.ref)) + '</b></span>' +
       (c.refDate ? '<span><span class="k">' + esc(T('dated')) + '</span><b class="num">' + esc(dt(c.refDate)) + '</b></span>' : '') +
       (c.state !== 'done' && c.due ? '<span><span class="k">' + esc(T('due')) + '</span><b class="num">' + esc(dt(c.due)) + '</b></span>' : '') +
       '<span class="st ' + esc(c.state) + '">' + esc(T('st')[c.state] || '') + '</span></div>' +
       '<div class="pr"><span>' + esc(T('delivered')) + ' <b class="num">' + c.done + '</b> ' + esc(T('of')) + ' <b class="num">' + c.qty + '</b></span><b class="num">' + p + '%</b></div><div class="bar"><em style="width:' + p + '%"></em></div>' + (c.note && L(c.note) ? '<div class="rn">' + esc(L(c.note)) + '</div>' : '');
     h += '<table><thead><tr><th>' + esc(T('item')) + '</th><th class="n">' + esc(T('qty')) + '</th><th class="n">' + esc(T('got')) + '</th><th class="n">' + esc(T('rem')) + '</th></tr></thead><tbody>' + (c.items || []).map(function (it) {
       return '<tr><td class="it">' + esc(lang === 'en' ? it.en : it.ar) + '</td><td class="n num">' + it.qty + '</td><td class="n num ' + (it.done ? 'ok' : 'zero') + '">' + it.done + '</td><td class="n num ' + (it.left ? 'left' : 'zero') + '">' + it.left + '</td></tr>'; }).join('') + '</tbody></table>';
-    var ds = c.deliveries || [];
-    h += '<div class="dls"><b>' + esc(T('dels')) + '</b>' + (ds.length ? ds.map(function (z) {
-      return '<div><span class="n">' + dlab(z) + (z.date ? ' · <span class="num">' + esc(dt(z.date)) + '</span>' : '') + '</span> — ' + z.lines.map(function (l) { return '<span class="num">' + l.qty + '</span> × ' + esc(lang === 'en' ? l.en : l.ar); }).join(' · ') + '</div>'; }).join('') : '<div>' + esc(T('none')) + '</div>') + '</div>';
     return h + '</div>';
   }
   var cairoDay = function (iso) { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso)); } catch (e) { return String(iso || '').slice(0, 10); } };
