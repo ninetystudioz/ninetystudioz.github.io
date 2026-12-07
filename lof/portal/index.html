@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer}
 [dir=rtl] .kick{text-transform:none}
 /* header */
 .bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line-2)}
-.bar .wrap{display:flex;align-items:center;gap:14px;height:76px}
+.bar .wrap{display:flex;align-items:center;gap:14px;height:76px;max-width:none} /* 7 Dec 2026: the logo sits in the corner */
 .bar .logo{height:44px;margin-top:2px}
 .bar .t{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:var(--ls);text-transform:uppercase;border-inline-start:1px solid var(--line);padding-inline-start:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 [dir=rtl] .bar .t{text-transform:none}
@@ -62,6 +62,25 @@ button{font:inherit;cursor:pointer}
 .sec span{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:var(--ls);text-transform:uppercase;white-space:nowrap}
 [dir=rtl] .sec span{text-transform:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* 7 Dec 2026 UI: a contractor with one contract gets the full width (details left, items right); the contractor name is the section title already */
+.card .ch .co{display:none}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ctr{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n ar" "m m" "p p" "b b";gap:10px 12px;background:var(--white);border:1px solid var(--line);padding:22px 24px;min-height:44px;position:relative;transition:border-color .25s var(--ease-io)}
+.ctr:hover,.ctr:focus-visible{border-color:var(--green)}.ctr:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctr .cn{grid-area:n;font-size:clamp(20px,1.9vw,26px);font-weight:300;color:var(--green);line-height:1.2}
+.ctr .ar{grid-area:ar;font-size:22px;color:var(--muted);align-self:start}
+.ctr .cm{grid-area:m;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:var(--ls);text-transform:uppercase}
+[dir=rtl] .ctr .cm{text-transform:none;letter-spacing:0}
+.ctr .cp{grid-area:p;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}.ctr .cp b{color:var(--ink)}
+.ctr .pbar{grid-area:b}
+.ctr .chip{text-transform:none;letter-spacing:0;font-size:12px}
+.btn.back{margin-top:clamp(28px,4vw,44px)}
+.sec.first{margin-top:22px}
+.ctrsum{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin:0 0 8px}.ctrsum b{color:var(--ink)}
+.pbar.big{height:6px;margin-bottom:22px}
+@media (max-width:700px){.clist{grid-template-columns:minmax(0,1fr)}.ctr{padding:18px}}
+.card .cl,.card .cr{min-width:0}
+@media (min-width:901px){.grid.one{grid-template-columns:minmax(0,1fr)}.grid.one .card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px;align-items:start}.grid.one .card .cr table{margin-top:0}}
 .card{background:var(--white);border:1px solid var(--line);border-radius:0;padding:24px;min-width:0;display:flex;flex-direction:column;break-inside:avoid;position:relative;transition:border-color .3s var(--ease-io)}
 .card:before{content:"";position:absolute;inset-inline-start:0;top:-1px;height:1px;width:0;background:var(--gold);transition:width .5s var(--ease-io)}
 .card:hover:before{width:100%}
@@ -283,9 +302,9 @@ body.staff [data-act="out"]{display:none}
       show: 'إظهار', hidep: 'إخفاء', enter: 'دخول', wait: 'جارٍ الدخول…', bad: 'اسم المستخدم أو كلمة المرور غير صحيحة', locked: 'محاولات كثيرة — حاول مرة أخرى بعد ربع ساعة', net: 'تعذّر الاتصال — حاول مرة أخرى',
       print: 'طباعة / PDF', out: 'خروج', lang: 'English',
       eyebrow: 'توريدات الفرش الخارجي — Site Furniture', h1: function (c, p) { return c + ' — ' + p; },
-      sub: 'موقف توريد lōf لكل مقاول: الكميات المتعاقد عليها، ما تم توريده بأذون تسليم موقّعة، المتبقي، وموعد التسليم المتفق عليه.',
+      sub: 'موقف توريد lōf لكل مقاول: الكميات المتعاقد عليها، اللي اتورّد، المتبقي، وموعد التسليم المتفق عليه.',
       upd: 'آخر تحديث', contracts: 'تعاقدات', pieces: 'إجمالي القطع', delivered: 'تم توريده', left: 'المتبقي', of: 'من',
-      secT: 'المقاولون', secS: 'حسب أمر التوريد / العقد', po: 'أمر توريد', contract: 'عقد', dated: 'بتاريخ', due: 'موعد التسليم', lastDel: 'آخر توريد',
+      secT: 'المقاولون', secS: 'حسب أمر التوريد / العقد', one: 'عقد واحد', many: 'عقود', ctrs: 'مقاولين', allc: 'رجوع لكل المقاولين', po: 'أمر توريد', contract: 'عقد', dated: 'بتاريخ', due: 'موعد التسليم', lastDel: 'آخر توريد',
       st: { done: 'تم التوريد بالكامل', part: 'توريد جزئي', work: 'قيد التصنيع' }, nowSt: 'الموقف الحالي', back: '↩ السيستم',
       item: 'البند', qty: 'المتعاقد', got: 'تم', rem: 'المتبقي', dels: 'أذون التسليم', prior: 'توريد سابق (قبل التسجيل على النظام)', conf: 'توريد مؤكَّد', none: 'لم يتم توريد أي كميات بعد.', dn: 'إذن',
       foot: 'البيانات مأخوذة مباشرة من نظام مصنع lōf وتتحدّث تلقائياً. الكميات فقط — بدون أسعار.', repEy: 'Site Furniture — حالة التوريدات', repT: 'حالة توريدات المقاولين', repSum: 'ملخص التعاقدات', repDet: 'تفاصيل التعاقدات', contractor: 'المقاول', project: 'المشروع (حسب المستند)', ref: 'المرجع', prog: 'التقدّم', status: 'الحالة', asOf: 'بتاريخ', page: 'صفحة', repFoot: 'lōf outdoor furniture — كميات فقط، بدون أسعار', coverSub: 'موقف توريد الفرش الخارجي لكل مقاول: الكميات المتعاقد عليها، ما تم توريده بأذون تسليم موقّعة، المتبقي، وموعد التسليم.', allDone: 'اكتمل', pct: '٪'
@@ -295,9 +314,9 @@ body.staff [data-act="out"]{display:none}
       show: 'Show', hidep: 'Hide', enter: 'Sign in', wait: 'Signing in…', bad: 'Wrong username or password', locked: 'Too many tries — please try again in 15 minutes', net: 'Connection failed — please try again',
       print: 'Print / PDF', out: 'Sign out', lang: 'العربية',
       eyebrow: 'Site Furniture supply', h1: function (c, p) { return c + ' — ' + p; },
-      sub: 'lōf supply position per contractor: contracted quantities, what was delivered on signed delivery notes, what is left and the agreed delivery date.',
+      sub: 'lōf supply position per contractor: contracted quantities, what was delivered, what is left and the agreed delivery date.',
       upd: 'Last updated', contracts: 'Contracts', pieces: 'Total pieces', delivered: 'Delivered', left: 'Remaining', of: 'of',
-      secT: 'Contractors', secS: 'by purchase order / contract', po: 'PO', contract: 'Contract', dated: 'dated', due: 'Delivery date', lastDel: 'Last delivery',
+      secT: 'Contractors', secS: 'by purchase order / contract', one: '1 contract', many: 'contracts', ctrs: 'contractors', allc: '← All contractors', po: 'PO', contract: 'Contract', dated: 'dated', due: 'Delivery date', lastDel: 'Last delivery',
       st: { done: 'Fully delivered', part: 'Partly delivered', work: 'In production' }, nowSt: 'Current status', back: '↩ System',
       item: 'Item', qty: 'Contracted', got: 'Delivered', rem: 'Left', dels: 'Delivery notes', prior: 'Earlier delivery (before system records)', conf: 'Confirmed delivery', none: 'Nothing delivered yet.', dn: 'Note',
       foot: 'Data comes straight from the lōf factory system and updates automatically. Quantities only — no prices.', repEy: 'Site Furniture — supply status', repT: 'Contractors\' supply status', repSum: 'Contracts summary', repDet: 'Contract details', contractor: 'Contractor', project: 'Project (as on the document)', ref: 'Reference', prog: 'Progress', status: 'Status', asOf: 'As of', page: 'Page', repFoot: 'lōf outdoor furniture — quantities only, no prices', coverSub: 'Site furniture supply position per contractor: contracted quantities, what was delivered on signed delivery notes, what is left and the delivery date.', allDone: 'complete', pct: '%'
@@ -341,19 +360,33 @@ body.staff [data-act="out"]{display:none}
     h += '<div class="kpis">' + kpi(T('contracts'), cs.length) + kpi(T('pieces'), q) + kpi(T('delivered'), g, 'acc') + kpi(T('left'), q - g) + '</div>';
     h += '<div class="bigbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct(g, q) + '"><i style="width:' + pct(g, q) + '%"></i></div>';
     h += '<div class="bigcap"><span><span class="num">' + g + '</span> ' + esc(T('of')) + ' <span class="num">' + q + '</span></span><span class="num">' + pct(g, q) + '%</span></div>';
-    groups.forEach(function (gr) {
-      h += '<div class="sec"><h2>' + esc(gr.name) + '</h2><span>' + esc(gr.list.length > 1 ? (gr.list.length + ' ' + T('contracts')) : T('secS')) + '</span></div><div class="grid">';
-      gr.list.forEach(function (c) { h += card(c); });
-      h += '</div>';
-    });
-    $('main').innerHTML = h;
+    /* 7 Dec 2026 (owner): the home is a list of the contractors; one contractor opens on its own page with its contracts */
+    if (CUR != null && groups[CUR]) {
+      var gr = groups[CUR], gq = 0, gg = 0; gr.list.forEach(function (c) { gq += c.qty; gg += c.done; });
+      var hh = '<button type="button" class="btn back" data-act="list">' + esc(T('allc')) + '</button>';
+      hh += '<div class="sec first"><h2>' + esc(gr.name) + '</h2><span>' + esc(gr.list.length > 1 ? (gr.list.length + ' ' + T('many')) : T('one')) + '</span></div>';
+      hh += '<div class="ctrsum"><span>' + esc(T('delivered')) + ' <b class="num">' + gg + '</b> ' + esc(T('of')) + ' <b class="num">' + gq + '</b></span><b class="num">' + pct(gg, gq) + '%</b></div><div class="pbar big"><i style="width:' + pct(gg, gq) + '%"></i></div>';
+      hh += '<div class="grid' + (gr.list.length === 1 ? ' one' : '') + '">';
+      gr.list.forEach(function (c) { hh += card(c); });
+      $('main').innerHTML = hh + '</div>';
+    } else {
+      h += '<div class="sec"><h2>' + esc(T('secT')) + '</h2><span>' + esc(groups.length + ' ' + T('ctrs')) + '</span></div><div class="clist">';
+      groups.forEach(function (gr, i) {
+        var gq = 0, gg = 0; gr.list.forEach(function (c) { gq += c.qty; gg += c.done; });
+        var st = gq > 0 && gg >= gq ? 'done' : gg > 0 ? 'part' : 'work';
+        h += '<button type="button" class="ctr" data-act="ctr" data-i="' + i + '"><span class="cn">' + esc(gr.name) + '</span><span class="cm"><span>' + esc(gr.list.length > 1 ? (gr.list.length + ' ' + T('many')) : T('one')) + '</span><span class="chip ' + st + '">' + esc(T('st')[st] || '') + '</span></span>'
+          + '<span class="cp"><span><b class="num">' + gg + '</b> ' + esc(T('of')) + ' <b class="num">' + gq + '</b></span><b class="num">' + pct(gg, gq) + '%</b></span><span class="pbar"><i style="width:' + pct(gg, gq) + '%"></i></span><span class="ar" aria-hidden="true">' + (lang === 'en' ? '→' : '←') + '</span></button>';
+      });
+      $('main').innerHTML = h + '</div>';
+    }
     $('foot').innerHTML = '<div class="wrap"><span class="logo">' + LOGO + '</span><span>' + esc(T('foot')) + '</span></div>';
     try { report(); } catch (e) { /* the print report is extra */ }
   }
+  var CUR = null;
   function kpi(l, v, cls) { return '<div class="kpi ' + (cls || '') + '"><div class="l">' + esc(l) + '</div><div class="v num">' + esc(v) + '</div></div>'; }
   function card(c) {
     var p = pct(c.done, c.qty);
-    var h = '<article class="card"><div class="ch"><div class="who"><div class="co">' + esc(L(c.contractor)) + '</div><h3>' + esc(L(c.name)) + '</h3></div>';
+    var h = '<article class="card"><div class="cl"><div class="ch"><div class="who"><div class="co">' + esc(L(c.contractor)) + '</div><h3>' + esc(L(c.name)) + '</h3></div>';
     h += '<span class="chip ' + esc(c.state) + '">' + esc(T('st')[c.state] || '') + '</span></div>';
     h += '<div class="meta"><span><span class="k">' + esc(c.refKind === 'contract' ? T('contract') : T('po')) + '</span><b class="num">' + esc(R(c.ref)) + '</b></span>';
     if (c.refDate) h += '<span><span class="k">' + esc(T('dated')) + '</span><b class="num">' + esc(dt(c.refDate)) + '</b></span>';
@@ -362,11 +395,11 @@ body.staff [data-act="out"]{display:none}
     h += '</div>';
     if (c.note && L(c.note)) h += '<div class="snote"><span class="k">' + esc(T('nowSt')) + '</span>' + esc(L(c.note)) + '</div>';
     h += '<div class="prog"><div class="row"><span>' + esc(T('delivered')) + ' <b class="num">' + c.done + '</b> ' + esc(T('of')) + ' <b class="num">' + c.qty + '</b></span><b class="num">' + p + '%</b></div><div class="pbar"><i style="width:' + p + '%"></i></div></div>';
-    h += '<table><thead><tr><th>' + esc(T('item')) + '</th><th class="n">' + esc(T('qty')) + '</th><th class="n">' + esc(T('got')) + '</th><th class="n">' + esc(T('rem')) + '</th></tr></thead><tbody>';
+    h += '</div><div class="cr"><table><thead><tr><th>' + esc(T('item')) + '</th><th class="n">' + esc(T('qty')) + '</th><th class="n">' + esc(T('got')) + '</th><th class="n">' + esc(T('rem')) + '</th></tr></thead><tbody>';
     (c.items || []).forEach(function (it) {
       h += '<tr><td class="it">' + esc(lang === 'en' ? it.en : it.ar) + (it.code ? '<span class="code num">' + esc(it.code) + '</span>' : '') + '</td><td class="n num">' + it.qty + '</td><td class="n num ' + (it.done ? 'ok' : 'zero') + '">' + it.done + '</td><td class="n num ' + (it.left ? 'left' : 'zero') + '">' + it.left + '</td></tr>';
     });
-    h += '</tbody></table>';
+    h += '</tbody></table></div>';
     /* 7 Dec 2026 (owner): the delivery notes are not shown to the client — contracted / delivered / left only */
     return h + '</article>';
   }
@@ -465,6 +498,8 @@ body.staff [data-act="out"]{display:none}
   };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-act]'); if (!a) return; var k = a.getAttribute('data-act');
+    if (k === 'ctr') { CUR = +a.getAttribute('data-i'); if (data) render(); window.scrollTo(0, 0); return; }
+    if (k === 'list') { CUR = null; if (data) render(); window.scrollTo(0, 0); return; }
     if (k === 'lang') { lang = lang === 'en' ? 'ar' : 'en'; LS.set(K.lang, lang); applyLang(); }
     else if (k === 'print') { try { report(); } catch (e) {} window.print(); }
     else if (k === 'out') { var t = LS.get(K.tok); LS.set(K.tok, null); LS.set(K.exp, null); data = null; $('report').innerHTML = ''; if (t) call({ action: 'logout', token: t }).catch(function () {}); $('main').innerHTML = ''; show('vLogin'); }
