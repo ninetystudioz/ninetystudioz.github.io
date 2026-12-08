@@ -1,10 +1,10 @@
 /* Ninety Fabrication — service worker (app shell cache). Data never lives here: it is on the server. */
-const BUILD = '20261208-2047-0d2b68';
+const BUILD = '20261208-2053-48b316';
 /* v4.17: several Ninety apps share one origin (/ = factory, /studioz/ = office) — each service worker keeps to its own scope and its own cache prefix */
 const SCOPE = new URL(self.registration.scope).pathname;
 const TAG = SCOPE.replace(/^\/|\/$/g, '').replace(/\//g, '-');
 const CACHE = 'nf-shell-' + (TAG ? TAG + '-' : '') + BUILD;
-const SHELL = ["./core.js?v=cd0429d5d1", "./app-base.js?v=845a02f383", "./app-lib.js?v=abe628e183", "./app.js?v=20261208-2047-0d2b68", "./index.html", "./config.js", "./manifest.json", "./vendor/supabase.js", "./icons/icon-192.png", "./icons/icon-512.png"];
+const SHELL = ["./core.js?v=cd0429d5d1", "./app-base.js?v=845a02f383", "./app-lib.js?v=abe628e183", "./app.js?v=20261208-2053-48b316", "./index.html", "./config.js", "./manifest.json", "./vendor/supabase.js", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener('install', e => {
   /* v8.87: a new worker no longer takes over an open app by itself (that was a second reload in front of the person) —
      it waits until the app is closed, or the page asks for it («حدّث» or the app going to the background with an update) */
