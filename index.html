@@ -1420,12 +1420,58 @@ if(s>45&&n<2){clearInterval(iv);try{sessionStorage.setItem("nf.boot.n",String(n+
 iv=setInterval(tick,250);
 try{mo=new MutationObserver(function(){drawn()&&done()});mo.observe(document.getElementById("root"),{childList:true})}catch(e){}
 window.nfBootSplash={done:done}})();</script>
+<script id="nf-snap-boot">/* v11.380 — the kept last screen, shown at once on Android while the code loads (see add-on a11380-snap) */
+(function(){try{var D=document,i,k,st=D.querySelectorAll("style");for(i=0;i<st.length;i++)st[i].setAttribute("data-nf0","");
+window.__nfBootHash=location.hash||"";
+if(!/Android/i.test(navigator.userAgent||""))return;if(/[?&]nfr=/.test(location.search))return;
+var L=window.localStorage,raw=L.getItem("nf.snap");if(!raw)return;
+var sn=JSON.parse(raw),sc=JSON.parse(L.getItem("nf.sessc")||"null");
+if(!sn||sn.v!==1||!sn.u||!sn.i||!sc||sc.uid!==sn.u)return;
+var tok=0;for(i=0;i<L.length;i++){if(/^sb-.+-auth-token$/.test(L.key(i)||"")){tok=1;break}}if(!tok)return;
+var h=location.hash||"";if(h==="#")h="";var key=h||sn.d||"",it=sn.i[key];if(!it||!it.h||typeof it.h!="string")return;
+var age=Date.now()-(it.t||0);if(age<0||age>72*36e5)return;
+if(/<script|<iframe|\son[a-z]+\s*=/i.test(it.h))return;
+var css=typeof it.c=="string"?it.c:"";if(/<\/style/i.test(css))return;
+var en=false;try{en=/^en/.test(L.getItem("nf.lang")||"")}catch(e){}
+var old=new Date(it.t).toDateString()!==new Date().toDateString();
+var R=D.documentElement,a=it.a||{},wrap=D.createElement("div"),host=D.createElement("div"),H=D.createElement("html"),B=D.createElement("body"),rt=D.createElement("div");
+wrap.id="nf-snap";wrap.setAttribute("role","status");
+wrap.style.cssText="position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483001;background:var(--bg,#f3f4f2);touch-action:none;overflow:hidden;contain:strict";
+host.style.cssText="position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;isolation:isolate";host.setAttribute("aria-hidden","true");
+for(k in a){if(/^(class|dir|lang|style|data-[a-z-]+)$/.test(k)){try{H.setAttribute(k,a[k]);if(k==="dir"||k==="lang"||k==="data-theme"||((k==="class"||k==="style")&&!R.getAttribute(k)))R.setAttribute(k,a[k])}catch(e){}}}
+H.style.display="block";H.style.position="absolute";H.style.top="0";H.style.left="0";H.style.width="100%";H.style.height="100%";H.style.overflow="hidden";
+B.className=it.b||"";B.style.cssText="display:block;margin:0;height:100%;overflow:hidden";
+rt.id="root";rt.innerHTML=it.h;B.appendChild(rt);H.appendChild(B);
+var sh=host.attachShadow({mode:"closed"}),base="",s2=null;
+for(i=0;i<st.length;i++){var p=st[i].parentNode;if(p&&p.id==="nf-boot")continue;base+=st[i].textContent+"\n"}
+try{var s1=new CSSStyleSheet();s2=new CSSStyleSheet();s1.replaceSync(base);s2.replaceSync(css);sh.adoptedStyleSheets=[s1,s2];D.adoptedStyleSheets=Array.prototype.slice.call(D.adoptedStyleSheets||[]).concat([s2])}
+catch(e){s2=null;var e1=D.createElement("style");e1.textContent=base+"\n"+css;sh.appendChild(e1)}
+sh.appendChild(H);
+var cover=D.createElement("div");cover.style.cssText="position:absolute;top:0;right:0;bottom:0;left:0;z-index:1"+(old?";background:rgba(128,128,128,.28)":"");
+var bar=D.createElement("div");bar.setAttribute("elementtiming","nf-snap");
+bar.style.cssText="position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);max-width:92vw;padding:7px 16px;border-radius:999px;background:rgba(22,25,27,.86);color:#fff;font:600 13px/1.5 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:"+(en?"ltr":"rtl")+";box-shadow:0 4px 14px rgba(0,0,0,.25)";
+bar.textContent=en?(old?"Earlier screen — updating…":"Opening… buttons work in a moment"):(old?"شاشة قديمة — بتتحدّث…":"بيفتح… الزراير هتشتغل بعد ثواني");
+cover.appendChild(bar);wrap.appendChild(host);wrap.appendChild(cover);D.body.appendChild(wrap);
+var now=function(){return(window.performance&&performance.now)?performance.now():0};
+var info=window.__nfSnap={at:now(),paint:0,html:it.h.length,css:css.length,age:age,gone:0};
+try{new PerformanceObserver(function(l){var e=l.getEntries();for(var j=0;j<e.length;j++)if(e[j].identifier==="nf-snap"&&!info.paint)info.paint=e[j].renderTime||e[j].loadTime||0}).observe({type:"element",buffered:true})}catch(e){}
+var t0=Date.now(),seen=0,cu=0,lg=0,iv=0,dead=false;
+function gone(){if(dead)return;dead=true;clearInterval(iv);try{info.gone=now()}catch(e){}
+function rm(){try{wrap.parentNode&&wrap.parentNode.removeChild(wrap)}catch(e){}try{if(s2){var x=Array.prototype.slice.call(D.adoptedStyleSheets||[]),j=x.indexOf(s2);if(j>=0){x.splice(j,1);D.adoptedStyleSheets=x}}}catch(e){}}
+try{wrap.style.transition="opacity .12s";wrap.style.opacity="0";setTimeout(rm,150)}catch(e){rm()}}
+iv=setInterval(function(){try{var s=(Date.now()-t0)/1000,r=D.getElementById("root"),drawn=!!(r&&r.firstElementChild),sk=!!(r&&r.querySelector(".nfsk")),bm=window.nfBootMarks,app=(typeof S=="object"&&S)?S:null;
+if(drawn&&!sk&&app&&app.session&&bm&&bm.r1){if(!seen){seen=Date.now();return}if(Date.now()-seen>=200)return gone();return}
+if(app&&app.mode&&app.mode!=="boot"&&!app.session){lg=lg||Date.now();if(Date.now()-lg>3000)return gone()}else lg=0;
+if(typeof boot=="function"){cu=cu||Date.now();if(Date.now()-cu>15000)return gone()}
+else if(s>12)bar.textContent=en?"Still loading — slow connection…":"لسه بيحمّل — النت بطيء…";
+if(s>40)return gone()}catch(e){gone()}},100);
+window.nfSnapBoot={gone:gone}}catch(e){}})();</script>
 <script src="config.js"></script>
-<script>window.NF_PWA=true;window.NF_BUILD="20261208-0622-e4a1dc";</script>
+<script>window.NF_PWA=true;window.NF_BUILD="20261208-0729-ea90c2";</script>
 
 <script src="core.js?v=cd0429d5d1" data-nf-core></script>
 <script src="app-base.js?v=845a02f383" data-nf-appbase></script>
-<script src="app.js?v=20261208-0622-e4a1dc" data-nf-app></script>
+<script src="app.js?v=20261208-0729-ea90c2" data-nf-app></script>
 
 </body>
 </html>

@@ -1,14 +1,14 @@
 /* Ninety Fabrication — service worker (app shell cache). Data never lives here: it is on the server. */
-const BUILD = '20261208-0622-e4a1dc';
+const BUILD = '20261208-0729-ea90c2';
 /* v4.17: several Ninety apps share one origin (/ = factory, /studioz/ = office) — each service worker keeps to its own scope and its own cache prefix */
 const SCOPE = new URL(self.registration.scope).pathname;
 const TAG = SCOPE.replace(/^\/|\/$/g, '').replace(/\//g, '-');
 const CACHE = 'nf-shell-' + (TAG ? TAG + '-' : '') + BUILD;
-const SHELL = ["./core.js?v=cd0429d5d1", "./app-base.js?v=845a02f383", "./app.js?v=20261208-0622-e4a1dc", "./index.html", "./config.js", "./manifest.json", "./vendor/supabase.js", "./icons/icon-192.png", "./icons/icon-512.png"];
+const SHELL = ["./core.js?v=cd0429d5d1", "./app-base.js?v=845a02f383", "./app.js?v=20261208-0729-ea90c2", "./index.html", "./config.js", "./manifest.json", "./vendor/supabase.js", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener('install', e => {
   /* v8.87: a new worker no longer takes over an open app by itself (that was a second reload in front of the person) —
      it waits until the app is closed, or the page asks for it («حدّث» or the app going to the background with an update) */
-  e.waitUntil(caches.open(CACHE).then(async c => { for (const u of SHELL) { try { const had = await caches.match(new Request(u)); if (had && had.ok) { await c.put(u, had); continue; } const r = await fetch(new Request(u, { cache: 'reload' })); if (r.ok || r.type === 'opaque') await c.put(u, r); } catch (x) { /* next */ } } }).catch(() => { }).then(async () => { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); const mine = cs.filter(c => { const p = new URL(c.url).pathname; return p.startsWith(SCOPE) && !(SCOPE === '/' && /^\/(studioz|construction)\//.test(p)); }); if (!mine.length) self.skipWaiting(); } catch (x) { self.skipWaiting(); } }));
+  e.waitUntil(caches.open(CACHE).then(async c => { for (const u of SHELL) { try { const had = /index\.html$/.test(u) ? null : await caches.match(new Request(u)); if (had && had.ok) { await c.put(u, had); continue; } const r = await fetch(new Request(u, { cache: 'reload' })); if (r.ok || r.type === 'opaque') await c.put(u, r); } catch (x) { /* next */ } } }).catch(() => { }).then(async () => { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); const mine = cs.filter(c => { const p = new URL(c.url).pathname; return p.startsWith(SCOPE) && !(SCOPE === '/' && /^\/(studioz|construction)\//.test(p)); }); if (!mine.length) self.skipWaiting(); } catch (x) { self.skipWaiting(); } }));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('nf-shell-' + (TAG ? TAG + '-' : '')) && !(TAG ? false : /^nf-shell-[^\d]/.test(k)) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -84,7 +84,18 @@ self.addEventListener('fetch', e => {
     // (cache: 'no-cache' revalidates with the host even when it sends a max-age, e.g. GitHub Pages)
     /* v9.33: a code/data file opened as a page (an old notification link) goes to the app instead, and only real HTML is kept as the app page */
     if (req.mode === 'navigate' && /\.(js|json|css|map|txt)$/i.test(url.pathname)) { e.respondWith(Response.redirect(SCOPE, 302)); return; }
-    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok && /text\/html/i.test(r.headers.get('content-type') || '')) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => { }); } return r; }).catch(() => caches.match('./index.html')));
+    /* v11.381: the network still goes first, but after 700 ms with no answer the kept page is used (the network answer
+       still lands in the background and becomes the kept page for next time). «حمّل تاني» (?nfr=) always waits. */
+    const net = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok && /text\/html/i.test(r.headers.get('content-type') || '')) { const copy = r.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => { })); } return r; });
+    if (/[?&]nfr=/.test(url.search)) { e.respondWith(net.catch(() => caches.match('./index.html'))); return; }
+    e.respondWith((async () => {
+      let kept = null; try { kept = await caches.match('./index.html'); } catch (x) { kept = null; }
+      if (!kept || !kept.ok) return net.catch(() => caches.match('./index.html'));
+      const first = await Promise.race([net.catch(() => null), new Promise(ok => setTimeout(() => ok(null), 700))]);
+      if (first) return first;
+      e.waitUntil(net.catch(() => { }));
+      return kept;
+    })());
     return;
   }
   if (same && url.pathname.endsWith('/config.js')) {
