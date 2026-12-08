@@ -1466,12 +1466,47 @@ if(typeof boot=="function"){cu=cu||Date.now();if(Date.now()-cu>15000)return gone
 else if(s>12)bar.textContent=en?"Still loading — slow connection…":"لسه بيحمّل — النت بطيء…";
 if(s>40)return gone()}catch(e){gone()}},100);
 window.nfSnapBoot={gone:gone}}catch(e){}})();</script>
+<script id="nf-css-lazy">/* v11.386 — style blocks on demand (see tools/patch_index_11386.py) */
+(function(){try{var W=window,D=document,L=null;
+if(!(W.__nfCssLazyForce||/Android/i.test(navigator.userAgent||"")))return;if(/[?&]nfcss=0/.test(location.search))return;
+try{L=W.localStorage;if(L&&L.getItem("nf.cssLazyOff")==="1")return}catch(e){}
+if(!W.MutationObserver||!W.Map||!W.Set)return;
+var reg=[],byTok=new Map(),pend=0,stat={def:0,kb:0,act:0,actKb:0,all:0,ms:0},seq=0;
+var BAD=/@keyframes|@font-face|@import|@supports|:not\(|:has\(|:is\(|:where\(|\\/i;
+function toks(css){if(!css||css.length<400||BAD.test(css))return null;var c=css.replace(/\/\*[\s\S]*?\*\//g,""),T=new Set(),re=/([^{}]+)\{/g,m,ok=true;
+while(ok&&(m=re.exec(c))){var sel=m[1].trim();if(!sel||sel.charAt(0)==="@")continue;if(/^(from|to|[\d.]+%)(\s*,\s*(from|to|[\d.]+%))*$/.test(sel))continue;
+sel.split(",").forEach(function(x){var t=x.match(/[.#]-?[A-Za-z_][\w-]*/g);if(!t){ok=false;return}var k=t[0];for(var i=1;i<t.length;i++)if(t[i].length>k.length)k=t[i];T.add(k)})}
+return ok&&T.size?T:null}
+function fill(b){if(b.done)return;b.done=1;pend--;stat.act++;stat.actKb+=b.css.length;try{if(b.el&&!b.el.textContent)b.el.textContent=b.css}catch(e){}}
+function all(){stat.all++;for(var i=0;i<reg.length;i++)fill(reg[i])}
+function keep(el,css){var T=toks(css);if(!T)return false;var b={el:el,css:css,done:0,id:++seq};reg.push(b);pend++;stat.def++;stat.kb+=css.length;
+T.forEach(function(t){var a=byTok.get(t);a?a.push(b):byTok.set(t,[b])});el.setAttribute("data-nfcss",String(b.id));return true}
+function hit(t){var a=byTok.get(t);if(!a)return;for(var i=0;i<a.length;i++)if(!a[i].done)fill(a[i]);byTok.delete(t)}
+function one(n){if(n.nodeType!==1)return;var c=n.classList,i;if(c)for(i=0;i<c.length;i++)hit("."+c[i]);if(n.id)hit("#"+n.id)}
+function scan(n){if(!pend||n.nodeType!==1)return;one(n);if(n.firstElementChild){var q=n.querySelectorAll("[class],[id]");for(var i=0;i<q.length&&pend;i++)one(q[i])}}
+function run(rs){if(!pend||!rs||!rs.length)return;var t0=W.performance?performance.now():0;for(var i=0;i<rs.length&&pend;i++){var r=rs[i];if(r.type==="attributes")one(r.target);else for(var j=0;j<r.addedNodes.length;j++)scan(r.addedNodes[j])}if(t0)stat.ms+=performance.now()-t0}
+var mo=new MutationObserver(run);mo.observe(D.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["class","id"]});
+W.nfCssSync=function(){try{run(mo.takeRecords())}catch(e){}};
+var SE=/^\s*<style(\s[^>]*)?>([\s\S]*?)<\/style>\s*$/i,iah=Element.prototype.insertAdjacentHTML;
+Element.prototype.insertAdjacentHTML=function(pos,html){try{if((this===D.head||this===D.body)&&typeof html=="string"&&html.length>400&&html.indexOf("<style")>=0&&html.indexOf("</style>",html.indexOf("</style>")+8)<0){var m=SE.exec(html);
+if(m){var tmp=D.createElement("div");iah.call(tmp,"afterbegin","<style"+(m[1]||"")+"></style>");var el=tmp.firstChild;if(el&&keep(el,m[2])){var p=String(pos).toLowerCase();
+if(p==="beforeend")this.appendChild(el);else if(p==="afterbegin")this.insertBefore(el,this.firstChild);else if(p==="beforebegin")this.parentNode.insertBefore(el,this);else this.parentNode.insertBefore(el,this.nextSibling);return}}}}catch(e){}
+return iah.apply(this,arguments)};
+function maybe(par,node){try{if(node&&node.nodeType===1&&node.tagName==="STYLE"&&(par===D.head||par===D.body)&&!node.hasAttribute("data-nfcss")&&!node.isConnected){var css=node.textContent||"";if(css.length>400&&toks(css)){var b=keep(node,css);if(b)node.textContent=""}}}catch(e){}}
+var ac=Node.prototype.appendChild,ib=Node.prototype.insertBefore;
+Node.prototype.appendChild=function(n){maybe(this,n);return ac.apply(this,arguments)};
+Node.prototype.insertBefore=function(n,r){maybe(this,n);return ib.apply(this,arguments)};
+var pr=W.print;if(typeof pr=="function")W.print=function(){all();return pr.apply(this,arguments)};
+var wo=W.open;if(typeof wo=="function")W.open=function(){all();return wo.apply(this,arguments)};
+W.addEventListener("beforeprint",all);
+W.nfCssLazy={stat:stat,all:all,pending:function(){return pend},sync:W.nfCssSync,kept:function(){return reg.filter(function(b){return!b.done}).map(function(b){return b.css})}}}catch(e){}})();</script>
 <script src="config.js"></script>
-<script>window.NF_PWA=true;window.NF_BUILD="20261208-0822-ac7078";</script>
+<script>window.NF_PWA=true;window.NF_BUILD="20261208-1000-83bc49";</script>
 
 <script src="core.js?v=cd0429d5d1" data-nf-core></script>
 <script src="app-base.js?v=845a02f383" data-nf-appbase></script>
-<script src="app.js?v=20261208-0822-ac7078" data-nf-app></script>
+<script src="app-lib.js?v=abe628e183" data-nf-applib></script>
+<script src="app.js?v=20261208-1000-83bc49" data-nf-app></script>
 
 </body>
 </html>
