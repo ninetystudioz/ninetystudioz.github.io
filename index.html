@@ -1423,7 +1423,7 @@ window.nfBootSplash={done:done}})();</script>
 <script id="nf-snap-boot">/* v11.380 — the kept last screen, shown at once on Android while the code loads (see add-on a11380-snap) */
 (function(){try{var D=document,i,k,st=D.querySelectorAll("style");for(i=0;i<st.length;i++)st[i].setAttribute("data-nf0","");
 window.__nfBootHash=location.hash||"";
-if(!/Android/i.test(navigator.userAgent||""))return;if(/[?&]nfr=/.test(location.search))return;
+if(/[?&]nfr=/.test(location.search))return;
 var L=window.localStorage,raw=L.getItem("nf.snap");if(!raw)return;
 var sn=JSON.parse(raw),sc=JSON.parse(L.getItem("nf.sessc")||"null");
 if(!sn||sn.v!==1||!sn.u||!sn.i||!sc||sc.uid!==sn.u)return;
@@ -1468,7 +1468,7 @@ if(s>40)return gone()}catch(e){gone()}},100);
 window.nfSnapBoot={gone:gone}}catch(e){}})();</script>
 <script id="nf-css-lazy">/* v11.386 — style blocks on demand (see tools/patch_index_11386.py) */
 (function(){try{var W=window,D=document,L=null;
-if(!(W.__nfCssLazyForce||/Android/i.test(navigator.userAgent||"")))return;if(/[?&]nfcss=0/.test(location.search))return;
+if(/[?&]nfcss=0/.test(location.search))return;
 try{L=W.localStorage;if(L&&L.getItem("nf.cssLazyOff")==="1")return}catch(e){}
 if(!W.MutationObserver||!W.Map||!W.Set)return;
 var reg=[],byTok=new Map(),pend=0,stat={def:0,kb:0,act:0,actKb:0,all:0,ms:0},seq=0;
@@ -1501,12 +1501,12 @@ var wo=W.open;if(typeof wo=="function")W.open=function(){all();return wo.apply(t
 W.addEventListener("beforeprint",all);
 W.nfCssLazy={stat:stat,all:all,pending:function(){return pend},sync:W.nfCssSync,kept:function(){return reg.filter(function(b){return!b.done}).map(function(b){return b.css})}}}catch(e){}})();</script>
 <script src="config.js"></script>
-<script>window.NF_PWA=true;window.NF_BUILD="20261208-1033-3a2877";</script>
+<script>window.NF_PWA=true;window.NF_BUILD="20261208-1110-2a7031";</script>
 
 <script src="core.js?v=cd0429d5d1" data-nf-core></script>
 <script src="app-base.js?v=845a02f383" data-nf-appbase></script>
 <script src="app-lib.js?v=abe628e183" data-nf-applib></script>
-<script src="app.js?v=20261208-1033-3a2877" data-nf-app></script>
+<script src="app.js?v=20261208-1110-2a7031" data-nf-app></script>
 
 </body>
 </html>
