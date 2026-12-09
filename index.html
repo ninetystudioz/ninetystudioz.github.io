@@ -1420,6 +1420,8 @@ if(s>45&&n<2){clearInterval(iv);try{sessionStorage.setItem("nf.boot.n",String(n+
 iv=setInterval(tick,250);
 try{mo=new MutationObserver(function(){drawn()&&done()});mo.observe(document.getElementById("root"),{childList:true})}catch(e){}
 window.nfBootSplash={done:done}})();</script>
+<script id="nf-iw">/* v11.405 — window.innerWidth kept in a variable, refreshed on resize (no forced re-layout on each read) */
+(function(){try{if(/[?&]nfiw=0/.test(location.search))return;try{if(localStorage.getItem("nf.iwOff")==="1")return}catch(e){}var d=Object.getOwnPropertyDescriptor(window,"innerWidth");if(!d||!d.get||!d.configurable)return;var w=d.get.call(window),up=function(){try{w=d.get.call(window)}catch(e){}};Object.defineProperty(window,"innerWidth",{configurable:true,enumerable:true,get:function(){return w},set:function(){}});addEventListener("resize",up,true);addEventListener("orientationchange",function(){up();setTimeout(up,300)},true);try{window.visualViewport&&visualViewport.addEventListener("resize",up)}catch(e){}addEventListener("pageshow",up);window.__nfIw={on:1,real:function(){return d.get.call(window)},up:up}}catch(e){}})();</script>
 <script id="nf-snap-boot">/* v11.380 — the kept last screen, shown at once on Android while the code loads (see add-on a11380-snap) */
 (function(){try{var D=document,i,k,st=D.querySelectorAll("style");for(i=0;i<st.length;i++)st[i].setAttribute("data-nf0","");
 window.__nfBootHash=location.hash||"";
@@ -1501,12 +1503,12 @@ var wo=W.open;if(typeof wo=="function")W.open=function(){all();return wo.apply(t
 W.addEventListener("beforeprint",all);
 W.nfCssLazy={stat:stat,all:all,pending:function(){return pend},sync:W.nfCssSync,kept:function(){return reg.filter(function(b){return!b.done}).map(function(b){return b.css})}}}catch(e){}})();</script>
 <script src="config.js"></script>
-<script>window.NF_PWA=true;window.NF_BUILD="20261209-0718-4b1c79";</script>
+<script>window.NF_PWA=true;window.NF_BUILD="20261209-0800-3b2b6b";</script>
 
 <script src="core.js?v=cd0429d5d1" data-nf-core></script>
 <script src="app-base.js?v=845a02f383" data-nf-appbase></script>
 <script src="app-lib.js?v=abe628e183" data-nf-applib></script>
-<script src="app.js?v=20261209-0718-4b1c79" data-nf-app></script>
+<script src="app.js?v=20261209-0800-3b2b6b" data-nf-app></script>
 
 </body>
 </html>
