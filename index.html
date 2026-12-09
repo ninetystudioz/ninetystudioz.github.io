@@ -1454,7 +1454,7 @@ sh.appendChild(H);
 var cover=D.createElement("div");cover.style.cssText="position:absolute;top:0;right:0;bottom:0;left:0;z-index:1"+(old?";background:rgba(128,128,128,.28)":"");
 var bar=D.createElement("div");bar.setAttribute("elementtiming","nf-snap");
 bar.style.cssText="position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);max-width:92vw;padding:7px 16px;border-radius:999px;background:rgba(22,25,27,.86);color:#fff;font:600 13px/1.5 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:"+(en?"ltr":"rtl")+";box-shadow:0 4px 14px rgba(0,0,0,.25)";
-var kf=D.createElement("style");kf.textContent="@keyframes nfsnapspin{to{transform:rotate(360deg)}}@keyframes nfsnapline{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}";D.head.appendChild(kf);bar.style.display="flex";bar.style.alignItems="center";bar.style.gap="8px";var sp=D.createElement("span");sp.style.cssText="flex:0 0 auto;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:nfsnapspin .8s linear infinite";var tx=D.createElement("span");tx.style.cssText="overflow:hidden;text-overflow:ellipsis";tx.textContent=en?(old?"Earlier screen — updating…":"Loading…"):(old?"شاشة قديمة — بتتحدّث…":"بيحمّل…");bar.appendChild(sp);bar.appendChild(tx);var pl=D.createElement("div");pl.style.cssText="position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;overflow:hidden;background:rgba(15,118,110,.18)";var pi=D.createElement("div");pi.style.cssText="width:40%;height:100%;border-radius:2px;background:#0f766e;animation:nfsnapline 1.1s ease-in-out infinite";pl.appendChild(pi);cover.appendChild(pl);
+var kf=D.createElement("style");kf.textContent="@keyframes nfsnapspin{to{transform:rotate(360deg)}}@keyframes nfsnapline{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}";D.head.appendChild(kf);bar.style.display="flex";bar.style.alignItems="center";bar.style.gap="8px";var sp=D.createElement("span");sp.style.cssText="flex:0 0 auto;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:nfsnapspin .8s linear infinite";var tx=D.createElement("span");tx.style.cssText="overflow:hidden;text-overflow:ellipsis";tx.textContent=en?(old?"Earlier screen — updating…":"Loading…"):(old?"شاشة قديمة — بتتحدّث…":"بيحمّل…");bar.appendChild(sp);bar.appendChild(tx);bar.setAttribute("data-nf","nfsnapclear");bar.style.top="50%";bar.style.transform="translate(-50%,-50%)";bar.style.flexDirection="column";bar.style.gap="12px";bar.style.padding="18px 26px";bar.style.borderRadius="20px";bar.style.background="rgba(22,25,27,.95)";bar.style.font="700 15px/1.5 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif";bar.style.boxShadow="0 10px 30px rgba(0,0,0,.35)";sp.style.width="38px";sp.style.height="38px";sp.style.borderWidth="4px";sp.style.borderColor="rgba(255,255,255,.18)";sp.style.borderTopColor="#2dd4bf";sp.style.borderRightColor="#2dd4bf";sp.style.animationDuration=".7s";sp.style.willChange="transform";var pl=D.createElement("div");pl.style.cssText="position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;overflow:hidden;background:rgba(15,118,110,.18)";var pi=D.createElement("div");pi.style.cssText="width:40%;height:100%;border-radius:2px;background:#0f766e;animation:nfsnapline 1.1s ease-in-out infinite";pl.appendChild(pi);cover.appendChild(pl);
 cover.appendChild(bar);wrap.appendChild(host);wrap.appendChild(cover);D.body.appendChild(wrap);
 var now=function(){return(window.performance&&performance.now)?performance.now():0};
 var info=window.__nfSnap={at:now(),paint:0,html:it.h.length,css:css.length,age:age,gone:0};
@@ -1505,12 +1505,12 @@ var wo=W.open;if(typeof wo=="function")W.open=function(){all();return wo.apply(t
 W.addEventListener("beforeprint",all);
 W.nfCssLazy={stat:stat,all:all,pending:function(){return pend},sync:W.nfCssSync,kept:function(){return reg.filter(function(b){return!b.done}).map(function(b){return b.css})}}}catch(e){}})();</script>
 <script src="config.js"></script>
-<script>window.NF_PWA=true;window.NF_BUILD="20261209-1440-c65696";</script>
+<script>window.NF_PWA=true;window.NF_BUILD="20261209-1509-3b1cf4";</script>
 
 <script src="core.js?v=cd0429d5d1" data-nf-core></script>
 <script src="app-base.js?v=845a02f383" data-nf-appbase></script>
 <script src="app-lib.js?v=abe628e183" data-nf-applib></script>
-<script src="app.js?v=20261209-1440-c65696" data-nf-app></script>
+<script src="app.js?v=20261209-1509-3b1cf4" data-nf-app></script>
 
 </body>
 </html>
