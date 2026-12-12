@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكنة الـCNC — Ninety</title>
+<script>
+/* 1.6.2 — opened from the factory system («كنترول المكنة»): the requests go through the system page to the machine PC, and the screen
+   takes the system's own colours (light or dark, the same theme the system shows). On the machine PC itself nothing here runs. */
+(function(){if(!/[?&]remote=1/.test(location.search)||window.parent===window)return;window.NF_REMOTE=1;var P=parent.nfCncPanel;
+window.fetch=function(u,o){o=o||{};var p=String(u).replace(/^https?:\/\/[^\/]+/,"");return P.api(p,o).catch(function(e){if(p==="/api/cmd")return{ok:true,json:function(){return Promise.resolve({ok:false,err:"offline"})}};throw e})};
+try{localStorage.setItem("nfl",P.lang())}catch(e){}
+var M={"--bg":"--bg","--card":"--surface","--soft":"--surface-2","--line":"--line","--line2":"--line-2","--ink":"--ink","--mute":"--muted","--green":"--good","--greenbg":"--good-soft","--greenink":"--good-ink","--amber":"--warn","--amberbg":"--warn-soft","--amberink":"--warn-ink","--red":"--crit","--redbg":"--crit-soft","--redink":"--crit-ink","--blue":"--accent","--bluebg":"--accent-soft","--navy":"--primary","--run":"--accent","--field":"--bg","--strong":"--ink","--onacc":"--accent","--gcink":"--ink-2","--sheet":"--surface","--rapid":"--line-2"};
+function th(){try{var pd=parent.document.documentElement,a=pd.getAttribute("data-theme"),dark=a==="dark"?true:a==="light"?false:parent.matchMedia("(prefers-color-scheme: dark)").matches,cs=parent.getComputedStyle(pd),r=document.documentElement.style;
+for(var k in M){var v=cs.getPropertyValue(M[k]).trim();if(v)r.setProperty(k,v)}r.setProperty("--canvas",(cs.getPropertyValue(dark?"--bg":"--surface-2")||"").trim());r.colorScheme=dark?"dark":"light";document.documentElement.setAttribute("data-theme",dark?"dark":"light");if(typeof draw=="function")try{draw()}catch(e){}}catch(e){}}
+window.nfTheme=th;th();try{new parent.MutationObserver(th).observe(parent.document.documentElement,{attributes:true,attributeFilter:["data-theme","class","style"]});var mq=parent.matchMedia("(prefers-color-scheme: dark)");mq.addEventListener&&mq.addEventListener("change",th)}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){th();document.documentElement.classList.add("remote")});})();
+</script>
+<style>
+/* 1.6.0 — dark machine screen (owner chose the QtDragon-style layout, 12/12) */
+:root{--bg:#0e1317;--card:#161e24;--line:#283540;--line2:#34434f;--ink:#e9edeb;--mute:#8a969d;--soft:#1c262d;--green:#3fb36b;--greenbg:#143222;--greenink:#9be2b5;--amber:#f0a43a;--amberbg:#3a2a10;--amberink:#ffd08a;--red:#e5534b;--redbg:#3d1614;--redink:#ffb4ae;--navy:#2b6f93;--blue:#5aa6cc;--bluebg:#16303d;--run:#4c9be0;--field:#0f161b;--canvas:#0a0f12;--strong:#e6f3ea;--onacc:#d4ecf8;--gcink:#9fd8b0;--sheet:#141c22;--rapid:#4a5a66}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI","DejaVu Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button:disabled{cursor:not-allowed;opacity:.45}
+.app{display:grid;grid-template-rows:minmax(0,1fr) 300px;height:100vh;padding:8px;gap:8px}
+.mid{display:grid;grid-template-columns:minmax(230px,1.7fr) minmax(0,4.2fr) minmax(160px,1fr);gap:8px;min-height:0}
+.bot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.4fr) minmax(0,.85fr) minmax(0,1fr);gap:8px;min-height:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:0;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.ph{font-size:12px;font-weight:700;color:var(--mute);text-align:center;letter-spacing:.3px;border-bottom:1px solid var(--line);padding-bottom:5px;margin:0 -10px 1px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px 11px}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.sp{flex:1 1 auto}
+.mute{color:var(--mute);font-size:13px}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.hide{display:none!important}
+/* tabs over the view */
+.center{display:flex;flex-direction:column;gap:6px;min-height:0}
+.tabs{display:flex;gap:5px}
+.tab{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--card);font-size:14.5px;color:var(--ink)}
+.tab.on{background:var(--bluebg);border-color:var(--blue);color:var(--onacc);font-weight:600}
+.pane{flex:1 1 auto;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.pane.list-pane{padding:10px 12px;gap:10px;overflow:auto}
+.drawhd{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.drawhd b{font-size:15.5px}
+.cv{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:var(--canvas)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.lgs{position:absolute;bottom:8px;inset-inline-start:8px;display:flex;gap:12px;font-size:12.5px;color:var(--mute);background:rgba(14,19,23,.85);padding:5px 9px;border-radius:7px}
+.lg{display:inline-flex;gap:5px;align-items:center}
+.lg i{width:14px;height:4px;border-radius:2px;display:inline-block}
+/* status column (E-stop, machine, inputs, go to) */
+.estop{min-height:58px;border-radius:12px;border:2px solid #ff8a83;background:radial-gradient(circle at 50% 40%,#f0645c,#b8302a);color:#fff;font-weight:700;font-size:19px;box-shadow:0 0 0 3px #4a1512;width:100%}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-radius:9px;font-weight:700;font-size:15px;background:var(--soft);border:1px solid var(--line2);white-space:nowrap}
+.pill i{width:11px;height:11px;border-radius:50%;display:inline-block;background:currentColor;box-shadow:0 0 8px currentColor}
+#pCloud{font-size:12.5px;font-weight:500;padding:0 10px;min-height:40px}
+.p-ok{background:var(--greenbg);color:var(--greenink);border-color:var(--green)}
+.p-wa{background:var(--amberbg);color:var(--amberink);border-color:var(--amber)}
+.p-bad{background:var(--redbg);color:var(--redink);border-color:var(--red)}
+.p-run{background:var(--bluebg);color:var(--onacc);border-color:var(--blue)}
+.leds{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;font-size:12px}
+.leds div{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.leds i{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.leds .on{background:var(--green);box-shadow:0 0 7px var(--green)}.leds .off{background:var(--line2)}.leds .bad{background:var(--red);box-shadow:0 0 7px var(--red)}
+/* buttons */
+.big{min-height:76px;border-radius:12px;border:2px solid transparent;font-size:24px;font-weight:700;width:100%}
+.go{background:var(--greenbg);border-color:var(--green);color:var(--greenink)}
+.go:disabled{background:var(--soft);border-color:var(--line);color:var(--mute);opacity:1}
+.btn{min-height:42px;border-radius:9px;border:1px solid var(--line2);background:var(--soft);font-size:14.5px;padding:0 12px;color:var(--ink)}
+.btn.dark{background:var(--bluebg);border-color:var(--blue);color:var(--onacc);font-weight:600}
+.btn.redo{border:2px solid var(--red);color:var(--redink);font-weight:600;background:var(--redbg)}
+.btn.sel{border:2px solid var(--blue);background:var(--bluebg);color:var(--onacc)}
+.btn.warn{background:var(--amberbg);border-color:var(--amber);color:var(--amberink);font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.row{display:flex;gap:8px;align-items:center}
+/* DRO */
+.dro{display:flex;flex-direction:column;gap:6px}
+.ax{display:grid;grid-template-columns:40px minmax(0,1fr) 76px;gap:8px;align-items:center;height:50px;background:var(--field);border:1px solid var(--line);border-radius:9px;padding:0 8px}
+.ax .n{font-size:24px;font-weight:700;color:var(--blue);text-align:center}
+.ax .v{font-size:clamp(24px,2.7vw,34px);font-weight:600;text-align:left;direction:ltr;color:var(--strong);letter-spacing:.5px}
+.ax button{min-height:38px}
+#jspd .btn,#jmode .btn{min-height:36px;padding:0;font-size:13.5px}
+.stat .btn{min-height:36px;font-size:13.5px;padding:0 8px}
+.dro+.g3 .btn{font-size:13px;line-height:1.2;padding:0 6px}
+.m3 td .num{display:inline-block}
+.pulse{animation:pl 1s ease 3}@keyframes pl{50%{box-shadow:0 0 0 4px var(--amber)}}
+/* speeds */
+.fro{display:flex;gap:6px;align-items:center}.fro .btn{min-width:42px;font-size:19px;font-weight:700;padding:0}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.gauge{display:flex;align-items:center;gap:10px}
+.gauge svg{width:78px;height:78px;flex:0 0 78px}
+.gauge b{font-size:24px;display:block;direction:ltr;text-align:start}
+/* jog */
+.pad{display:grid;grid-template-columns:repeat(3,minmax(44px,58px));grid-template-rows:repeat(3,44px);gap:6px;justify-content:center}
+.pad button{border-radius:10px;border:1px solid var(--line2);background:var(--soft);font-size:18px;font-weight:700}
+.pad button:active,.zb button:active{background:var(--bluebg);border-color:var(--blue)}
+.zb{display:grid;grid-template-rows:69px 69px;gap:6px}
+.zb button{border-radius:10px;border:1px solid var(--line2);background:var(--soft);font-size:16px;font-weight:700;width:70px}
+/* checks / lists */
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.35}
+.ck i{flex:0 0 21px;width:21px;height:21px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-style:normal;margin-top:1px;font-weight:700}
+.ck .ok{background:var(--greenbg);color:var(--green)}.ck .warn{background:var(--amberbg);color:var(--amber)}.ck .bad{background:var(--redbg);color:var(--red)}
+.ck small{display:block;font-size:12px;color:var(--mute)}
+.bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.pbar i{background:linear-gradient(90deg,var(--run),#6fb4ef)}
+.hint{background:var(--bluebg);border-radius:9px;padding:9px 12px;font-size:13.5px;color:var(--onacc)}
+.list{display:flex;flex-direction:column}
+.list>div{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.list>div:first-child{border-top:0}
+.tag{padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(5,8,10,.6);display:flex;align-items:center;justify-content:center;z-index:9}
+.modal .card{width:min(720px,92vw);max-height:84vh;overflow:auto;background:var(--card)}
+#mLine{background:transparent;inset-block:0;inset-inline-start:auto;inset-inline-end:0;width:min(450px,100vw);align-items:stretch;padding:12px}#mLine .card{width:100%;max-height:none;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.err{background:var(--redbg);color:var(--redink);border-radius:9px;padding:9px 12px;font-size:14px}
+#errs:empty{display:none}#errs{display:flex;flex-direction:column;gap:5px}
+input[type=number],input[type=text],select{font:inherit;font-size:15px;min-height:40px;border-radius:8px;border:1px solid var(--line2);padding:0 9px;background:var(--field);color:var(--ink);width:100%}
+.op{display:flex;gap:12px;align-items:center;background:var(--bluebg);border:1px solid var(--blue);color:var(--onacc);border-radius:9px;padding:8px 12px;font-size:15px}
+.op .sp{flex:1}.op .btn{min-height:40px}.op.bad{background:var(--redbg);color:var(--redink);border-color:var(--red)}.op.ok{background:var(--greenbg);color:var(--greenink);border-color:var(--green)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 12px;font-size:13.5px;margin-top:8px}.kv span{color:var(--mute)}.kv b{font-weight:600}
+.gc{font-family:Consolas,ui-monospace,monospace;font-size:13px;direction:ltr;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:5px 6px;overflow:auto;color:var(--gcink)}
+.gc div{padding:2px 6px;border-radius:5px;white-space:pre;overflow:hidden;text-overflow:ellipsis}.gc div.on{background:var(--bluebg);color:var(--onacc)}.gc i{display:inline-block;min-width:50px;color:var(--mute);font-style:normal}.gc div.on i{color:#cfd8de}
+#gcRun{flex:1 1 auto;min-height:120px}
+.steps{display:flex;flex-direction:column;gap:7px;margin-top:8px}.steps>div{display:flex;gap:10px;align-items:center;font-size:14.5px}.steps i{flex:0 0 26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line);font-style:normal;font-weight:700}.steps .done i{background:var(--greenbg);color:var(--green)}
+.pre{display:flex;gap:10px;align-items:center;text-align:start;min-height:48px;border-radius:9px;border:1px solid var(--line2);background:var(--field);padding:7px 11px;font-size:14px;width:100%}
+.pre i{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--mute);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.pre.on{border-color:var(--green);background:var(--greenbg)}.pre.on i{background:var(--green);border-color:var(--green);color:var(--card)}.pre small{display:block;color:var(--mute);font-size:12px}
+.srow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.srow:first-child{border-top:0}
+.m3{width:100%;border-collapse:collapse;font-size:14px}.m3 th{color:var(--mute);font-weight:600;font-size:12.5px;text-align:start;padding:6px 8px;border-bottom:1px solid var(--line)}.m3 td{padding:8px;border-bottom:1px solid var(--line)}.m3 td.n{color:var(--blue);font-weight:700;font-size:16px}
+.set2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:start}
+/* 1.6.1 remote control from the system */
+#rmBox{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(40,6,4,.72)}
+#rmBox .card{width:min(640px,92vw);background:var(--redbg);border:3px solid var(--red);text-align:center;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:center}
+#rmBox.r{background:rgba(5,8,10,.55)}#rmBox.r .card{background:var(--card);border-color:var(--amber)}
+#rmBox b.t{font-size:26px;line-height:1.35}#rmBox .n{font-size:64px;font-weight:700;color:var(--amberink);line-height:1}
+#rmBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:10px;align-items:center;background:var(--amberbg);border:2px solid var(--amber);color:var(--amberink);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px}
+html.remote .app{height:100vh}
+@media (max-width:900px){.tabs{flex-wrap:wrap}.app{height:auto;min-height:100vh;grid-template-rows:auto auto}.mid,.bot{grid-template-columns:1fr}.cv{min-height:340px}.pane{min-height:420px}.set2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="mid">
+  <!-- ===== side: the job (file, checks, before-start, stop reason, bit change, code) ===== -->
+  <aside class="panel">
+   <div class="ph" data-t="p_job">الشغلانة</div>
+   <div class="col" id="tab-run">
+      <section class="card" id="cJob">
+        <span class="mute" data-t="job_l">الملف</span>
+        <div class="row" style="margin-top:6px"><div style="flex:1;font-weight:700;font-size:15px;word-break:break-all" id="jobN">—</div>
+          <button class="btn dark" id="bPick" data-t="pick">اختار ملف</button></div>
+        <div class="mute" id="jobM" style="margin-top:4px"></div>
+        <div class="kv hide" id="jobKV"></div>
+        <div class="g2 hide" style="margin-top:9px" id="jobBtns"><button class="btn" id="bOutline" data-t="outline">لفّة حوالين الشغلانة</button><button class="btn" id="bFromLine" data-t="fromline">ابدأ من سطر…</button></div>
+      </section>
+      <section class="card" id="cCheck">
+        <div class="row" style="margin-bottom:8px"><b style="font-size:15px" data-t="chk_t">فحص قبل القص</b><span class="mute" data-t="chk_s">البرنامج بيراجع لوحده</span></div>
+        <div id="checks" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="row" style="margin-top:9px">
+          <span class="mute" data-t="sheet">سمك اللوح</span>
+          <input type="number" id="sheetT" step="0.5" min="1" max="100" style="width:84px">
+          <select id="sheetM" style="width:124px"><option>MDF</option><option value="أبلكاش">أبلكاش</option><option value="خشب طبيعي">خشب طبيعي</option><option value="أكريليك">أكريليك</option></select>
+        </div>
+        <button class="btn dark" style="width:100%;margin-top:9px" id="bZeroZ" data-t="zeroz">صفّر Z على وش اللوح</button>
+      </section>
+      <section class="card hide" id="cPre">
+        <div class="row" style="margin-bottom:6px"><b style="font-size:15px" data-t="pre_t">قبل ما تبدأ</b><span class="sp"></span><span class="mute" id="preN"></span></div>
+        <div id="preList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </section>
+      <section class="card hide" id="cTc">
+        <b style="font-size:16px" data-t="tc_t">تغيير البنطة</b>
+        <div class="mute" id="tcMeta" style="margin-top:4px"></div>
+        <div class="steps" id="tcSteps"></div>
+        <button class="big go" style="margin-top:10px" id="bTcGo" data-t="tc_go">كمّل بالبنطة الجديدة</button>
+      </section>
+      <section class="card hide" id="cReason">
+        <b style="font-size:16px" data-t="why">إيه اللي حصل؟</b>
+        <div class="mute" id="rsMeta" style="margin:4px 0 9px"></div>
+        <div class="g2" id="reasons"></div>
+        <div class="hint" style="margin-top:9px" id="rsHint" data-t="rs_hint">بعد ما تختار السبب، صلّح المشكلة، وبعدين كمّل.</div>
+        <div id="rzBox" class="hide" style="margin-top:9px;display:flex;flex-direction:column;gap:6px">
+          <button class="btn dark" style="min-height:52px;font-size:16px" id="bRz"></button>
+          <div class="mute" id="rzNote"></div>
+        </div>
+      </section>
+      <div class="mute" style="margin-top:2px" data-t="gc_t">الكود</div>
+      <div class="gc" id="gcRun"></div>
+   </div>
+  </aside>
+
+  <!-- ===== center: tabs + the drawing ===== -->
+  <section class="center">
+   <div class="tabs">
+     <button class="tab on" data-tab="run" data-t="t_run">الرئيسية</button>
+     <button class="tab" data-tab="files" data-t="t_files">الملفات</button>
+     <button class="tab" data-tab="bits" data-t="t_bits">البنط</button>
+     <button class="tab" data-tab="maint" data-t="t_maint">الصيانة</button>
+     <button class="tab" data-tab="set" data-t="t_set">الإعدادات</button>
+     <span class="sp"></span>
+     <span id="pCloud" class="pill"></span>
+     <button class="btn" id="lang" style="min-height:40px">EN</button>
+   </div>
+   <div id="errs"></div>
+   <div id="opBar" class="op hide"><b id="opT"></b><span id="opS"></span><span class="sp"></span><button class="btn hide" id="opGo"></button><button class="btn" id="opX"></button></div>
+
+   <div class="pane" id="pane-run">
+     <div class="drawhd"><b id="fname" data-t="nofile">مفيش ملف مفتوح</b><span class="mute" id="fmeta"></span><span class="sp"></span><span class="mute" id="pcs"></span></div>
+     <div class="cv"><canvas id="cv"></canvas>
+       <div class="lgs"><span class="lg"><i style="background:var(--green)"></i><span data-t="lg_done">خلص</span></span><span class="lg"><i style="background:var(--blue)"></i><span data-t="lg_cut">قص</span></span><span class="lg"><i style="background:var(--rapid)"></i><span data-t="lg_rapid">رجوع من غير قص</span></span></div>
+     </div>
+   </div>
+   <div class="pane list-pane hide" id="pane-files">
+     <div class="row"><b style="font-size:16px" data-t="pick_t">اختار ملف القص</b><span class="sp"></span><span class="mute" data-t="files_h">الملفات المعتمدة من السيستم + الفلاشة</span></div>
+     <div class="list" id="jobs"></div>
+   </div>
+   <div class="pane list-pane hide" id="pane-bits">
+     <div class="row"><b style="font-size:16px" data-t="bits">البنط</b><span class="sp"></span><button class="btn dark" id="bNewBit" data-t="newbit">+ بنطة جديدة</button></div>
+     <div class="list" id="bits"></div>
+   </div>
+   <div class="pane list-pane hide" id="pane-maint">
+     <div class="row"><b style="font-size:16px" data-t="maint">صيانة المكنة</b><span class="sp"></span><span class="mute" id="cutH"></span></div>
+     <div class="list" id="maint"></div>
+   </div>
+   <div class="pane list-pane hide" id="pane-set">
+     <div class="set2">
+      <section class="card">
+        <div class="row"><b style="font-size:16px" data-t="m3_t">إعدادات Mach3</b><span class="sp"></span><span class="mute" id="m3P"></span></div>
+        <div class="mute" style="margin:4px 0 8px" data-t="m3_h">الأرقام دي جاية من Mach3 نفسه — للقراية بس. أي تعديل بيتعمل من Mach3.</div>
+        <table class="m3"><thead><tr><th data-t="m3_ax">المحور</th><th data-t="m3_st">خطوات / مم</th><th data-t="m3_v">أقصى سرعة (مم/د)</th><th data-t="m3_a">التسارع</th><th data-t="m3_l">الحدود (مم)</th></tr></thead><tbody id="m3B"></tbody></table>
+        <div class="kv" id="m3K"></div>
+        <button class="btn hide" style="width:100%;margin-top:10px" id="bEngine" data-t="engine">افتح Mach3</button>
+      </section>
+      <div class="col" style="overflow:visible">
+       <section class="card">
+         <b style="font-size:16px" data-t="safe_t">الأمان</b>
+         <div id="safety" style="margin-top:6px"></div>
+       </section>
+       <section class="card">
+         <b style="font-size:16px" data-t="set_t">إعدادات الشاشة</b>
+         <div class="g3" style="margin-top:9px"><label><span class="mute" data-t="s_plate">سُمك لوح القياس (مم)</span><input type="number" id="sPlate" step="0.01" min="0" max="60"></label>
+         <label><span class="mute" data-t="s_pfeed">سرعة النزول عليه</span><input type="number" id="sPfeed" min="20" max="600"></label>
+         <label><span class="mute" data-t="s_zt">مشوار Z (مم)</span><input type="number" id="sZt" min="50" max="400"></label></div>
+         <button class="btn dark" style="width:100%;margin-top:9px" id="sSave" data-t="save">حفظ</button>
+       </section>
+      </div>
+     </div>
+   </div>
+  </section>
+
+  <!-- ===== status column ===== -->
+  <aside class="panel stat">
+   <button class="estop" id="estop" data-t="estop">وقّف فورًا</button>
+   <span id="pState" class="pill"><i></i><span></span></span>
+   <div class="ph" style="margin-top:2px" data-t="p_in">المداخل</div>
+   <div class="leds" id="leds"></div>
+   <div class="ph" style="margin-top:2px" data-t="goto_t">روح لـ</div>
+   <div class="col" style="gap:6px">
+     <button class="btn dark" id="bGoZero" data-t="gozero">روح لزيرو اللوح</button>
+     <button class="btn" id="bPark" data-t="park">اركن (مكان التغيير)</button>
+     <button class="btn" id="bParkSet" data-t="park_set">سجّل مكان الركن هنا</button>
+     <button class="btn" id="bHome2" data-t="home_b">Home — ارجع للبداية</button>
+     <button class="btn hide" id="bRz2"></button>
+   </div>
+  </aside>
+ </div>
+
+ <div class="bot">
+  <!-- ===== program ===== -->
+  <section class="panel">
+   <div class="ph" data-t="p_prog">البرنامج</div>
+   <div class="col">
+      <section id="cOn">
+        <div style="font-size:16px;font-weight:700;margin-bottom:5px" data-t="on_t">المكنة مقفولة</div>
+        <div class="mute" style="margin-bottom:9px" data-t="on_d">اتأكد إن زرار الطوارئ الأحمر اللي على المكنة مش مضغوط، وبعدين شغّل.</div>
+        <button class="big go" id="bOn" data-t="on_b">شغّل المكنة</button>
+      </section>
+      <section id="cHome">
+        <div style="font-size:16px;font-weight:700;margin-bottom:5px" data-t="home_t">رجّع المكنة لنقطة البداية</div>
+        <div class="mute" style="margin-bottom:9px" data-t="home_d">المكنة لازم تعرف مكانها الأول. هتتحرك لوحدها لحد الحساسات. شيل أي حاجة من على الطاولة.</div>
+        <button class="big go" id="bHome" data-t="home_b">Home — ارجع للبداية</button>
+      </section>
+      <section class="hide" id="cRun">
+        <div class="row"><span style="font-size:30px;font-weight:700" id="pct">0%</span><span class="sp"></span><span class="mute" data-t="left">فاضل</span><b style="font-size:22px" id="left">—</b></div>
+        <div class="bar pbar" style="margin:7px 0"><i id="prog" style="width:0%"></i></div>
+        <div class="row mute"><span id="elap"></span><span class="sp"></span><span id="eta"></span></div>
+      </section>
+      <span class="sp"></span>
+      <div id="startWrap">
+        <button class="big go" id="bStart" disabled data-t="start">ابدأ القص</button>
+        <div class="mute" style="text-align:center;margin-top:6px" id="why"></div>
+      </div>
+      <div id="runBtns" class="g2 hide">
+        <button class="btn warn" style="min-height:66px;font-size:20px" id="bPause" data-t="pause">وقّف مؤقت</button>
+        <button class="btn redo" style="min-height:66px;font-size:20px" id="bAbort" data-t="abort">إلغاء</button>
+      </div>
+      <div id="contBtns" class="hide" style="display:flex;flex-direction:column;gap:7px">
+        <button class="big go" style="min-height:62px;font-size:19px" id="bCont"></button>
+        <div class="g2"><button class="btn" id="bResume" data-t="resume_here">كمّل من مكانها بالظبط</button><button class="btn redo" id="bDismiss" data-t="dismiss">إلغاء اللوح</button></div>
+        <button class="btn" id="bFromLine2" data-t="fromline">ابدأ من سطر…</button>
+      </div>
+   </div>
+  </section>
+
+  <!-- ===== DRO ===== -->
+  <section class="panel">
+   <div class="ph" data-t="p_dro">مكان البنطة (مم)</div>
+   <div class="dro">
+     <div class="ax"><span class="n">X</span><span class="v" id="dx">0.00</span><button class="btn" data-z="X" data-t="z0">صفّر</button></div>
+     <div class="ax"><span class="n">Y</span><span class="v" id="dy">0.00</span><button class="btn" data-z="Y" data-t="z0">صفّر</button></div>
+     <div class="ax"><span class="n">Z</span><span class="v" id="dz">0.00</span><button class="btn dark" id="bZz" data-z="Z" data-t="z0">صفّر</button></div>
+   </div>
+   <div class="g3">
+     <button class="btn" data-z="XY" data-t="zero_xy">صفّر X و Y مع بعض</button>
+     <button class="btn dark" id="bProbe" data-t="probe_s">قيس Z بلوح القياس</button>
+     <button class="btn dark hide" id="bZeroA" data-z="A" data-t="zero_a">A = 0 (الروتاري)</button>
+   </div>
+   <div class="mute" style="font-size:12px" data-t="zero_h">حرّك البنطة لركن اللوح ودوس X و Y. انزل بالبنطة لحد ما تلمس وش اللوح ودوس Z.</div>
+  </section>
+
+  <!-- ===== speeds + bit ===== -->
+  <section class="panel">
+   <div class="ph" data-t="p_spd">السرعات</div>
+   <div id="feedRow">
+     <div class="row"><span class="mute" data-t="speed">سرعة القص</span><span class="sp"></span><b class="num" id="feedv">100%</b></div>
+     <div class="fro" style="margin-top:4px"><button class="btn" id="fDn">−</button><input type="range" id="feed" min="10" max="150" step="5"><button class="btn" id="fUp">+</button></div>
+     <button class="btn" style="width:100%;margin-top:5px;min-height:34px;font-size:13px" id="f100" data-t="f100">رجّعها 100%</button>
+   </div>
+   <div class="gauge">
+     <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#283540" stroke-width="8"/><circle id="spRing" cx="40" cy="40" r="32" fill="none" stroke="#3fb36b" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 201" transform="rotate(-90 40 40)"/></svg>
+     <div><span class="mute" data-t="spindle">السبندل</span><b id="spV">0</b><span class="mute num" id="dfs"></span></div>
+   </div>
+   <section class="card" id="cBit" style="padding:8px 10px">
+     <div class="row" style="justify-content:space-between;font-size:14px"><b id="bitN">—</b><span class="mute" id="bitH"></span></div>
+     <div class="bar" style="margin-top:6px"><i id="bitBar"></i></div>
+   </section>
+  </section>
+
+  <!-- ===== jog ===== -->
+  <section class="panel">
+   <div class="ph" data-t="p_jog">التحريك</div>
+   <div class="g3" id="jspd"><button class="btn" data-s="600" data-t="slow">بطيء</button><button class="btn sel" data-s="3000" data-t="mid">متوسط</button><button class="btn" data-s="9000" data-t="fast">سريع</button></div>
+   <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px" id="jmode"><button class="btn sel" data-m="0" data-t="cont">مستمر</button><button class="btn" data-m="10">10</button><button class="btn" data-m="1">1</button><button class="btn" data-m="0.1">0.1</button><button class="btn" data-m="0.01">0.01</button></div>
+   <div class="row" style="justify-content:center;gap:12px">
+     <div class="pad">
+       <span></span><button data-ax="1" data-d="1">Y+</button><span></span>
+       <button data-ax="0" data-d="1">X+</button><span></span><button data-ax="0" data-d="-1">X−</button>
+       <span></span><button data-ax="1" data-d="-1">Y−</button><span></span>
+     </div>
+     <div class="zb"><button data-ax="2" data-d="1">Z+ ▲</button><button data-ax="2" data-d="-1">Z− ▼</button></div>
+   </div>
+   <div class="mute" id="jogNote" style="font-size:12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+  </section>
+ </div>
+</div>
+
+<div id="rmBox" class="hide"><div class="card"><b class="t" id="rmT"></b><div class="n num" id="rmN"></div><div class="mute" id="rmS"></div><button class="btn redo" style="min-height:64px;font-size:21px;width:100%" id="rmX"></button></div></div>
+<div id="rmBar" class="hide"><span id="rmBt"></span><button class="btn redo" style="min-height:34px" id="rmBx"></button></div>
+<div class="modal hide" id="mPick"><div class="card"><button class="btn" id="mPickX">✕</button></div></div>
+<div class="modal hide" id="mNews"><div class="card">
+  <b style="font-size:19px" id="nwT"></b>
+  <div class="g2" style="margin-top:12px" id="nwC"></div>
+  <button class="btn dark" style="width:100%;margin-top:12px;min-height:52px;font-size:17px" id="nwX"></button>
+</div></div>
+<div class="modal hide" id="mLine"><div class="card">
+  <div class="row" style="margin-bottom:8px"><b style="font-size:17px" data-t="fl_t">ابدأ من سطر</b><span class="sp"></span><button class="btn" id="mLineX">✕</button></div>
+  <div class="mute" data-t="fl_h">اكتب رقم السطر، أو دوس على الرسمة عند المكان اللي عايز تبدأ منه.</div>
+  <div class="row" style="margin-top:8px"><input type="number" id="flN" min="1" style="width:140px"><button class="btn" id="flUp">▲</button><button class="btn" id="flDn">▼</button><span class="sp"></span><span class="mute" id="flInfo"></span></div>
+  <div class="gc" id="gcPick" style="margin-top:8px;max-height:240px"></div>
+  <div class="hint" style="margin-top:8px" data-t="fl_safe">البداية آمنة: البنطة تطلع لفوق، السبندل يلف، تروح فوق النقطة، وتنزل ببطء.</div>
+  <button class="big go" style="margin-top:10px" id="flGo" data-t="fl_go">ابدأ من السطر ده</button>
+</div></div>
+<div class="modal hide" id="mBit"><div class="card">
+  <b style="font-size:17px" data-t="newbit">+ بنطة جديدة</b>
+  <div class="g3" style="margin-top:10px"><label><span class="mute" data-t="b_d">المقاس (مم)</span><input type="number" id="nbD" value="8" step="0.5"></label>
+  <label><span class="mute" data-t="b_n">الاسم</span><input type="text" id="nbN"></label>
+  <label><span class="mute" data-t="b_l">عمرها (ساعة)</span><input type="number" id="nbL" value="60"></label></div>
+  <div class="g2" style="margin-top:12px"><button class="btn dark" id="nbOk" data-t="save">حفظ</button><button class="btn" id="nbX" data-t="cancel">إلغاء</button></div>
+</div></div>
+<script>
+const TOKEN="__TOKEN__";
+const T={ar:{},en:{title:"CNC machine",t_run:"Main",t_files:"Files",t_bits:"Bits",t_maint:"Care",t_set:"Settings",p_job:"Job",gc_t:"Code",files_h:"Approved files from the system + USB",m3_t:"Mach3 settings",m3_h:"These numbers come from Mach3 itself — read only. Change them in Mach3.",m3_ax:"Axis",m3_st:"Steps / mm",m3_v:"Top speed (mm/min)",m3_a:"Accel",m3_l:"Travel (mm)",p_in:"Inputs",p_prog:"Program",p_dro:"Bit position (mm)",p_spd:"Speeds",p_jog:"Jog",z0:"Zero",probe_s:"Measure Z (plate)",spindle:"Spindle",t_jog:"Move",t_tools:"Bits & care",estop:"STOP",nofile:"No file open",lg_cut:"Cut",lg_done:"Done",lg_rapid:"Move (no cut)",
+on_t:"Machine is off",on_d:"Make sure the red button on the machine is not pressed, then switch on.",on_b:"Switch on",home_t:"Home the machine",home_d:"The machine must find its position first. It moves by itself to the switches — clear the table.",home_b:"Home",
+job_l:"File",pick:"Choose file",chk_t:"Check before cutting",chk_s:"done automatically",sheet:"Sheet thickness",zeroz:"Zero Z on the sheet top",left:"Left",speed:"Feed",why:"What happened?",rs_hint:"Pick the reason, fix it, then continue.",
+start:"Start cutting",pause:"Pause",abort:"Cancel",resume_here:"Continue exactly here",dismiss:"Cancel the sheet",jog_t:"Move the machine",slow:"Slow",mid:"Medium",fast:"Fast",cont:"Hold",
+zero_t:"Zero here (sheet corner)",zero_xy:"Zero X and Y",zero_h:"Move the bit to the sheet corner and press X and Y. Lower the bit to touch the sheet and press Z.",bits:"Bits",newbit:"+ New bit",maint:"Machine care",pick_t:"Choose the cutting file",
+b_d:"Size (mm)",engine:"Open Mach3",pre_t:"Before you start",outline:"Trace the outline",fromline:"Start from a line…",f100:"Back to 100%",tc_t:"Bit change",tc_go:"Continue with the new bit",probe_b:"Measure Z with the touch plate",goto_t:"Go to",gozero:"Go to the sheet zero",park:"Park (change place)",park_set:"Save the park place here",goto_h:"The bit goes up first, then moves.",safe_t:"Safety",set_t:"Screen settings",s_plate:"Plate thickness (mm)",s_pfeed:"Probe feed",s_zt:"Z travel (mm)",fl_t:"Start from a line",fl_h:"Type the line number, or tap the drawing where you want to start.",fl_safe:"Safe start: the bit goes up, the spindle starts, it moves over the point and goes down slowly.",fl_go:"Start from this line",b_n:"Name",b_l:"Life (hours)",save:"Save",cancel:"Cancel"}};
+let L=localStorage.getItem("nfl")||"ar";
+const AR={st_estop:"طوارئ",st_off:"مقفولة",st_ready:"جاهزة",st_run:"بتقص",st_pause:"واقفة",st_home:"محتاجة Home",cl_ok:"متوصلة بالسيستم",cl_no:"مش متوصلة بالنت",cl_pair:"مستنية الربط",
+c_rot:"ملف روتاري (محور A)",c_rot_d:"ركّب الروتاري وافتح Mach3 ببروفايل الروتاري. صفّر X وZ وA على الخشبة. اللفّة والبدء من سطر مش متاحين هنا.",e_rotary:"ده مش متاح في ملفات الروتاري — ابدأ الملف من الأول",zero_a:"A = 0 (الروتاري)",pre_rprof:"Mach3 مفتوح ببروفايل الروتاري",pre_rprof_s:"«23082 - rotary»",pre_rhold:"الخشبة مربوطة كويس في الروتاري ومتسنترة",c_small:"القطع الصغيرة ليها تابس",c_small_b:"قطعة صغيرة من غير تابس",c_small_d:"ممكن تطير أو تتكسر في الآخر — ثبّتها بمسمار/دبل فيس أو اتأكد من التابس",c_table:"الرسمة جوه الطاولة",c_table_b:"الرسمة أكبر من الطاولة",c_depth:"العمق",c_depth_d:"على لوح",c_bit:"البنطة المركّبة زي الملف",c_bit_b:"البنطة غلط: الملف عايز",c_bit_m:"مركّب",c_speed:"السرعة مناسبة",c_speed_b:"سرعة السبندل أعلى من المكنة",
+c_life:"البنطة تكفي الملف ده",c_life_w:"البنطة قرّبت تخلص",c_life_b:"البنطة خلصت عمرها — غيّرها",c_life_d:"فاضلها",c_zero:"Z اتصفّر على وش اللوح",c_zero_b:"Z لسه ما اتصفّرش على وش اللوح",c_read:"في سطر مش مفهوم في الملف",
+w_on:"شغّل المكنة الأول",w_home:"اعمل Home الأول",w_file:"اختار ملف",w_busy:"المكنة مشغولة",w_zero:"صفّر Z",w_table:"الرسمة أكبر من الطاولة",w_depth:"العمق أكبر من اللوح",w_bit:"غيّر البنطة",w_speed:"السرعة",w_life:"غيّر البنطة",w_read:"الملف فيه غلط",w_ok:"كل الفحوصات تمام ✓ · «ابدأ» من هنا بس",
+r_bit_broke:"البنطة اتكسرت",r_bit_change:"بغيّر البنطة",r_sheet:"اللوح اتحرك",r_dust:"الشفاط اتسد",r_power:"الكهربا قطعت",r_other:"حاجة تانية",
+cont_piece:"كمّل من أول القطعة",rz_xyz:"رجّع زيرو اللوح لوحده (X Y Z)",rz_xy:"رجّع زيرو X و Y لوحده",rz_note_xyz:"محفوظ من الـHome — مش محتاج تصفّر بإيدك",rz_note_xy:"البنطة اتغيّرت: صفّر Z بالورقة بعد كده",rz_need_home:"اعمل Home الأول، وبعدين الزيرو يرجع لوحده",rz_done:"الزيرو رجع ✓",rz2:"رجّع آخر زيرو محفوظ",rz_moved:"اللوح اتحرك — صفّر من جديد",rz_moved_n:"الزيرو القديم مابقاش على اللوح. من «حرّك المكنة» صفّر X و Y على ركن اللوح وZ بالورقة، وابدأ اللوح من الأول أو من أول القطعة.",piece:"القطعة",of:"من",hours:"ساعة",min:"د",hr:"س",ends:"هيخلص",
+m_done_today:"اتعملت ✓",m_left_h:"فاضل %s ساعة",m_left_d:"فاضل %s يوم",m_due:"مطلوبة دلوقتي",m_btn:"اتعملت",b_mounted:"مركّبة دلوقتي",b_mount:"ركّبتها",b_reset:"جديدة",b_change:"غيّرها",b_near:"قرّبت",b_good:"كويسة",
+cut_month:"إجمالي القص",mm:"مم",stopped_at:"وقفت في",line:"سطر",power_note:"الجهاز اتقفل وهو بيقص. اعمل Home وصفّر Z تاني، وبعدين كمّل.",usb:"فلاشة",queue:"من السيستم",c_limits:"جوه حدود المكنة",c_limits_b:"بيطلع برّه حدود المكنة:",c_limits_w:"حدود المكنة هتتعرف بعد Home",c_bits:"الملف فيه بنط:",c_bits_b:"ركّب الأولى:",w_limits:"برّه حدود المكنة",w_bits:"ركّب البنطة الأولى",k_time:"الوقت المتوقع",k_size:"المقاس",k_depth:"العمق",k_bits:"البنط",k_feed:"السرعات",k_lines:"السطور",elapsed:"عدّى",op_probe:"قياس Z",op_gozero:"رايح للزيرو",op_park:"رايح يركن",op_outline:"لفّة حوالين الشغلانة",ops_start:"بيبدأ…",ops_up:"البنطة طالعة لفوق…",ops_xy:"بيتحرك…",ops_down:"نازل فوق اللوح…",ops_go:"رايح لأول ركن…",ops_around:"بيلف حوالين الشغلانة…",ops_touch:"المس لوح القياس في البنطة (اختبار التوصيل)",ops_place:"تمام ✓ — حط اللوح على وش اللوح الخشب تحت البنطة",ops_probing:"بينزل يقيس…",op_go:"ابدأ القياس",op_stop:"وقّف",op_ok:"خلص ✓",op_close:"تمام",e_probe_stuck:"لوح القياس لازق في البنطة أو السلك فيه مشكلة — شيله وجرّب تاني",e_probe_notouch:"ماحسّيتش باللمسة — اتأكد من المشبك والسلك",e_probe_miss:"البنطة نزلت ومالمستش اللوح — اتأكد إن اللوح تحت البنطة",e_stopped:"اتوقف",e_timeout:"الوقت خلص",e_home:"اعمل Home الأول",e_limit:"ده برّه حدود المكنة",e_file:"اختار ملف الأول",e_estop:"اتضغط الطوارئ",e_plate_t:"اكتب سُمك لوح القياس من «الإعدادات»",e_offline:"مش متصل بالمكنة — دوس «اتصال» فوق",m3_port:"عنوان البورت",rm_t:"⚠ الإدارة هتشغّل المكنة من بعيد — ابعد عن المكنة",rm_s:"لو في حد جنب المكنة أو مش جاهزة، دوس إلغاء",rm_x:"إلغاء — متشغّلش",rm_armed:"الإدارة بتحرّك المكنة من بعيد",rm_bx:"وقّف التحكم من بعيد",rr_t:"المكنة بتنبّه اللي جنبها دلوقتي",rr_s:"الأمر هيتنفّذ لوحده بعد العدّ",rr_x:"إلغاء",rr_cancelled:"العامل لغى الأمر من عند المكنة",rr_armed:"التحريك من بعيد مسموح",rr_done:"اتنفّذ ✓",e_remote_wait:"استنى — في أمر مستني العدّ",e_noscreen:"شاشة المكنة الذكية مقفولة على الجهاز",e_remote:"الأمر ده مش متاح من بعيد",rc_run:"ابدأ القص",rc_run_from:"ابدأ من سطر",rc_continue:"كمّل القطعة",rc_resume:"كمّل القص",rc_home:"Home",rc_reset:"تشغيل المكنة",rc_jog:"التحريك",rc_jogstep:"التحريك",rc_gozero:"روح لزيرو اللوح",rc_park:"اركن",rc_outline:"لفّة حوالين الشغلانة",rc_probe:"قياس Z",rc_probe_go:"قياس Z",rc_tc_continue:"كمّل بالبنطة الجديدة",w_ok_r:"كل الفحوصات تمام ✓",m3_none:"Mach3 مش ظاهر — افتحه ببروفايل المكنة",l_estop:"زرار الطوارئ",l_probe:"لوح القياس",l_home:"Home",l_lim:"حدود الحركة",l_cloud:"السيستم",l_spin:"السبندل",e_probe_wire:"لوح القياس مش متوصل بالكارت لسه",e_home_jog:"الحركة المستمرة بعد Home بس — استخدم الخطوات",e_bit:"ركّب البنطة المطلوبة الأول",e_line:"رقم السطر غلط",tc_meta:"الجزء %a من %b — البنطة الجاية: %c",tc_s1:"روح لمكان التغيير",tc_s1b:"روح",tc_s2:"ركّب البنطة: ",tc_s2b:"ركّبتها",tc_s3:"قيس Z بلوح القياس (أو صفّر Z بإيدك)",tc_s3b:"قيس دلوقتي",s_estop:"زرار الطوارئ متوصل بالبرنامج",s_estop_b:"زرار الطوارئ مش متوصل بالبرنامج — البرنامج مش بيحس بيه",s_probe:"لوح القياس متوصل",s_probe_b:"لوح القياس مش متوصل لسه",s_lim:"حدود الحركة شغالة (من الـHome)",s_lim_b:"حدود الحركة هتشتغل بعد أول Home",s_mach:"حدود Mach3 نفسه",s_on:"شغالة",s_off:"مقفولة",s_pins:"المداخل الفاضية في الكارت:",jog_cont_h:"الحركة المستمرة: سيب صباعك تقف. شغالة بعد Home بس.",jog_lim:"وصلت لآخر الحركة",saved:"اتحفظ ✓",fl_piece:"القطعة",pre_thick:"قست سُمك اللوح بالكاليبر",pre_thick_s:"ومكتوب في الشاشة:",pre_flat:"اللوح مستوي والطبلية نضيفة من غير نشارة",pre_clamps:"المسامير والكلّابات برّه منطقة القص",pre_clamps_s:"اعمل «لفّة حوالين الشغلانة» وشوف بعينك",pre_clamps_ok:"اللفّة اتعملت ✓",pre_bit:"البنطة صح وحادّة ومربوطة كويس",pre_dust:"الشفاط شغال",pre_new:"لو الملف أو الخامة جديدة: هقف جنب المكنة في أول قطعة وأقيسها",pre_done:"كله تمام ✓",w_list:"علّم على «قبل ما تبدأ»",fl_bit:"البنطة",park_saved:"مكان الركن اتسجّل ✓",nojobs:"مفيش ملفات. الملفات المعتمدة من السيستم بتنزل هنا لوحدها، أو حط فلاشة."};
+const EN={st_estop:"E-stop",st_off:"Off",st_ready:"Ready",st_run:"Cutting",st_pause:"Stopped",st_home:"Needs home",cl_ok:"Online",cl_no:"Offline",cl_pair:"Waiting to pair",
+c_rot:"Rotary file (A axis)",c_rot_d:"Mount the rotary and open Mach3 with the rotary profile. Zero X, Z and A on the wood. Outline and start-from-line are not available here.",e_rotary:"Not available for rotary files — start the file from the beginning",zero_a:"A = 0 (rotary)",pre_rprof:"Mach3 is open with the rotary profile",pre_rprof_s:"«23082 - rotary»",pre_rhold:"The wood is held tight and centred in the rotary",c_small:"Small parts have tabs",c_small_b:"small part(s) without tabs",c_small_d:"They can fly or break at the end — screw/tape them or check the tabs",c_table:"Fits the table",c_table_b:"Bigger than the table",c_depth:"Depth",c_depth_d:"on a sheet of",c_bit:"Mounted bit matches the file",c_bit_b:"Wrong bit: file needs",c_bit_m:"mounted",c_speed:"Speeds OK",c_speed_b:"Spindle speed above the machine",
+c_life:"Bit life is enough",c_life_w:"Bit is near its end",c_life_b:"Bit is worn out — change it",c_life_d:"left",c_zero:"Z zeroed on the sheet",c_zero_b:"Z not zeroed on the sheet yet",c_read:"A line in the file can't be read",
+w_on:"Switch on first",w_home:"Home first",w_file:"Choose a file",w_busy:"Machine busy",w_zero:"Zero Z",w_table:"Too big for the table",w_depth:"Deeper than the sheet",w_bit:"Change the bit",w_speed:"Speed",w_life:"Change the bit",w_read:"File error",w_ok:"All checks passed ✓ · Start only here",
+r_bit_broke:"Bit broke",r_bit_change:"Changing the bit",r_sheet:"Sheet moved",r_dust:"Dust hose blocked",r_power:"Power cut",r_other:"Something else",
+cont_piece:"Continue from the piece start",rz_xyz:"Put the sheet zero back (X Y Z)",rz_xy:"Put X and Y zero back",rz_note_xyz:"Saved from home — no manual zeroing",rz_note_xy:"New bit: zero Z on the sheet afterwards",rz_need_home:"Home first, then the zero comes back by itself",rz_done:"Zero restored ✓",rz2:"Restore the last saved zero",rz_moved:"Sheet moved — zero again",rz_moved_n:"The old zero is no longer on the sheet. Zero X and Y on the sheet corner and Z on its top, then continue.",piece:"Piece",of:"of",hours:"h",min:"m",hr:"h",ends:"ends",
+m_done_today:"Done ✓",m_left_h:"%s h left",m_left_d:"%s days left",m_due:"Due now",m_btn:"Done",b_mounted:"mounted",b_mount:"Mounted it",b_reset:"New",b_change:"Change it",b_near:"Near end",b_good:"Good",
+cut_month:"Total cutting",mm:"mm",stopped_at:"Stopped at",line:"line",power_note:"The PC went off while cutting. Home and zero Z again, then continue.",usb:"USB",queue:"From the system",c_limits:"Inside the machine limits",c_limits_b:"Goes past the machine limits:",c_limits_w:"Limits are known after Home",c_bits:"Bits in this file:",c_bits_b:"Mount the first one:",w_limits:"Past the limits",w_bits:"Mount the first bit",k_time:"Estimated time",k_size:"Size",k_depth:"Depth",k_bits:"Bits",k_feed:"Feeds",k_lines:"Lines",elapsed:"elapsed",op_probe:"Measuring Z",op_gozero:"Going to zero",op_park:"Parking",op_outline:"Tracing the outline",ops_start:"Starting…",ops_up:"Bit going up…",ops_xy:"Moving…",ops_down:"Going down over the sheet…",ops_go:"Going to the first corner…",ops_around:"Going around the job…",ops_touch:"Touch the plate to the bit (contact test)",ops_place:"OK ✓ — put the plate on the sheet under the bit",ops_probing:"Going down to measure…",op_go:"Start measuring",op_stop:"Stop",op_ok:"Done ✓",op_close:"OK",e_probe_stuck:"The plate is touching or its wire has a fault — remove it and try again",e_probe_notouch:"No touch felt — check the clip and the wire",e_probe_miss:"The bit went down and did not touch the plate — check the plate is under it",e_stopped:"Stopped",e_timeout:"Time ran out",e_home:"Home first",e_limit:"That is past the machine limits",e_file:"Choose a file first",e_estop:"E-stop pressed",e_plate_t:"Enter the plate thickness in «Settings»",e_offline:"Not connected to the machine — press «Connect» above",m3_port:"Port address",rm_t:"⚠ Management will start the machine remotely — stand clear",rm_s:"If someone is near the machine or it is not ready, press Cancel",rm_x:"Cancel — do not start",rm_armed:"Management is moving the machine remotely",rm_bx:"Stop remote control",rr_t:"The machine is warning the people near it",rr_s:"The command runs by itself after the countdown",rr_x:"Cancel",rr_cancelled:"The operator cancelled it at the machine",rr_armed:"Remote moves allowed",rr_done:"Done ✓",e_remote_wait:"Wait — a command is counting down",e_noscreen:"The smart screen is off on the machine PC",e_remote:"Not available remotely",rc_run:"Start cutting",rc_run_from:"Start from a line",rc_continue:"Continue the piece",rc_resume:"Continue cutting",rc_home:"Home",rc_reset:"Switch on",rc_jog:"Jog",rc_jogstep:"Jog",rc_gozero:"Go to the sheet zero",rc_park:"Park",rc_outline:"Trace the outline",rc_probe:"Measure Z",rc_probe_go:"Measure Z",rc_tc_continue:"Continue with the new bit",w_ok_r:"All checks passed ✓",m3_none:"Mach3 not found — open it with the machine profile",l_estop:"E-stop button",l_probe:"Touch plate",l_home:"Home",l_lim:"Move limits",l_cloud:"System",l_spin:"Spindle",e_probe_wire:"The touch plate is not wired yet",e_home_jog:"Hold-to-move works after Home only — use steps",e_bit:"Mount the bit needed first",e_line:"Wrong line number",tc_meta:"Part %a of %b — next bit: %c",tc_s1:"Go to the change place",tc_s1b:"Go",tc_s2:"Mount the bit: ",tc_s2b:"Mounted",tc_s3:"Measure Z with the plate (or zero Z by hand)",tc_s3b:"Measure now",s_estop:"The E-stop button is wired to the program",s_estop_b:"The E-stop button is NOT wired to the program — it can't feel it",s_probe:"Touch plate wired",s_probe_b:"Touch plate not wired yet",s_lim:"Move limits on (from Home)",s_lim_b:"Move limits start after the first Home",s_mach:"Mach3's own limits",s_on:"on",s_off:"off",s_pins:"Free inputs on the card:",jog_cont_h:"Hold to move, let go to stop. After Home only.",jog_lim:"End of travel",saved:"Saved ✓",fl_piece:"Piece",pre_thick:"I measured the sheet with a caliper",pre_thick_s:"and the screen says:",pre_flat:"The sheet is flat and the table is clean",pre_clamps:"Screws and clamps are outside the cut",pre_clamps_s:"Trace the outline and look",pre_clamps_ok:"Outline traced ✓",pre_bit:"The right bit, sharp and tight",pre_dust:"Dust extraction is on",pre_new:"New file or material: I'll stand by the first piece and measure it",pre_done:"All good ✓",w_list:"Tick «Before you start»",fl_bit:"Bit",park_saved:"Park place saved ✓",nojobs:"No files. Approved files from the system arrive here, or plug a USB stick."};
+const W=k=>(L==="en"?EN:AR)[k]||k;
+function tr(){document.documentElement.lang=L;document.documentElement.dir=L==="en"?"ltr":"rtl";
+ document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(!e.dataset.ar)e.dataset.ar=e.textContent;e.textContent=L==="en"?(T.en[k]||e.dataset.ar):e.dataset.ar;});
+ $("lang").textContent=L==="en"?"عربي":"EN";}
+const $=id=>document.getElementById(id);
+let PRE={f:"",on:{}};let S=null,PATH=null,pathFile="",tab="run",jogSpeed=3000,jogMode=0,busy=false,TF=null,PICK=0,GC={from:0,lines:[],file:""};
+async function cmd(b){try{const r=await fetch("/api/cmd",{method:"POST",headers:{"Content-Type":"application/json","X-Ninety-Token":TOKEN},body:JSON.stringify(b)});const j=await r.json();if(j&&j.err==="token")setTimeout(()=>location.reload(),300);return j;}catch(e){return {ok:false,err:String(e)}}}
+function fmtT(s){s=Math.max(0,Math.round(s));if(s<120)return `${s} ${L==="en"?"s":"ث"}`;const h=Math.floor(s/3600),m=Math.round((s%3600)/60);return h?`${h} ${W("hr")} ${m} ${W("min")}`:`${m} ${W("min")}`}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// ---- drawing
+function draw(){const cv=$("cv"),r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;const CS=getComputedStyle(document.documentElement),C=k=>CS.getPropertyValue(k).trim();cv.width=r.width*dpr;cv.height=r.height*dpr;
+ const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);
+ const tx=(S&&S.table)||[2050,4050];const bx=PATH&&PATH.bounds;
+ // the view: the file (plus a margin), or the whole table when no file. Machine Y (long side) runs left→right.
+ let x0=0,x1=tx[0],y0=0,y1=tx[1];
+ if(bx&&(bx.x1>bx.x0||bx.y1>bx.y0)){const m=Math.max(20,0.06*Math.max(bx.x1-bx.x0,bx.y1-bx.y0));x0=Math.min(0,bx.x0)-m;x1=bx.x1+m;y0=Math.min(0,bx.y0)-m;y1=bx.y1+m;}
+ const W0=y1-y0,H0=x1-x0,pad=16,sc=Math.min((r.width-2*pad)/W0,(r.height-2*pad)/H0),ox=(r.width-W0*sc)/2,oy=(r.height-H0*sc)/2;
+ const P=(x,y)=>[ox+(y-y0)*sc,oy+(x1-x)*sc];TF={ox,oy,sc,x1,y0};
+ // sheet / table outline
+ const sh=bx?[[Math.min(0,bx.x0),Math.min(0,bx.y0)],[bx.x1,bx.y1]]:[[0,0],[tx[0],tx[1]]];
+ const a0=P(sh[1][0],sh[0][1]),a1=P(sh[0][0],sh[1][1]);g.fillStyle=C("--sheet");g.strokeStyle=C("--line2");g.lineWidth=2;g.fillRect(a0[0],a0[1],a1[0]-a0[0],a1[1]-a0[1]);g.strokeRect(a0[0],a0[1],a1[0]-a0[0],a1[1]-a0[1]);
+ if(PATH&&PATH.segs&&PATH.segs.length){const line=(S&&S.line_orig)||0;const running=S&&S.m&&S.m.interp!=="idle";
+  for(const pass of ["r","f"]){g.beginPath();g.lineWidth=pass==="r"?1:1.8;if(pass==="r")g.setLineDash([5,5]);
+   for(const s of PATH.segs){if(s[4]!==pass)continue;const a=P(s[0],s[1]),b=P(s[2],s[3]);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);}
+   g.strokeStyle=pass==="r"?C("--rapid"):C("--blue");g.stroke();g.setLineDash([]);}
+  if(running&&line){g.beginPath();g.lineWidth=2.6;for(const s of PATH.segs){if(s[4]!=="f"||s[5]>line)continue;const a=P(s[0],s[1]),b=P(s[2],s[3]);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);}g.strokeStyle=C("--green");g.stroke();}
+ }
+ const z=P(0,0);g.fillStyle=C("--red");g.beginPath();g.arc(z[0],z[1],6,0,7);g.fill();
+ if(PICK&&PATH&&PATH.segs){const sg=PATH.segs.find(q=>q[5]>=PICK);if(sg){const a=P(sg[0],sg[1]);g.strokeStyle=C("--amberink");g.lineWidth=3;g.beginPath();g.arc(a[0],a[1],11,0,7);g.stroke();g.beginPath();g.moveTo(a[0]-16,a[1]);g.lineTo(a[0]+16,a[1]);g.moveTo(a[0],a[1]-16);g.lineTo(a[0],a[1]+16);g.stroke();}}
+ if(S&&S.m&&S.m.pos){const p=P(S.m.pos[0],S.m.pos[1]);g.fillStyle=C("--amber");g.strokeStyle=C("--card");g.lineWidth=3;g.beginPath();g.arc(p[0],p[1],8,0,7);g.fill();g.stroke();}
+}
+async function loadPath(){try{PATH=await (await fetch("/api/path")).json();pathFile=PATH.file||"";draw();}catch(e){}}
+
+// ---- render
+function pill(el,cls,txt){el.className="pill "+cls;el.querySelector("span").textContent=txt}
+function render(){if(!S)return;const m=S.m||{};const ch=S.check;const hm=m.homed||!!(ch&&ch.rotary);/* 1.5.1: the rotary profile has no Home */
+ const st=m.task==="estop"?["p-bad",W("st_estop")]:m.task!=="on"?["",W("st_off")]:!hm?["p-wa",W("st_home")]:m.interp==="run"&&!m.paused?["p-run",W("st_run")]:m.interp!=="idle"?["p-wa",W("st_pause")]:["p-ok",W("st_ready")];
+ pill($("pState"),st[0],st[1]);
+ const c=S.cloud||{};$("pCloud").className="pill "+(c.paired&&c.ok_ago!=null&&c.ok_ago<90?"p-ok":"");$("pCloud").textContent=c.paired===false?W("cl_pair"):(c.ok_ago!=null&&c.ok_ago<90?W("cl_ok"):W("cl_no"));
+ $("errs").innerHTML=(S.errors||[]).filter(e=>Date.now()/1000-e.at<30).map(e=>`<div class="err">${esc(e.text)}</div>`).join("");
+ const p=m.pos||[0,0,0];$("dx").textContent=p[0].toFixed(2);$("dy").textContent=p[1].toFixed(2);$("dz").textContent=p[2].toFixed(2);
+ $("dfs").textContent=m.spindle?`F ${Math.round(m.vel||0)}`:"";
+ {const rpm=(m.spindle&&m.spindle.on)?(m.spindle.rpm||0):0;$("spV").textContent=Math.round(rpm).toLocaleString("en")+" rpm";$("spRing").setAttribute("stroke-dasharray",`${(Math.min(1,rpm/24000)*201).toFixed(1)} 201`);$("spRing").style.opacity=rpm>0?1:0;}
+ {const sf=S.safety||{},lm=S.limits||{},cl=S.cloud||{},led=(st,k)=>`<div><span>${W(k)}</span><i class="${st}"></i></div>`;
+  $("leds").innerHTML=led(sf.estop_in?"on":"bad","l_estop")+led(sf.probe_in?"on":"off","l_probe")+led(hm?"on":"off","l_home")+led(lm.ok?"on":"off","l_lim")+led(m.spindle&&m.spindle.on?"on":"off","l_spin")+led(cl.ok_ago!=null&&cl.ok_ago<90?"on":"off","l_cloud");}
+ const fn=(ch&&ch.file)||m.file||"";$("fname").textContent=fn?fn.split("/").pop():(L==="en"?"No file open":"مفيش ملف مفتوح");
+ $("fmeta").textContent=ch?`${S.sheet.mat} · ${S.sheet.t} ${W("mm")}`:"";
+ $("pcs").textContent=ch&&S.pieces?`${W("piece")} ${S.piece} ${W("of")} ${S.pieces}`:"";
+ if(ch&&ch.file!==pathFile)loadPath();
+ const on=m.task==="on",idle=m.interp==="idle",nr=S.need_reason;
+ $("cOn").classList.toggle("hide",on);$("cHome").classList.toggle("hide",!on||hm);
+ const showRun=!idle&&!nr;
+ ["cJob","cCheck"].forEach(id=>$(id).classList.toggle("hide",!on||!hm||!idle||!!nr));
+ $("cRun").classList.toggle("hide",!showRun);
+ $("cReason").classList.toggle("hide",!nr);
+ $("startWrap").classList.toggle("hide",!idle||!!nr||!on||!hm);$("runBtns").classList.toggle("hide",!showRun);$("contBtns").classList.toggle("hide",!nr);
+ // job
+ $("jobN").textContent=fn?fn.split("/").pop():"—";
+ $("jobM").textContent=ch?`${ch.lines.toLocaleString()} ${W("line")} · ${fmtT(ch.est_sec)} · ${S.pieces} ${W("piece")}`:"";
+ if(document.activeElement!==$("sheetT"))$("sheetT").value=S.sheet.t;if(document.activeElement!==$("sheetM"))$("sheetM").value=S.sheet.mat;
+ // checks
+ let h="";const ic={ok:"✓",warn:"!",bad:"✕"};
+ for(const k of (ch&&ch.checks)||[]){let t="",sm="";
+  if(k.k==="table"){t=k.st==="ok"?W("c_table"):W("c_table_b");sm=`<span class="num">${esc(k.v)}</span> ${W("mm")}`}
+  if(k.k==="depth"){t=`${W("c_depth")} <span class="num">${k.v}</span> ${W("mm")}`+(k.t?` ${W("c_depth_d")} <span class="num">${k.t}</span>`:"")}
+  if(k.k==="bit"){t=k.st==="ok"?W("c_bit"):`${W("c_bit_b")} <span class="num">${k.want}</span> ${W("mm")}`;sm=`${W("c_bit_m")}: <span class="num">${k.v}</span> ${W("mm")}`}
+  if(k.k==="speed"){t=k.st==="ok"?W("c_speed"):W("c_speed_b");sm=`<span class="num">F ${k.f} · S ${k.v}</span>`}
+  if(k.k==="life"){t=k.st==="ok"?W("c_life"):k.st==="warn"?W("c_life_w"):W("c_life_b");sm=`${W("c_life_d")} <span class="num">${k.v}</span> ${W("hours")}`}
+  if(k.k==="zero"){t=k.st==="ok"?W("c_zero"):W("c_zero_b")}
+  if(k.k==="read"){t=W("c_read");sm=esc(k.v)}
+  if(k.k==="limits"){t=k.st==="ok"?W("c_limits"):k.st==="warn"?W("c_limits_w"):`${W("c_limits_b")} <span class="num">${esc(k.v)}</span>`}
+  if(k.k==="rotary"){t=W("c_rot");sm=W("c_rot_d")}
+  if(k.k==="small"){t=k.st==="ok"?W("c_small"):`<span class="num">${k.v}</span> ${W("c_small_b")}`;sm=k.st==="ok"?"":W("c_small_d")}
+  if(k.k==="bits"){t=`${W("c_bits")} <span class="num">${k.v}</span>`;sm=k.want?`${k.st==="ok"?"":W("c_bits_b")+" "}${esc(k.want)}`:""}
+  h+=`<div class="ck"><i class="${k.st}">${ic[k.st]}</i><span>${t}${sm?`<small>${sm}</small>`:""}</span></div>`;}
+ $("checks").innerHTML=h;
+ $("bZeroA").classList.toggle("hide",!(ch&&ch.rotary));["bOutline","bFromLine"].forEach(i=>{const e=$(i);if(e)e.classList.toggle("hide",!!(ch&&ch.rotary))});
+ $("bZeroZ").classList.toggle("hide",!ch||(ch.checks||[]).some(k=>k.k==="zero"&&k.st==="ok"));
+ $("bStart").disabled=!S.can_start;
+ $("why").textContent=S.can_start?W(window.NF_REMOTE?"w_ok_r":"w_ok"):(S.why||[]).map(w=>W("w_"+w)).filter((v,i,a)=>a.indexOf(v)===i).join(" · ");
+ // running
+ if(showRun&&ch){const fr=Math.min(1,(m.line||0)/Math.max(1,ch.lines));$("prog").style.width=(fr*100).toFixed(1)+"%";$("pct").textContent=Math.round(fr*100)+"%";
+  const left=ch.est_sec*(1-fr)/Math.max(0.1,m.feed_ovr||1);$("left").textContent=fmtT(left);
+  const end=new Date(Date.now()+left*1000);$("eta").textContent=`${W("ends")} ${end.toLocaleTimeString(L==="en"?"en-GB":"ar-EG",{hour:"numeric",minute:"2-digit"})}`;
+  if(document.activeElement!==$("feed")){$("feed").value=Math.round((m.feed_ovr||1)*100);$("feedv").textContent=Math.round((m.feed_ovr||1)*100)+"%";}
+  $("bPause").textContent=m.paused?(L==="en"?"Continue":"كمّل"):(L==="en"?"Pause":"وقّف مؤقت");
+  const e=S.eta;if(e){$("left").textContent=fmtT(e.left);$("elap").textContent=`${W("elapsed")} ${fmtT(e.elapsed)}`;const f2=S.line_orig?Math.min(1,(S.line_orig)/Math.max(1,ch.lines)):e.frac;$("prog").style.width=(f2*100).toFixed(1)+"%";$("pct").textContent=Math.round(f2*100)+"%";$("eta").textContent=`${W("ends")} ${new Date(Date.now()+e.left*1000).toLocaleTimeString(L==="en"?"en-GB":"ar-EG",{hour:"numeric",minute:"2-digit"})}`}
+  gcShow("gcRun",S.line_orig||0);}
+ else if(ch)gcShow("gcRun",(nr&&nr.line)||1);else $("gcRun").innerHTML="";
+ // file details (6)
+ const showJob=!!ch&&on&&(m.homed||!!ch.rotary)&&idle&&!nr&&!S.tc;$("jobKV").classList.toggle("hide",!showJob);$("jobBtns").classList.toggle("hide",!showJob);
+ if(showJob){const bd=ch.bounds||{},pl=S.plan||[];const bits=pl.length?pl.map(x=>x.bit||("T"+x.t)).join(" ← "):((ch.tools||[]).map(t=>"T"+t).join(" · ")||"—");const fe=ch.feeds||[],sp=ch.speeds||[];
+  $("jobKV").innerHTML=`<span>${W("k_time")}</span><b>${fmtT(ch.est_sec)}</b><span>${W("k_size")}</span><b><span class="num">${Math.round((bd.x1||0)-(bd.x0||0))} × ${Math.round((bd.y1||0)-(bd.y0||0))}</span> ${W("mm")}</b><span>${W("k_depth")}</span><b><span class="num">${ch.cut_depth}</span> ${W("mm")}</b><span>${W("k_bits")}</span><b>${esc(bits)}</b><span>${W("k_feed")}</span><b class="num">${fe.length?`F ${fe[0]}–${fe[fe.length-1]}`:"—"}${sp.length?` · S ${sp[sp.length-1]}`:""}</b><span>${W("k_lines")}</span><b class="num">${ch.lines.toLocaleString()}</b>`;}
+ // before-cutting list (1.4.1)
+ const showPre=showJob;$("cPre").classList.toggle("hide",!showPre);
+ if(showPre){const key=ch.file;if(PRE.f!==key){PRE={f:key,on:{}}}const od=!!S.outline_done;if(od)PRE.on.clamps=1;const all=S.pre_ok;
+  const items=ch.rotary?[["rprof",W("pre_rprof"),W("pre_rprof_s")],["rhold",W("pre_rhold"),""],["bit",W("pre_bit"),""],["dust",W("pre_dust"),""]]:[["thick",W("pre_thick"),`${W("pre_thick_s")} <span class="num">${S.sheet.t}</span> ${W("mm")}`],["flat",W("pre_flat"),""],["clamps",W("pre_clamps"),od?W("pre_clamps_ok"):W("pre_clamps_s")],["bit",W("pre_bit"),""],["dust",W("pre_dust"),""]];
+  $("preList").innerHTML=items.map(it=>`<button class="pre ${all||PRE.on[it[0]]?"on":""}" data-pre="${it[0]}"><i>${all||PRE.on[it[0]]?"✓":""}</i><span>${esc(it[1])}${it[2]?`<small>${it[2]}</small>`:""}</span></button>`).join("")+`<div class="mute" style="font-size:13px">${W("pre_new")}</div>`;
+  const n=items.filter(it=>all||PRE.on[it[0]]).length;$("preN").textContent=all?W("pre_done"):`${n} / ${items.length}`;}
+ // bit change (4)
+ const tc=S.tc;$("cTc").classList.toggle("hide",!tc);
+ if(tc){$("startWrap").classList.add("hide");["cJob","cCheck"].forEach(id=>$(id).classList.add("hide"));
+  $("tcMeta").textContent=W("tc_meta").replace("%a",tc.seg+1).replace("%b",tc.of).replace("%c",tc.bit||("T"+tc.t));
+  $("tcSteps").innerHTML=`<div><i>1</i><span style="flex:1">${W("tc_s1")}</span><button class="btn" data-tc="park">${W("tc_s1b")}</button></div>
+  <div class="${tc.bit_ok?"done":""}"><i>${tc.bit_ok?"✓":"2"}</i><span style="flex:1">${W("tc_s2")}<b>${esc(tc.bit||("T"+tc.t))}</b></span>${tc.bit_ok?"":`<button class="btn dark" data-tc="mount">${W("tc_s2b")}</button>`}</div>
+  <div class="${tc.z_ok?"done":""}"><i>${tc.z_ok?"✓":"3"}</i><span style="flex:1">${W("tc_s3")}</span>${tc.z_ok?"":`<button class="btn dark" data-tc="probe">${W("tc_s3b")}</button>`}</div>`;
+  $("bTcGo").disabled=!(tc.bit_ok&&tc.z_ok&&on&&m.homed&&idle);}
+ // operation bar (3, 7, 9)
+ const op=S.op;$("opBar").classList.toggle("hide",!op);
+ if(op){$("opBar").className="op"+(op.done?(op.err?" bad":" ok"):"");$("opT").textContent=W("op_"+op.k);
+  $("opS").textContent=op.done?(op.err?W("e_"+op.err):W("op_ok")+(op.res&&op.res.z!=null?` Z = ${op.res.z}`:"")):W("ops_"+op.step);
+  $("opGo").classList.toggle("hide",!(op.k==="probe"&&op.step==="place"&&!op.done));$("opGo").textContent=W("op_go");$("opX").textContent=op.done?W("op_close"):W("op_stop");}
+ $("jogNote").textContent=jogMode===0?W("jog_cont_h"):"";
+ const b=(S.bits||[]).find(x=>x.id===S.mounted);if(b){$("bitN").textContent=b.name;const u=b.used_s/3600;$("bitH").innerHTML=`<span class="num">${u.toFixed(1)}</span> ${W("of")} <span class="num">${b.life_h}</span> ${W("hours")}`;
+  const f=Math.min(1,u/b.life_h);$("bitBar").style.width=(f*100)+"%";$("bitBar").style.background=f>.9?"var(--red)":f>.6?"var(--amber)":"var(--green)";}
+ // reason
+ if(nr){$("rsMeta").textContent=`${W("stopped_at")} ${W("piece")} ${nr.piece||0} · ${W("line")} ${nr.line}`+(nr.power?` — ${W("power_note")}`:"");
+  const rs=["bit_broke","bit_change","sheet","dust","power","other"];$("reasons").innerHTML=rs.map(r=>`<button class="btn ${nr.reason===r||(!nr.reason&&nr.power&&r==="power")?"sel":""}" style="min-height:60px;font-size:16.5px;font-weight:600" data-r="${r}">${W("r_"+r)}</button>`).join("");
+  $("bCont").textContent=`${W("cont_piece")} ${nr.piece||""}`;$("bCont").disabled=!(on&&m.homed);$("bResume").disabled=!(on&&m.homed)||nr.power;}
+ const zs=S.zero_saved&&(S.zero_saved.set||[]).some(Boolean);
+ $("rzBox").classList.toggle("hide",!(nr&&zs));
+ if(nr&&zs&&S.zero_moved){$("bRz").textContent=W("rz_moved");$("bRz").disabled=true;$("rzNote").textContent=W("rz_moved_n");}else
+ if(nr&&zs){$("bRz").textContent=S.zero_z_ok?W("rz_xyz"):W("rz_xy");$("bRz").disabled=!(on&&m.homed);$("rzNote").textContent=!(on&&m.homed)?W("rz_need_home"):(S.zero_z_ok?W("rz_note_xyz"):W("rz_note_xy"));}
+ $("bRz2").classList.toggle("hide",!zs||!m.homed||!idle);$("bRz2").textContent=W("rz2");
+ const caps=S.caps||{feed:true};$("feedRow").classList.toggle("hide",!caps.feed);$("bEngine").classList.toggle("hide",!caps.engine);
+ $("bProbe").disabled=!(on&&m.homed&&idle);["bGoZero","bPark","bParkSet"].forEach(id=>$(id).disabled=!(on&&m.homed&&idle));
+ // tools
+ renderRemote();
+ if(tab!=="run"){renderTools()}
+ if(tab==="files")renderJobs(false);
+ draw();}
+function renderTools(){
+ const sf=S.safety||{},lm=S.limits||{},row=(ok,a,b,x)=>`<div class="srow"><i class="${ok?"ok":"bad"}" style="flex:0 0 22px;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;background:${ok?"var(--greenbg)":"var(--redbg)"};color:${ok?"var(--greenink)":"var(--redink)"}">${ok?"✓":"!"}</i><span style="flex:1">${ok?a:b}</span>${x||""}</div>`;
+ $("safety").innerHTML=row(sf.estop_in,W("s_estop"),W("s_estop_b"))+row(sf.probe_in,W("s_probe"),W("s_probe_b"))+row(lm.ok,W("s_lim"),W("s_lim_b"))+`<div class="srow"><span style="flex:1">${W("s_mach")}</span><b>${sf.soft?W("s_on"):W("s_off")}</b></div>`+((sf.free_pins||[]).length?`<div class="srow mute">${W("s_pins")} <span class="num">${sf.free_pins.join(" · ")}</span></div>`:"");
+ const m3=sf.m3;if(m3&&(m3.axes||[]).length){$("m3P").textContent=m3.profile||"";
+  $("m3B").innerHTML=m3.axes.map(a=>`<tr><td class="n">${esc(a.n)}</td><td class="num">${a.steps}</td><td class="num">${a.vel!=null?Math.round(a.vel).toLocaleString("en"):"—"}</td><td class="num">${a.acc!=null?a.acc:"—"}</td><td><span class="num">${a.min!=null?`${a.min} … ${a.max}`:"—"}</span></td></tr>`).join("");
+  $("m3K").innerHTML=`<span>Safe Z</span><b class="num">${m3.safez!=null?m3.safez+" "+W("mm"):"—"}</b><span>${W("s_mach")}</span><b>${m3.soft?W("s_on"):W("s_off")}</b>`+(m3.port?`<span>${W("m3_port")}</span><b class="num">${esc(m3.port)}</b>`:"");}
+ else{$("m3P").textContent="";$("m3B").innerHTML=`<tr><td colspan="5" class="mute">${W("m3_none")}</td></tr>`;$("m3K").innerHTML="";}
+ const st=S.settings||{};if(!["sPlate","sPfeed","sZt"].includes(document.activeElement&&document.activeElement.id)){$("sPlate").value=(st.plate||{}).t||"";$("sPfeed").value=(st.plate||{}).feed||300;$("sZt").value=st.ztravel||140;}
+ let h="";for(const b of S.bits){const u=b.used_s/3600,f=Math.min(1,u/b.life_h),mt=b.id===S.mounted;
+  const tg=f>.9?`<span class="tag" style="background:var(--redbg);color:var(--redink)">${W("b_change")}</span>`:f>.6?`<span class="tag" style="background:var(--amberbg);color:var(--amberink)">${W("b_near")}</span>`:`<span class="tag" style="background:var(--greenbg);color:var(--greenink)">${W("b_good")}</span>`;
+  h+=`<div style="flex-direction:column;align-items:stretch"><div class="row" style="flex-wrap:wrap;row-gap:8px"><div style="flex:1 1 150px;min-width:0"><b>${esc(b.name)}</b>${mt?` <span style="color:var(--blue);font-size:13px">· ${W("b_mounted")}</span>`:""}<div class="mute"><span class="num">${u.toFixed(1)}</span> ${W("of")} <span class="num">${b.life_h}</span> ${W("hours")}</div></div><select data-bt="${b.id}" title="T" style="width:74px;min-height:44px;font-size:15px">${[0,1,2,3,4,5,6,7,8].map(t=>`<option value="${t}" ${b.t===t?"selected":""}>${t?"T"+t:"—"}</option>`).join("")}</select>${tg}
+  ${mt?"":`<button class="btn" data-mount="${b.id}">${W("b_mount")}</button>`}<button class="btn" data-breset="${b.id}">${W("b_reset")}</button></div>
+  <div class="bar"><i style="width:${f*100}%;background:${f>.9?"var(--red)":f>.6?"var(--amber)":"var(--green)"}"></i></div></div>`;}
+ $("bits").innerHTML=h;
+ h="";for(const mm of S.maint){let tg="";const d=mm.due||{};
+  if(d.h!=null)tg=d.h<=0?`<span class="tag" style="background:var(--redbg);color:var(--redink)">${W("m_due")}</span>`:`<span class="tag" style="background:${d.h<8?"var(--amberbg)":"var(--soft)"};color:${d.h<8?"var(--amberink)":"var(--mute)"}">${W("m_left_h").replace("%s",d.h)}</span>`;
+  if(d.d!=null)tg=d.d<=0?`<span class="tag" style="background:var(--redbg);color:var(--redink)">${W("m_due")}</span>`:(d.d>=(mm.every_d-1)?`<span class="tag" style="background:var(--greenbg);color:var(--greenink)">${W("m_done_today")}</span>`:`<span class="tag" style="background:var(--soft);color:var(--mute)">${W("m_left_d").replace("%s",Math.ceil(d.d))}</span>`);
+  h+=`<div><span style="flex:1">${esc(mm.name)}</span>${tg}<button class="btn" data-maint="${mm.id}">${W("m_btn")}</button></div>`;}
+ $("maint").innerHTML=h;$("cutH").innerHTML=`${W("cut_month")}: <span class="num">${S.cut_h}</span> ${W("hours")}`;}
+
+// 1.6.1 remote control from the system: the countdown on both screens
+let AC=null,beepAt=0;function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=1250;g.gain.value=0.25;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+0.35)}catch(e){}}
+document.addEventListener("pointerdown",()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{passive:true});
+function renderRemote(){const r=S.remote||{},R=!!window.NF_REMOTE,box=$("rmBox"),bar=$("rmBar");
+ if(r.pending){box.classList.remove("hide");box.classList.toggle("r",R);$("rmT").textContent=R?W("rr_t"):W("rm_t");$("rmN").textContent=r.left;
+  $("rmS").textContent=(W("rc_"+r.pending)||r.pending)+" — "+(R?W("rr_s"):W("rm_s"));$("rmX").textContent=R?W("rr_x"):W("rm_x");
+  if(!R&&Date.now()-beepAt>900){beepAt=Date.now();beep()}}else box.classList.add("hide");
+ const showBar=!r.pending&&(r.armed>0||(R&&r.cancelled)||(R&&r.res));bar.classList.toggle("hide",!showBar);
+ if(showBar){$("rmBt").textContent=R?(r.cancelled?W("rr_cancelled"):r.res&&!r.armed?((W("rc_"+r.res.c)||"")+" · "+(r.res.ok?W("rr_done"):W("e_"+r.res.err)||r.res.err)):W("rr_armed")):W("rm_armed");
+  $("rmBx").classList.toggle("hide",!(r.armed>0));$("rmBx").textContent=R?W("rr_x"):W("rm_bx");}}
+$("rmX").onclick=$("rmBx").onclick=()=>cmd({c:"remote_cancel"});
+let VER0="";async function poll(){try{S=await (await fetch("/api/state",{cache:"no-store"})).json();if(!VER0)VER0=S.ver;else if(S.ver&&S.ver!==VER0&&S.m&&S.m.interp==="idle"){location.reload();return}render();}catch(e){}setTimeout(poll,window.NF_REMOTE?450:300)}
+
+// ---- events
+function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===t));["run","files","bits","maint","set"].forEach(k=>$("pane-"+k).classList.toggle("hide",k!==t));if(t==="files")renderJobs(true);render();if(t==="run")setTimeout(draw,0)}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$("estop").onclick=()=>cmd({c:"estop"});
+$("bOn").onclick=()=>cmd({c:"reset"});
+$("bHome").onclick=$("bHome2").onclick=()=>cmd({c:"home"});
+$("bEngine").onclick=()=>cmd({c:"engine"});
+$("bRz").onclick=$("bRz2").onclick=async()=>{const r=await cmd({c:"restore_zero"});if(!r.ok)return alertBox(r);$("errs").innerHTML=`<div class="hint">${W("rz_done")} ${esc(r.axes||"")}${r.zNeeded?" — "+W("rz_note_xy"):""}</div>`};
+$("bStart").onclick=async()=>{$("bStart").disabled=true;const r=await cmd({c:"run"});if(!r.ok)alertBox(r)};
+$("bPause").onclick=()=>cmd({c:S&&S.m&&S.m.paused?"resume":"pause"});
+$("bAbort").onclick=()=>{if(confirmBox())cmd({c:"abort"})};
+$("bCont").onclick=async()=>{const r=await cmd({c:"continue"});if(!r.ok)alertBox(r)};
+$("bResume").onclick=()=>cmd({c:"resume"});
+$("bDismiss").onclick=()=>cmd({c:"dismiss"});
+$("reasons").onclick=e=>{const b=e.target.closest("[data-r]");if(b)cmd({c:"reason",r:b.dataset.r})};
+$("feed").oninput=e=>{$("feedv").textContent=e.target.value+"%"};$("feed").onchange=e=>cmd({c:"feed",v:e.target.value/100});
+$("sheetT").onchange=$("sheetM").onchange=()=>cmd({c:"sheet",t:$("sheetT").value,mat:$("sheetM").value});
+$("bZeroZ").onclick=()=>{const z=$("bZz");z.classList.remove("pulse");void z.offsetWidth;z.classList.add("pulse")};
+let JOBSIG="";function renderJobs(force){const js=(S&&S.jobs)||[];const sig=js.map(j=>j.path+j.mtime).join("|")+L;if(!force&&sig===JOBSIG)return;JOBSIG=sig;$("jobs").innerHTML=js.length?js.map(j=>`<div><div style="flex:1">${j.title?`<b>${esc(j.title)}</b>${j.code||j.sheet?`<div style="font-size:13px;color:var(--blue)">${esc([j.code,j.sheet].filter(Boolean).join(" · "))}</div>`:""}<div class="mute num" style="word-break:break-all;font-size:12px">${esc(j.name)}</div>`:`<b style="word-break:break-all">${esc(j.name)}</b>`}<div class="mute">${j.usb?W("usb"):W("queue")} · ${(j.size/1024/1024).toFixed(1)} MB · ${new Date(j.mtime*1000).toLocaleString(L==="en"?"en-GB":"ar-EG")}</div></div><button class="btn dark" data-open="${esc(j.path)}">${L==="en"?"Open":"افتح"}</button></div>`).join(""):`<div class="mute">${W("nojobs")}</div>`}
+$("bPick").onclick=()=>setTab("files");
+$("mPickX").onclick=()=>$("mPick").classList.add("hide");
+$("jobs").onclick=async e=>{const b=e.target.closest("[data-open]");if(!b)return;setTab("run");const r=await cmd({c:"open",path:b.dataset.open});if(!r.ok)alertBox(r);loadPath()};
+$("jspd").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;jogSpeed=+b.dataset.s;$("jspd").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))};
+$("jmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;jogMode=+b.dataset.m;$("jmode").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))};
+document.querySelectorAll("[data-ax]").forEach(b=>{const ax=+b.dataset.ax,d=+b.dataset.d;
+ const down=async e=>{e.preventDefault();if(jogMode){const r=await cmd({c:"jogstep",axis:ax,dist:jogMode*d,speed:Math.min(jogSpeed,ax===2?2400:jogSpeed)});if(!r.ok)alertBox(r);else if(r.clamped)$("errs").innerHTML=`<div class="hint">${W("jog_lim")}</div>`;return}
+  b.dataset.on=1;try{b.setPointerCapture(e.pointerId)}catch(x){}clearInterval(b._p);b._p=setInterval(()=>{if(b.dataset.on)cmd({c:"jogping"})},150);
+  const r=await cmd({c:"jog",axis:ax,dir:d,speed:ax===2?Math.min(jogSpeed,2400):jogSpeed});if(!r.ok){b.dataset.on="";clearInterval(b._p);alertBox(r)}};
+ const up=()=>{clearInterval(b._p);if(b.dataset.on){b.dataset.on="";cmd({c:"jogstop",axis:ax})}};
+ b.addEventListener("pointerdown",down);b.addEventListener("pointerup",up);b.addEventListener("pointerleave",up);b.addEventListener("pointercancel",up);});
+document.querySelectorAll("[data-z]").forEach(b=>b.onclick=async()=>{const r=await cmd({c:"zero",axes:b.dataset.z});if(!r.ok)alertBox(r)});
+$("bits").onclick=e=>{const a=e.target.closest("[data-mount]"),r=e.target.closest("[data-breset]");if(a)cmd({c:"bit_mount",id:a.dataset.mount});if(r)cmd({c:"bit_reset",id:r.dataset.breset})};
+$("maint").onclick=e=>{const a=e.target.closest("[data-maint]");if(a)cmd({c:"maint_done",id:a.dataset.maint})};
+$("bNewBit").onclick=()=>$("mBit").classList.remove("hide");$("nbX").onclick=()=>$("mBit").classList.add("hide");
+$("nbOk").onclick=async()=>{await cmd({c:"bit_new",d:$("nbD").value,name:$("nbN").value,life_h:$("nbL").value});$("mBit").classList.add("hide")};
+$("lang").onclick=()=>{L=L==="en"?"ar":"en";try{localStorage.setItem("nfl",L)}catch(e){}tr();render()};
+function alertBox(r){if(r&&r.err&&(L==="en"?EN:AR)["e_"+r.err]){$("errs").innerHTML=`<div class="err">${esc(W("e_"+r.err))}</div>`;return}const m={checks:L==="en"?"Checks not passed":"الفحوصات لسه ما عدّتش",home:L==="en"?"Home first":"اعمل Home الأول",busy:L==="en"?"Machine busy":"المكنة مشغولة",zero:L==="en"?"Zero Z first":"صفّر Z الأول",state:L==="en"?"Switch on and home first":"شغّل المكنة واعمل Home الأول",noresume:L==="en"?"No safe start found for this piece":"مالقيتش بداية آمنة للقطعة دي",path:L==="en"?"File not allowed":"الملف ده مش مسموح",moved:L==="en"?"The sheet moved: zero by hand":"اللوح اتحرك: صفّر بإيدك"}[r.err]||r.err;
+ $("errs").innerHTML=`<div class="err">${esc(m)}</div>`;}
+let abortArm=0;function confirmBox(){const now=Date.now();if(now-abortArm<3000){abortArm=0;return true}abortArm=now;$("bAbort").textContent=L==="en"?"Press again to cancel":"دوس تاني للإلغاء";setTimeout(()=>{$("bAbort").textContent=L==="en"?"Cancel":"إلغاء"},3000);return false}
+window.addEventListener("resize",draw);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!window.NF_REMOTE)cmd({c:"estop"})});
+// G-code panel: lines around `ln` of the open file (marks the line)
+let gcBusy=0;async function gcShow(id,ln){const el=$(id);if(!el)return;const from=Math.max(1,ln-3);
+ if(!(GC.file===pathFile&&from>=GC.from&&from+8<=GC.from+GC.lines.length)){if(gcBusy)return;gcBusy=1;try{const r=await (await fetch(`/api/lines?from=${Math.max(1,from-20)}&n=80`)).json();GC={from:r.from,lines:r.lines||[],file:pathFile,total:r.total||0}}catch(e){}gcBusy=0;}
+ let h="";for(let i=from;i<from+8&&i-GC.from<GC.lines.length;i++){h+=`<div class="${i===ln?"on":""}" data-ln="${i}"><i>${i}</i>${esc(GC.lines[i-GC.from])}</div>`}el.innerHTML=h;}
+function pickLine(n){const tot=(S&&S.check&&S.check.lines)||1;PICK=Math.max(1,Math.min(tot,n|0));$("flN").value=PICK;gcShow("gcPick",PICK);
+ const pc=((S&&S.check&&S.check.pieces)||[]).filter(p=>p.line<=PICK).length;const pl=(S&&S.plan)||[];let bt="";for(const x of pl)if(x.line<=PICK)bt=x.bit||("T"+x.t);
+ $("flInfo").textContent=`${W("fl_piece")} ${pc}${bt?` · ${W("fl_bit")} ${bt}`:""}`;draw();}
+function openLine(){const st=(S&&S.need_reason&&S.need_reason.line)||(S&&S.line_orig)||1;$("mLine").classList.remove("hide");pickLine(st)}
+$("bFromLine").onclick=$("bFromLine2").onclick=openLine;
+$("mLineX").onclick=()=>{$("mLine").classList.add("hide");PICK=0;draw()};
+$("flN").onchange=()=>pickLine(+$("flN").value);$("flUp").onclick=()=>pickLine(PICK-1);$("flDn").onclick=()=>pickLine(PICK+1);
+$("gcPick").onclick=e=>{const d=e.target.closest("[data-ln]");if(d)pickLine(+d.dataset.ln)};
+$("cv").addEventListener("click",e=>{if($("mLine").classList.contains("hide")||!TF||!PATH||!PATH.segs)return;const r=$("cv").getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ const y=(px-TF.ox)/TF.sc+TF.y0,x=TF.x1-(py-TF.oy)/TF.sc;let best=null,bd=1e18;for(const q of PATH.segs){if(q[4]!=="f")continue;const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;best=q}}if(best)pickLine(best[5])});
+$("flGo").onclick=async()=>{const r=await cmd({c:"run_from",line:PICK});if(!r.ok)return alertBox(r);$("mLine").classList.add("hide");PICK=0};
+$("preList").onclick=async e=>{const b=e.target.closest("[data-pre]");if(!b||(S&&S.pre_ok))return;const k=b.dataset.pre;PRE.on[k]=PRE.on[k]?0:1;
+ const ks=(S&&S.check&&S.check.rotary)?["rprof","rhold","bit","dust"]:["thick","flat","clamps","bit","dust"];if(ks.every(x=>PRE.on[x])){const r=await cmd({c:"prestart",items:ks});if(!r.ok)alertBox(r)}render()};
+$("bOutline").onclick=async()=>{const r=await cmd({c:"outline"});if(!r.ok)alertBox(r)};
+$("bGoZero").onclick=async()=>{const r=await cmd({c:"gozero"});if(!r.ok)alertBox(r)};
+$("bPark").onclick=async()=>{const r=await cmd({c:"park"});if(!r.ok)alertBox(r)};
+$("bParkSet").onclick=async()=>{const r=await cmd({c:"park_set"});if(!r.ok)return alertBox(r);$("errs").innerHTML=`<div class="hint">${W("park_saved")}</div>`};
+$("bProbe").onclick=async()=>{const r=await cmd({c:"probe"});if(!r.ok)alertBox(r)};
+$("opGo").onclick=()=>cmd({c:"probe_go"});
+$("opX").onclick=()=>cmd({c:S&&S.op&&S.op.done?"op_clear":"op_stop"});
+$("tcSteps").onclick=async e=>{const b=e.target.closest("[data-tc]");if(!b)return;const k=b.dataset.tc;let r;
+ if(k==="park")r=await cmd({c:"park"});if(k==="mount")r=await cmd({c:"tc_mount",id:S.tc.bit_id||S.mounted});if(k==="probe")r=await cmd({c:"probe"});if(r&&!r.ok)alertBox(r)};
+$("bTcGo").onclick=async()=>{const r=await cmd({c:"tc_continue"});if(!r.ok)alertBox(r)};
+const setFeed=v=>{v=Math.max(10,Math.min(150,v));$("feed").value=v;$("feedv").textContent=v+"%";cmd({c:"feed",v:v/100})};
+$("fUp").onclick=()=>setFeed(+$("feed").value+10);$("fDn").onclick=()=>setFeed(+$("feed").value-10);$("f100").onclick=()=>setFeed(100);
+$("sSave").onclick=async()=>{const r=await cmd({c:"settings",plate_t:$("sPlate").value,plate_feed:$("sPfeed").value,ztravel:$("sZt").value});$("errs").innerHTML=r.ok?`<div class="hint">${W("saved")}</div>`:""};
+$("bits").addEventListener("change",e=>{const sl=e.target.closest("[data-bt]");if(sl)cmd({c:"bit_t",id:sl.dataset.bt,t:sl.value})});
+// «إيه الجديد» on the machine screen (once per version)
+const NEWS={ar:["شكل جديد لشاشة المكنة",[["⚠","تشغيل من بعيد بتنبيه","لو الإدارة شغّلت أو حرّكت المكنة من السيستم، الشاشة هتزمّر وتعدّ 10 ثواني. لو في حد جنب المكنة دوس «إلغاء — متشغّلش»."],["▣","كل حاجة في شاشة واحدة","الرسمة في النص، ومكان البنطة X Y Z بأرقام كبيرة تحت، والتحريك والسرعات جنبها — من غير ما تقلب بين صفحات."],["■","الطوارئ والمداخل على الشمال","زرار الطوارئ الكبير فوق، وتحته حالة المكنة ولمبات المداخل (الطوارئ، لوح القياس، Home، السبندل)."],["≡","الشغلانة والكود على اليمين","الملف والفحص و«قبل ما تبدأ»، وتحتهم سطور الكود والسطر اللي شغال دلوقتي."],["⚙","إعدادات Mach3","تبويب «الإعدادات» بيوريك أرقام Mach3 نفسه (الخطوات والسرعات والحدود) — للقراية بس."],["☑","«قبل ما تبدأ»","زي ما هي: علّم عليها قبل كل لوح، و«ابدأ» من هنا بس."]],"تمام"],
+ en:["New look for the machine screen",[["⚠","Remote start with a warning","If management starts or moves the machine from the system, the screen beeps and counts 10 seconds. If someone is near the machine, press «Cancel — do not start»."],["▣","Everything on one screen","The drawing in the middle, big X Y Z numbers below, with jog and speeds beside them — no page switching."],["■","E-stop and inputs on the side","The big E-stop on top, then the machine state and input lights (E-stop, touch plate, Home, spindle)."],["≡","Job and code on the other side","The file, the checks and «Before you start», with the code lines and the running line under them."],["⚙","Mach3 settings","The «Settings» tab shows Mach3's own numbers (steps, speeds, travel) — read only."],["☑","«Before you start»","Same as before: tick it before every sheet; Start only here."]],"OK"]};
+function showNews(){if(window.NF_REMOTE)return;let seen="";try{seen=localStorage.getItem("nf.cnc.news")||""}catch(e){}if(seen==="1.6.1")return;const n=NEWS[L==="en"?"en":"ar"];$("nwT").textContent=n[0];
+ $("nwC").innerHTML=n[1].map(c=>`<div style="display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px"><i style="flex:0 0 34px;height:34px;border-radius:10px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;font-weight:700;color:var(--blue)">${c[0]}</i><span><b style="display:block;font-size:15px">${esc(c[1])}</b><span class="mute">${esc(c[2])}</span></span></div>`).join("");
+ $("nwX").textContent=n[2];$("mNews").classList.remove("hide");}
+$("nwX").onclick=()=>{$("mNews").classList.add("hide");try{localStorage.setItem("nf.cnc.news","1.6.1")}catch(e){}};
+tr();poll();setTimeout(showNews,800);
+</script>
+</body>
+</html>
