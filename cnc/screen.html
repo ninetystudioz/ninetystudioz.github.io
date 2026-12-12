@@ -135,6 +135,8 @@ input[type=number],input[type=text],select{font:inherit;font-size:15px;min-heigh
 #rmBox b.t{font-size:26px;line-height:1.35}#rmBox .n{font-size:64px;font-weight:700;color:var(--amberink);line-height:1}
 #rmBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:10px;align-items:center;background:var(--amberbg);border:2px solid var(--amber);color:var(--amberink);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px}
 html.remote .app{height:100vh}
+/* 1.6.3 the system page fits the whole screen with no scrolling (owner 12/12): the bottom row takes what it needs, the drawing takes the rest */
+@media (min-width:901px){html.remote .app{grid-template-rows:minmax(0,1fr) auto}html.remote #gcRun{min-height:0}html.remote .stat .col .btn{min-height:34px;font-size:13px;line-height:1.2;padding:3px 8px}}
 @media (max-width:900px){.tabs{flex-wrap:wrap}.app{height:auto;min-height:100vh;grid-template-rows:auto auto}.mid,.bot{grid-template-columns:1fr}.cv{min-height:340px}.pane{min-height:420px}.set2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -274,7 +276,7 @@ html.remote .app{height:100vh}
         <div class="mute" style="margin-bottom:9px" data-t="on_d">اتأكد إن زرار الطوارئ الأحمر اللي على المكنة مش مضغوط، وبعدين شغّل.</div>
         <button class="big go" id="bOn" data-t="on_b">شغّل المكنة</button>
       </section>
-      <section id="cHome">
+      <section class="hide" id="cHome">
         <div style="font-size:16px;font-weight:700;margin-bottom:5px" data-t="home_t">رجّع المكنة لنقطة البداية</div>
         <div class="mute" style="margin-bottom:9px" data-t="home_d">المكنة لازم تعرف مكانها الأول. هتتحرك لوحدها لحد الحساسات. شيل أي حاجة من على الطاولة.</div>
         <button class="big go" id="bHome" data-t="home_b">Home — ارجع للبداية</button>
@@ -285,7 +287,7 @@ html.remote .app{height:100vh}
         <div class="row mute"><span id="elap"></span><span class="sp"></span><span id="eta"></span></div>
       </section>
       <span class="sp"></span>
-      <div id="startWrap">
+      <div class="hide" id="startWrap">
         <button class="big go" id="bStart" disabled data-t="start">ابدأ القص</button>
         <div class="mute" style="text-align:center;margin-top:6px" id="why"></div>
       </div>
