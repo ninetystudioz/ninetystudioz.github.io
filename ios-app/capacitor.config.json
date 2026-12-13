@@ -14,7 +14,7 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#171b1f",
-    "limitsNavigationsToAppBoundDomains": false
+    "limitsNavigationsToAppBoundDomains": true
   },
   "plugins": {
     "PushNotifications": {

@@ -1505,12 +1505,48 @@ var wo=W.open;if(typeof wo=="function")W.open=function(){all();return wo.apply(t
 W.addEventListener("beforeprint",all);
 W.nfCssLazy={stat:stat,all:all,pending:function(){return pend},sync:W.nfCssSync,kept:function(){return reg.filter(function(b){return!b.done}).map(function(b){return b.css})}}}catch(e){}})();</script>
 <script src="config.js"></script>
-<script>window.NF_PWA=true;window.NF_BUILD="20261213-0758-7a0652";</script>
+<script>window.NF_PWA=true;window.NF_BUILD="20261213-0846-ff53cf";</script>
 
-<script src="core.js?v=cd0429d5d1" data-nf-core></script>
+<noscript id="nf-code"><script src="core.js?v=cd0429d5d1" data-nf-core></script>
 <script src="app-base.js?v=845a02f383" data-nf-appbase></script>
 <script src="app-lib.js?v=5fedbefd82" data-nf-applib></script>
-<script src="app.js?v=20261213-0758-7a0652" data-nf-app></script>
+<script src="app.js?v=20261213-0846-ff53cf" data-nf-app></script></noscript><script id="nf-code-load">/* v11.491 — see tools/patch_index_11491.py */
+(function(){var D=document,W=window,N=D.getElementById("nf-code"),T=N?String(N.textContent||N.innerHTML||""):"";
+var tags=T.match(/<script src="[^"]+" data-nf-[a-z]+><\/script>/g)||[];if(!tags.length)return;
+function plain(){D.write(tags.join(""))}
+var ua=String(navigator.userAgent||""),fl="",bad=0;try{fl=W.localStorage.getItem("nf.cc")||"";bad=+W.localStorage.getItem("nf.cc.bad")||0}catch(e){}
+if(bad&&Date.now()-bad<3*864e5)fl="0";
+var ios=/NinetyApp\//.test(ua)&&(/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1));
+var swc=false;try{swc=!!(navigator.serviceWorker&&navigator.serviceWorker.controller)}catch(e){}
+if(fl==="0"||!(ios||fl==="1")||(swc&&fl!=="1")||!W.indexedDB||!W.Blob||!W.URL||!URL.createObjectURL||!W.Promise){plain();return}
+var it=tags.map(function(t){var m=/src="([^"]+)" (data-nf-[a-z]+)/.exec(t);return{src:m[1],attr:m[2],k:m[1].split("?")[0].replace(/^\.\//,"")}});
+var t0=W.performance&&performance.now?performance.now():0,CC=W.__nfCC={mode:"idb",files:[],miss:[],err:""};
+var q=[],da=D.addEventListener,wa=W.addEventListener;
+function hk(o){return function(ty,fn){if(ty==="DOMContentLoaded"&&D.readyState!=="loading"&&typeof fn=="function"){q.push(fn);return}return o.apply(this,arguments)}}
+D.addEventListener=hk(da);W.addEventListener=hk(wa);
+wa.call(W,"error",function(e){if(!ran&&/^blob:/.test(String(e&&e.filename||""))&&/SyntaxError|Unexpected|Invalid or unexpected|Unterminated/i.test(String((e.error&&e.error.name)||"")+" "+String(e.message||""))){CC.err="run";try{W.localStorage.setItem("nf.cc.bad",String(Date.now()))}catch(x){}}});
+var ran=false;function flush(){if(ran)return;ran=true;try{delete D.addEventListener;delete W.addEventListener}catch(e){}
+var ev;try{ev=new Event("DOMContentLoaded")}catch(e){ev={type:"DOMContentLoaded"}}
+q.forEach(function(f){setTimeout(function(){try{f.call(D,ev)}catch(e){}},0)});q=[]}
+var db=null,go=false;
+function run(txt){if(go)return;go=true;var t1=W.performance&&performance.now?performance.now():0;
+it.forEach(function(x,i){var s=D.createElement("script"),u=x.src,c=txt&&txt[x.src];
+if(c){try{u=URL.createObjectURL(new Blob([c],{type:"text/javascript"}));CC.files.push([x.k.replace(/\.js$/,""),Math.round(t1-t0),2,Math.round(c.length/1024),Math.round(t1)])}catch(e){u=x.src;CC.miss.push(x.src)}}else CC.miss.push(x.src);
+s.async=false;s.setAttribute(x.attr,"");s.src=u;
+if(i===it.length-1){s.onload=s.onerror=function(){flush();setTimeout(save,4000)}}
+(D.body||D.documentElement).appendChild(s)});
+setTimeout(flush,30000)}
+function save(){if(!db||!CC.miss.length)return;var keep={};it.forEach(function(x){keep[x.src]=1});
+CC.miss.forEach(function(src){fetch(src,{credentials:"same-origin"}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t||t.length<1000)return;
+try{var tx=db.transaction("f","readwrite"),st=tx.objectStore("f");st.put({k:src,n:t.length,t:t,at:Date.now()},src)}catch(e){}}).catch(function(){})});
+try{var tx=db.transaction("f","readwrite"),st=tx.objectStore("f"),r=st.getAllKeys?st.getAllKeys():null;if(r)r.onsuccess=function(){(r.result||[]).forEach(function(k){if(!keep[k])try{st["delete"](k)}catch(e){}})}}catch(e){}}
+var to=setTimeout(function(){CC.err="slow";run(null)},2500);
+try{var rq=indexedDB.open("nf-code",1);rq.onupgradeneeded=function(){try{rq.result.createObjectStore("f")}catch(e){}};
+rq.onerror=function(){clearTimeout(to);CC.err="open";run(null)};
+rq.onsuccess=function(){db=rq.result;var out={},n=0;try{var st=db.transaction("f","readonly").objectStore("f");
+it.forEach(function(x){var g=st.get(x.src);g.onsuccess=function(){var v=g.result;if(v&&typeof v.t=="string"&&v.t.length===v.n)out[x.src]=v.t;if(++n===it.length){clearTimeout(to);run(out)}};
+g.onerror=function(){if(++n===it.length){clearTimeout(to);run(out)}}})}catch(e){clearTimeout(to);CC.err="read";run(null)}}}catch(e){clearTimeout(to);CC.err="idb";run(null)}
+})();</script>
 
 </body>
 </html>

@@ -33,6 +33,11 @@ d.update({
 _ut = [u for u in d.get('CFBundleURLTypes', []) if 'app.ninety.fabrication' not in u.get('CFBundleURLSchemes', [])]
 _ut.append({'CFBundleURLName': 'app.ninety.fabrication', 'CFBundleTypeRole': 'Viewer', 'CFBundleURLSchemes': ['app.ninety.fabrication']})
 d['CFBundleURLTypes'] = _ut
+# v12.6 (owner 13 Dec 2026, «ليه السيستم ميبقاش مكيش على الأبليكيشن»): app-bound domains — with them the web view runs the site's
+# service worker, so the iPhone app keeps the system's code on the phone like Android (it downloaded ~4 MB on most openings).
+# Goes with capacitor.config.json ios.limitsNavigationsToAppBoundDomains = true. Apple allows up to 10 domains.
+d['WKAppBoundDomains'] = ['ninetystudioz.github.io', 'app.ninetystudioz.com', 'mahmoudfawzy1212mf-crypto.github.io',
+                          'erhcnkjyaumdoixkksbz.supabase.co', 'rekmppawmxerlqxqpqni.supabase.co', 'zustlqblklcsdphminwn.supabase.co']
 plistlib.dump(d, open(INFO, 'wb'))
 open('ios/App/App/App.entitlements', 'w').write('''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
