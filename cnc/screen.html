@@ -135,6 +135,21 @@ input[type=number],input[type=text],select{font:inherit;font-size:15px;min-heigh
 #rmBox b.t{font-size:26px;line-height:1.35}#rmBox .n{font-size:64px;font-weight:700;color:var(--amberink);line-height:1}
 #rmBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:10px;align-items:center;background:var(--amberbg);border:2px solid var(--amber);color:var(--amberink);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px}
 html.remote .app{height:100vh}
+/* 1.6.4 the system page on a phone (owner 12/12 «اظبط شكل كنترول المكنة على الموبايل»): one column, the controls first, the E-stop always on screen */
+@media (max-width:900px){
+html.remote .app{height:auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:8px 8px 76px}
+html.remote .mid,html.remote .bot{display:contents}
+html.remote .panel{overflow:visible}html.remote .col{overflow:visible}
+html.remote .stat{order:1}html.remote .bot>.panel:nth-child(1){order:2}html.remote .bot>.panel:nth-child(2){order:3}html.remote .bot>.panel:nth-child(4){order:4}html.remote .bot>.panel:nth-child(3){order:5}html.remote .center{order:6}html.remote .mid>aside.panel:first-child{order:7}
+html.remote .estop{position:fixed;inset-inline:8px;bottom:8px;width:auto;min-height:56px;z-index:8;box-shadow:0 0 0 3px #4a1512,0 6px 18px rgba(0,0,0,.35)}
+html.remote .stat .col{display:grid;grid-template-columns:1fr 1fr;gap:6px}html.remote .stat .col .btn{min-height:44px;font-size:13.5px;line-height:1.2;padding:4px 8px}
+html.remote .stat .leds{grid-template-columns:1fr 1fr 1fr}
+html.remote .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}html.remote .tabs::-webkit-scrollbar{display:none}html.remote .tab{flex:0 0 auto}html.remote #pCloud{display:none}
+html.remote .pane{min-height:0;flex:0 0 auto}html.remote #pane-run .cv{height:300px;min-height:0;flex:0 0 auto}html.remote .pane.list-pane{max-height:none}
+html.remote #gcRun{min-height:0;max-height:180px}
+html.remote .ax{height:54px}html.remote .pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,52px)}html.remote .zb{grid-template-rows:79px 79px}
+html.remote #rmBar{top:auto;bottom:74px}
+}
 /* 1.6.3 the system page fits the whole screen with no scrolling (owner 12/12): the bottom row takes what it needs, the drawing takes the rest */
 @media (min-width:901px){html.remote .app{grid-template-rows:minmax(0,1fr) auto}html.remote #gcRun{min-height:0}html.remote .stat .col .btn{min-height:34px;font-size:13px;line-height:1.2;padding:3px 8px}}
 @media (max-width:900px){.tabs{flex-wrap:wrap}.app{height:auto;min-height:100vh;grid-template-rows:auto auto}.mid,.bot{grid-template-columns:1fr}.cv{min-height:340px}.pane{min-height:420px}.set2{grid-template-columns:1fr}}
