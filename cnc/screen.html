@@ -92,7 +92,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .gauge b{font-size:24px;display:block;direction:ltr;text-align:start}
 /* jog */
 .pad{display:grid;grid-template-columns:repeat(3,minmax(44px,58px));grid-template-rows:repeat(3,44px);gap:6px;justify-content:center}
-.pad button{border-radius:10px;border:1px solid var(--line2);background:var(--soft);font-size:18px;font-weight:700}
+.pad{direction:rtl}.pad button,.zb button{direction:ltr}.pad button{border-radius:10px;border:1px solid var(--line2);background:var(--soft);font-size:18px;font-weight:700}
 .pad button:active,.zb button:active{background:var(--bluebg);border-color:var(--blue)}
 .zb{display:grid;grid-template-rows:69px 69px;gap:6px}
 .zb button{border-radius:10px;border:1px solid var(--line2);background:var(--soft);font-size:16px;font-weight:700;width:70px}
@@ -153,6 +153,57 @@ html.remote #rmBar{top:auto;bottom:74px}
 /* 1.6.3 the system page fits the whole screen with no scrolling (owner 12/12): the bottom row takes what it needs, the drawing takes the rest */
 @media (min-width:901px){html.remote .app{grid-template-rows:minmax(0,1fr) auto}html.remote #gcRun{min-height:0}html.remote .stat .col .btn{min-height:34px;font-size:13px;line-height:1.2;padding:3px 8px}}
 @media (max-width:900px){.tabs{flex-wrap:wrap}.app{height:auto;min-height:100vh;grid-template-rows:auto auto}.mid,.bot{grid-template-columns:1fr}.cv{min-height:340px}.pane{min-height:420px}.set2{grid-template-columns:1fr}}
+/* 1.7.0 «الشكل السهل» (owner 23/12: «عايز شكل الانترفيس يبقى سهل الاستخدام»): one step at a time, big buttons, the rest behind «كل الأدوات» */
+#ez{display:none}
+html.easy .app{display:none!important}
+html.easy #ez{display:grid;grid-template-columns:minmax(330px,1.15fr) minmax(0,1.35fr) minmax(300px,.95fr);grid-template-rows:auto minmax(0,1fr);gap:10px;height:100vh;padding:10px}
+#ezTop{grid-column:1/-1;display:flex;gap:10px;align-items:stretch}
+#ezTop .pill{font-size:19px;padding:0 20px;min-height:64px;border-radius:12px;flex:0 0 auto}
+#ezTop .estop{flex:0 0 240px;width:240px;min-height:64px;font-size:23px}
+#ezTop .btn{min-height:64px}
+#ezSteps{flex:1 1 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ezs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--mute);font-size:14px;padding:4px 2px;min-width:0;min-height:56px}
+.ezs i{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:13.5px;background:var(--soft);border:1px solid var(--line2)}
+.ezs.done{color:var(--greenink);border-color:var(--green)}.ezs.done i{background:var(--green);border-color:var(--green);color:var(--card)}
+.ezs.now{background:var(--bluebg);border:2px solid var(--blue);color:var(--onacc);font-weight:700}.ezs.now i{background:var(--blue);border-color:var(--blue);color:#fff}
+.ezs:disabled{opacity:1}
+.ezp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.ezp h2{margin:0;font-size:23px;line-height:1.3}.ezp .say{white-space:pre-line;font-size:16px;color:var(--mute);line-height:1.55}
+.ezw{display:flex;flex-direction:column;gap:12px}.ezw.hide{display:none!important}
+.ezw .card{background:transparent;border:0;padding:0}
+#ez .big{min-height:84px;font-size:25px}
+#ez .btn{font-size:16.5px;min-height:52px}
+#ez .mute{font-size:14.5px}
+#ez #cOn>div,#ez #cHome>div{display:none}
+#ez #checks .ck.okk{display:none}#ez #cCheck>.row:first-child,#ez #bZeroZ{display:none}#ez .ck{font-size:16px}
+#ez .pre{font-size:16.5px;min-height:56px}#ez #preList{gap:8px}
+#ez #jobs{gap:8px}#ez .list>div{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:var(--soft)}
+#ez .lgs{background:var(--card);border:1px solid var(--line)}
+#ez .cv{border-radius:14px;border:1px solid var(--line);min-height:0;height:100%}
+#ezMid{min-height:0;display:flex;flex-direction:column;gap:8px}#ezMid .cv{flex:1 1 auto}
+#ezFile{font-size:15.5px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ez .dro{flex-direction:row;gap:8px}#ez .ax{flex:1 1 0;min-width:0;display:flex;flex-direction:column;height:auto;padding:7px 4px;gap:0;align-items:center}
+#ez .ax .n{font-size:16px}#ez .ax .v{font-size:21px;text-align:center;letter-spacing:0}#ez .ax button{display:none}
+#ezMode{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#ezMode .btn{min-height:46px;font-size:15.5px;padding:0 4px}
+#ezPad{display:flex;gap:12px;justify-content:center;align-items:stretch}
+#ezPad.off{opacity:.38;pointer-events:none}
+#ezMove.run #ezMode,#ezMove.run #ezPad,#ezMove.run #ezGo{display:none}
+#ez .pad{grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,58px);gap:6px}#ez .pad button,#ez .zb button{font-size:15px;line-height:1.15}
+#ez .pad button b,#ez .zb button b{display:block;font-size:23px;line-height:1}
+#ez .zb{grid-template-rows:1fr 1fr;gap:7px}#ez .zb button{width:70px}
+#ezGo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ez #pct{font-size:52px!important}#ez #left{font-size:26px!important}#ez .bar{height:14px}
+#ez .fro .btn{min-width:58px;font-size:24px}
+#ez #reasons .btn{min-height:66px!important}
+@media (max-width:900px){
+html.easy #ez{display:flex;flex-direction:column;height:auto;padding:8px 8px 84px;gap:9px}
+#ezTop{display:contents}#ezTop .pill{order:1;min-height:52px;width:100%}#ezSteps{order:2;gap:4px;flex:0 0 auto}.ezs{font-size:12.5px;min-height:58px}
+#ezTop .estop{position:fixed;inset-inline:8px;bottom:8px;width:auto;min-height:62px;z-index:8;box-shadow:0 0 0 3px #4a1512,0 6px 18px rgba(0,0,0,.35)}
+#ezCard{order:3}#ezMove{order:4}#ezMid{order:5}#ezMid .cv{height:380px;flex:0 0 auto}#ezAll{order:6}
+.ezp{overflow:visible;padding:14px}#ez .pad{grid-template-columns:repeat(3,66px);grid-template-rows:repeat(3,60px)}#ez .zb button{width:84px}#ezPad{gap:18px}
+#ez.busy #ezMid{order:4}#ez.busy #ezMove{order:5}
+html.easy #rmBar{top:auto;bottom:80px;width:calc(100vw - 16px);justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -370,6 +421,22 @@ html.remote #rmBar{top:auto;bottom:74px}
  </div>
 </div>
 
+<div id="ez">
+ <div id="ezTop"><div id="ezSteps"></div><button class="btn" id="ezAll"></button></div>
+ <section class="ezp" id="ezCard"><div id="ezErr"></div><h2 id="ezH"></h2><div class="say" id="ezT"></div>
+  <div class="ezw" data-w="link"><button class="big go" id="ezCon"></button></div>
+  <div class="ezw" data-w="m3"><button class="btn" id="ezM3"></button></div>
+  <div class="ezw" data-w="on"></div><div class="ezw" data-w="home"></div>
+  <div class="ezw" data-w="file"></div>
+  <div class="ezw" data-w="zero"><button class="big go" id="ezXY"></button><button class="big go" id="ezZ"></button><div id="ezPv"></div></div>
+  <div class="ezw" data-w="look"></div>
+  <div class="ezw" data-w="go"></div>
+  <div class="ezw" data-w="run"></div><div class="ezw" data-w="why"></div><div class="ezw" data-w="tc"></div>
+ </section>
+ <section id="ezMid"><div id="ezFile"></div></section>
+ <section class="ezp" id="ezMove"><h2 id="ezMh" style="font-size:18px"></h2><div id="ezMode"></div><div id="ezPad"></div><div class="mute" id="ezMn" style="text-align:center"></div><div id="ezGo"></div></section>
+</div>
+
 <div id="rmBox" class="hide"><div class="card"><b class="t" id="rmT"></b><div class="n num" id="rmN"></div><div class="mute" id="rmS"></div><button class="btn redo" style="min-height:64px;font-size:21px;width:100%" id="rmX"></button></div></div>
 <div id="rmBar" class="hide"><span id="rmBt"></span><button class="btn redo" style="min-height:34px" id="rmBx"></button></div>
 <div class="modal hide" id="mPick"><div class="card"><button class="btn" id="mPickX">✕</button></div></div>
@@ -409,7 +476,7 @@ w_on:"شغّل المكنة الأول",w_home:"اعمل Home الأول",w_file
 r_bit_broke:"البنطة اتكسرت",r_bit_change:"بغيّر البنطة",r_sheet:"اللوح اتحرك",r_dust:"الشفاط اتسد",r_power:"الكهربا قطعت",r_other:"حاجة تانية",
 cont_piece:"كمّل من أول القطعة",rz_xyz:"رجّع زيرو اللوح لوحده (X Y Z)",rz_xy:"رجّع زيرو X و Y لوحده",rz_note_xyz:"محفوظ من الـHome — مش محتاج تصفّر بإيدك",rz_note_xy:"البنطة اتغيّرت: صفّر Z بالورقة بعد كده",rz_need_home:"اعمل Home الأول، وبعدين الزيرو يرجع لوحده",rz_done:"الزيرو رجع ✓",rz2:"رجّع آخر زيرو محفوظ",rz_moved:"اللوح اتحرك — صفّر من جديد",rz_moved_n:"الزيرو القديم مابقاش على اللوح. من «حرّك المكنة» صفّر X و Y على ركن اللوح وZ بالورقة، وابدأ اللوح من الأول أو من أول القطعة.",piece:"القطعة",of:"من",hours:"ساعة",min:"د",hr:"س",ends:"هيخلص",
 m_done_today:"اتعملت ✓",m_left_h:"فاضل %s ساعة",m_left_d:"فاضل %s يوم",m_due:"مطلوبة دلوقتي",m_btn:"اتعملت",b_mounted:"مركّبة دلوقتي",b_mount:"ركّبتها",b_reset:"جديدة",b_change:"غيّرها",b_near:"قرّبت",b_good:"كويسة",
-cut_month:"إجمالي القص",mm:"مم",stopped_at:"وقفت في",line:"سطر",power_note:"الجهاز اتقفل وهو بيقص. اعمل Home وصفّر Z تاني، وبعدين كمّل.",usb:"فلاشة",queue:"من السيستم",c_limits:"جوه حدود المكنة",c_limits_b:"بيطلع برّه حدود المكنة:",c_limits_w:"حدود المكنة هتتعرف بعد Home",c_bits:"الملف فيه بنط:",c_bits_b:"ركّب الأولى:",w_limits:"برّه حدود المكنة",w_bits:"ركّب البنطة الأولى",k_time:"الوقت المتوقع",k_size:"المقاس",k_depth:"العمق",k_bits:"البنط",k_feed:"السرعات",k_lines:"السطور",elapsed:"عدّى",op_probe:"قياس Z",op_gozero:"رايح للزيرو",op_park:"رايح يركن",op_outline:"لفّة حوالين الشغلانة",ops_start:"بيبدأ…",ops_up:"البنطة طالعة لفوق…",ops_xy:"بيتحرك…",ops_down:"نازل فوق اللوح…",ops_go:"رايح لأول ركن…",ops_around:"بيلف حوالين الشغلانة…",ops_touch:"المس لوح القياس في البنطة (اختبار التوصيل)",ops_place:"تمام ✓ — حط اللوح على وش اللوح الخشب تحت البنطة",ops_probing:"بينزل يقيس…",op_go:"ابدأ القياس",op_stop:"وقّف",op_ok:"خلص ✓",op_close:"تمام",e_probe_stuck:"لوح القياس لازق في البنطة أو السلك فيه مشكلة — شيله وجرّب تاني",e_probe_notouch:"ماحسّيتش باللمسة — اتأكد من المشبك والسلك",e_probe_miss:"البنطة نزلت ومالمستش اللوح — اتأكد إن اللوح تحت البنطة",e_stopped:"اتوقف",e_timeout:"الوقت خلص",e_home:"اعمل Home الأول",e_limit:"ده برّه حدود المكنة",e_file:"اختار ملف الأول",e_estop:"اتضغط الطوارئ",e_plate_t:"اكتب سُمك لوح القياس من «الإعدادات»",e_offline:"مش متصل بالمكنة — دوس «اتصال» فوق",m3_port:"عنوان البورت",rm_t:"⚠ الإدارة هتشغّل المكنة من بعيد — ابعد عن المكنة",rm_s:"لو في حد جنب المكنة أو مش جاهزة، دوس إلغاء",rm_x:"إلغاء — متشغّلش",rm_armed:"الإدارة بتحرّك المكنة من بعيد",rm_bx:"وقّف التحكم من بعيد",rr_t:"المكنة بتنبّه اللي جنبها دلوقتي",rr_s:"الأمر هيتنفّذ لوحده بعد العدّ",rr_x:"إلغاء",rr_cancelled:"العامل لغى الأمر من عند المكنة",rr_armed:"التحريك من بعيد مسموح",rr_done:"اتنفّذ ✓",e_remote_wait:"استنى — في أمر مستني العدّ",e_noscreen:"شاشة المكنة الذكية مقفولة على الجهاز",e_remote:"الأمر ده مش متاح من بعيد",rc_run:"ابدأ القص",rc_run_from:"ابدأ من سطر",rc_continue:"كمّل القطعة",rc_resume:"كمّل القص",rc_home:"Home",rc_reset:"تشغيل المكنة",rc_jog:"التحريك",rc_jogstep:"التحريك",rc_gozero:"روح لزيرو اللوح",rc_park:"اركن",rc_outline:"لفّة حوالين الشغلانة",rc_probe:"قياس Z",rc_probe_go:"قياس Z",rc_tc_continue:"كمّل بالبنطة الجديدة",w_ok_r:"كل الفحوصات تمام ✓",m3_none:"Mach3 مش ظاهر — افتحه ببروفايل المكنة",l_estop:"زرار الطوارئ",l_probe:"لوح القياس",l_home:"Home",l_lim:"حدود الحركة",l_cloud:"السيستم",l_spin:"السبندل",e_probe_wire:"لوح القياس مش متوصل بالكارت لسه",e_home_jog:"الحركة المستمرة بعد Home بس — استخدم الخطوات",e_bit:"ركّب البنطة المطلوبة الأول",e_line:"رقم السطر غلط",tc_meta:"الجزء %a من %b — البنطة الجاية: %c",tc_s1:"روح لمكان التغيير",tc_s1b:"روح",tc_s2:"ركّب البنطة: ",tc_s2b:"ركّبتها",tc_s3:"قيس Z بلوح القياس (أو صفّر Z بإيدك)",tc_s3b:"قيس دلوقتي",s_estop:"زرار الطوارئ متوصل بالبرنامج",s_estop_b:"زرار الطوارئ مش متوصل بالبرنامج — البرنامج مش بيحس بيه",s_probe:"لوح القياس متوصل",s_probe_b:"لوح القياس مش متوصل لسه",s_lim:"حدود الحركة شغالة (من الـHome)",s_lim_b:"حدود الحركة هتشتغل بعد أول Home",s_mach:"حدود Mach3 نفسه",s_on:"شغالة",s_off:"مقفولة",s_pins:"المداخل الفاضية في الكارت:",jog_cont_h:"الحركة المستمرة: سيب صباعك تقف. شغالة بعد Home بس.",jog_lim:"وصلت لآخر الحركة",saved:"اتحفظ ✓",fl_piece:"القطعة",pre_thick:"قست سُمك اللوح بالكاليبر",pre_thick_s:"ومكتوب في الشاشة:",pre_flat:"اللوح مستوي والطبلية نضيفة من غير نشارة",pre_clamps:"المسامير والكلّابات برّه منطقة القص",pre_clamps_s:"اعمل «لفّة حوالين الشغلانة» وشوف بعينك",pre_clamps_ok:"اللفّة اتعملت ✓",pre_bit:"البنطة صح وحادّة ومربوطة كويس",pre_dust:"الشفاط شغال",pre_new:"لو الملف أو الخامة جديدة: هقف جنب المكنة في أول قطعة وأقيسها",pre_done:"كله تمام ✓",w_list:"علّم على «قبل ما تبدأ»",fl_bit:"البنطة",park_saved:"مكان الركن اتسجّل ✓",nojobs:"مفيش ملفات. الملفات المعتمدة من السيستم بتنزل هنا لوحدها، أو حط فلاشة."};
+nl_p:"Mach3 مش متوصل",nl_e:"البرنامج مش ماسك Mach3 — اقفل Mach3 وافتحه تاني",cut_month:"إجمالي القص",mm:"مم",stopped_at:"وقفت في",line:"سطر",power_note:"الجهاز اتقفل وهو بيقص. اعمل Home وصفّر Z تاني، وبعدين كمّل.",usb:"فلاشة",queue:"من السيستم",c_limits:"جوه حدود المكنة",c_limits_b:"بيطلع برّه حدود المكنة:",c_limits_w:"حدود المكنة هتتعرف بعد Home",c_bits:"الملف فيه بنط:",c_bits_b:"ركّب الأولى:",w_limits:"برّه حدود المكنة",w_bits:"ركّب البنطة الأولى",k_time:"الوقت المتوقع",k_size:"المقاس",k_depth:"العمق",k_bits:"البنط",k_feed:"السرعات",k_lines:"السطور",elapsed:"عدّى",op_probe:"قياس Z",op_gozero:"رايح للزيرو",op_park:"رايح يركن",op_outline:"لفّة حوالين الشغلانة",ops_start:"بيبدأ…",ops_up:"البنطة طالعة لفوق…",ops_xy:"بيتحرك…",ops_down:"نازل فوق اللوح…",ops_go:"رايح لأول ركن…",ops_around:"بيلف حوالين الشغلانة…",ops_touch:"المس لوح القياس في البنطة (اختبار التوصيل)",ops_place:"تمام ✓ — حط اللوح على وش اللوح الخشب تحت البنطة",ops_probing:"بينزل يقيس…",op_go:"ابدأ القياس",op_stop:"وقّف",op_ok:"خلص ✓",op_close:"تمام",e_probe_stuck:"لوح القياس لازق في البنطة أو السلك فيه مشكلة — شيله وجرّب تاني",e_probe_notouch:"ماحسّيتش باللمسة — اتأكد من المشبك والسلك",e_probe_miss:"البنطة نزلت ومالمستش اللوح — اتأكد إن اللوح تحت البنطة",e_stopped:"اتوقف",e_timeout:"الوقت خلص",e_home:"اعمل Home الأول",e_limit:"ده قريب من آخر مشوار المكنة — جرّب 10 مم أو الناحية التانية",e_file:"اختار ملف الأول",e_estop:"اتضغط الطوارئ",e_plate_t:"اكتب سُمك لوح القياس من «الإعدادات»",e_offline:"مش متصل بالمكنة — دوس «اتصال» فوق",m3_port:"عنوان البورت",rm_t:"⚠ الإدارة هتشغّل المكنة من بعيد — ابعد عن المكنة",rm_s:"لو في حد جنب المكنة أو مش جاهزة، دوس إلغاء",rm_x:"إلغاء — متشغّلش",rm_armed:"الإدارة بتحرّك المكنة من بعيد",rm_bx:"وقّف التحكم من بعيد",rr_t:"المكنة بتنبّه اللي جنبها دلوقتي",rr_s:"الأمر هيتنفّذ لوحده بعد العدّ",rr_x:"إلغاء",rr_cancelled:"العامل لغى الأمر من عند المكنة",rr_armed:"التحريك من بعيد مسموح",rr_done:"اتنفّذ ✓",e_remote_wait:"استنى — في أمر مستني العدّ",e_noscreen:"شاشة المكنة الذكية مقفولة على الجهاز",e_remote:"الأمر ده مش متاح من بعيد",rc_run:"ابدأ القص",rc_run_from:"ابدأ من سطر",rc_continue:"كمّل القطعة",rc_resume:"كمّل القص",rc_home:"Home",rc_reset:"تشغيل المكنة",rc_jog:"التحريك",rc_jogstep:"التحريك",rc_gozero:"روح لزيرو اللوح",rc_park:"اركن",rc_outline:"لفّة حوالين الشغلانة",rc_probe:"قياس Z",rc_probe_go:"قياس Z",rc_tc_continue:"كمّل بالبنطة الجديدة",w_ok_r:"كل الفحوصات تمام ✓",m3_none:"Mach3 مش ظاهر — افتحه ببروفايل المكنة",l_estop:"زرار الطوارئ",l_probe:"لوح القياس",l_home:"Home",l_lim:"حدود الحركة",l_cloud:"السيستم",l_spin:"السبندل",e_probe_wire:"لوح القياس مش متوصل بالكارت لسه",e_home_jog:"الحركة المستمرة بعد Home بس — استخدم الخطوات",e_bit:"ركّب البنطة المطلوبة الأول",e_line:"رقم السطر غلط",tc_meta:"الجزء %a من %b — البنطة الجاية: %c",tc_s1:"روح لمكان التغيير",tc_s1b:"روح",tc_s2:"ركّب البنطة: ",tc_s2b:"ركّبتها",tc_s3:"قيس Z بلوح القياس (أو صفّر Z بإيدك)",tc_s3b:"قيس دلوقتي",s_estop:"زرار الطوارئ متوصل بالبرنامج",s_estop_b:"زرار الطوارئ مش متوصل بالبرنامج — البرنامج مش بيحس بيه",s_probe:"لوح القياس متوصل",s_probe_b:"لوح القياس مش متوصل لسه",s_lim:"حدود الحركة شغالة (من الـHome)",s_lim_b:"حدود الحركة هتشتغل بعد أول Home",s_mach:"حدود Mach3 نفسه",s_on:"شغالة",s_off:"مقفولة",s_pins:"المداخل الفاضية في الكارت:",jog_cont_h:"الحركة المستمرة: سيب صباعك تقف. شغالة بعد Home بس.",jog_lim:"وصلت لآخر الحركة",saved:"اتحفظ ✓",fl_piece:"القطعة",pre_thick:"قست سُمك اللوح بالكاليبر",pre_thick_s:"ومكتوب في الشاشة:",pre_flat:"اللوح مستوي والطبلية نضيفة من غير نشارة",pre_clamps:"المسامير والكلّابات برّه منطقة القص",pre_clamps_s:"اعمل «لفّة حوالين الشغلانة» وشوف بعينك",pre_clamps_ok:"اللفّة اتعملت ✓",pre_bit:"البنطة صح وحادّة ومربوطة كويس",pre_dust:"الشفاط شغال",pre_new:"لو الملف أو الخامة جديدة: هقف جنب المكنة في أول قطعة وأقيسها",pre_done:"كله تمام ✓",w_list:"علّم على «قبل ما تبدأ»",fl_bit:"البنطة",park_saved:"مكان الركن اتسجّل ✓",nojobs:"مفيش ملفات. الملفات المعتمدة من السيستم بتنزل هنا لوحدها، أو حط فلاشة."};
 const EN={st_estop:"E-stop",st_off:"Off",st_ready:"Ready",st_run:"Cutting",st_pause:"Stopped",st_home:"Needs home",cl_ok:"Online",cl_no:"Offline",cl_pair:"Waiting to pair",
 c_rot:"Rotary file (A axis)",c_rot_d:"Mount the rotary and open Mach3 with the rotary profile. Zero X, Z and A on the wood. Outline and start-from-line are not available here.",e_rotary:"Not available for rotary files — start the file from the beginning",zero_a:"A = 0 (rotary)",pre_rprof:"Mach3 is open with the rotary profile",pre_rprof_s:"«23082 - rotary»",pre_rhold:"The wood is held tight and centred in the rotary",c_small:"Small parts have tabs",c_small_b:"small part(s) without tabs",c_small_d:"They can fly or break at the end — screw/tape them or check the tabs",c_table:"Fits the table",c_table_b:"Bigger than the table",c_depth:"Depth",c_depth_d:"on a sheet of",c_bit:"Mounted bit matches the file",c_bit_b:"Wrong bit: file needs",c_bit_m:"mounted",c_speed:"Speeds OK",c_speed_b:"Spindle speed above the machine",
 c_life:"Bit life is enough",c_life_w:"Bit is near its end",c_life_b:"Bit is worn out — change it",c_life_d:"left",c_zero:"Z zeroed on the sheet",c_zero_b:"Z not zeroed on the sheet yet",c_read:"A line in the file can't be read",
@@ -417,13 +484,13 @@ w_on:"Switch on first",w_home:"Home first",w_file:"Choose a file",w_busy:"Machin
 r_bit_broke:"Bit broke",r_bit_change:"Changing the bit",r_sheet:"Sheet moved",r_dust:"Dust hose blocked",r_power:"Power cut",r_other:"Something else",
 cont_piece:"Continue from the piece start",rz_xyz:"Put the sheet zero back (X Y Z)",rz_xy:"Put X and Y zero back",rz_note_xyz:"Saved from home — no manual zeroing",rz_note_xy:"New bit: zero Z on the sheet afterwards",rz_need_home:"Home first, then the zero comes back by itself",rz_done:"Zero restored ✓",rz2:"Restore the last saved zero",rz_moved:"Sheet moved — zero again",rz_moved_n:"The old zero is no longer on the sheet. Zero X and Y on the sheet corner and Z on its top, then continue.",piece:"Piece",of:"of",hours:"h",min:"m",hr:"h",ends:"ends",
 m_done_today:"Done ✓",m_left_h:"%s h left",m_left_d:"%s days left",m_due:"Due now",m_btn:"Done",b_mounted:"mounted",b_mount:"Mounted it",b_reset:"New",b_change:"Change it",b_near:"Near end",b_good:"Good",
-cut_month:"Total cutting",mm:"mm",stopped_at:"Stopped at",line:"line",power_note:"The PC went off while cutting. Home and zero Z again, then continue.",usb:"USB",queue:"From the system",c_limits:"Inside the machine limits",c_limits_b:"Goes past the machine limits:",c_limits_w:"Limits are known after Home",c_bits:"Bits in this file:",c_bits_b:"Mount the first one:",w_limits:"Past the limits",w_bits:"Mount the first bit",k_time:"Estimated time",k_size:"Size",k_depth:"Depth",k_bits:"Bits",k_feed:"Feeds",k_lines:"Lines",elapsed:"elapsed",op_probe:"Measuring Z",op_gozero:"Going to zero",op_park:"Parking",op_outline:"Tracing the outline",ops_start:"Starting…",ops_up:"Bit going up…",ops_xy:"Moving…",ops_down:"Going down over the sheet…",ops_go:"Going to the first corner…",ops_around:"Going around the job…",ops_touch:"Touch the plate to the bit (contact test)",ops_place:"OK ✓ — put the plate on the sheet under the bit",ops_probing:"Going down to measure…",op_go:"Start measuring",op_stop:"Stop",op_ok:"Done ✓",op_close:"OK",e_probe_stuck:"The plate is touching or its wire has a fault — remove it and try again",e_probe_notouch:"No touch felt — check the clip and the wire",e_probe_miss:"The bit went down and did not touch the plate — check the plate is under it",e_stopped:"Stopped",e_timeout:"Time ran out",e_home:"Home first",e_limit:"That is past the machine limits",e_file:"Choose a file first",e_estop:"E-stop pressed",e_plate_t:"Enter the plate thickness in «Settings»",e_offline:"Not connected to the machine — press «Connect» above",m3_port:"Port address",rm_t:"⚠ Management will start the machine remotely — stand clear",rm_s:"If someone is near the machine or it is not ready, press Cancel",rm_x:"Cancel — do not start",rm_armed:"Management is moving the machine remotely",rm_bx:"Stop remote control",rr_t:"The machine is warning the people near it",rr_s:"The command runs by itself after the countdown",rr_x:"Cancel",rr_cancelled:"The operator cancelled it at the machine",rr_armed:"Remote moves allowed",rr_done:"Done ✓",e_remote_wait:"Wait — a command is counting down",e_noscreen:"The smart screen is off on the machine PC",e_remote:"Not available remotely",rc_run:"Start cutting",rc_run_from:"Start from a line",rc_continue:"Continue the piece",rc_resume:"Continue cutting",rc_home:"Home",rc_reset:"Switch on",rc_jog:"Jog",rc_jogstep:"Jog",rc_gozero:"Go to the sheet zero",rc_park:"Park",rc_outline:"Trace the outline",rc_probe:"Measure Z",rc_probe_go:"Measure Z",rc_tc_continue:"Continue with the new bit",w_ok_r:"All checks passed ✓",m3_none:"Mach3 not found — open it with the machine profile",l_estop:"E-stop button",l_probe:"Touch plate",l_home:"Home",l_lim:"Move limits",l_cloud:"System",l_spin:"Spindle",e_probe_wire:"The touch plate is not wired yet",e_home_jog:"Hold-to-move works after Home only — use steps",e_bit:"Mount the bit needed first",e_line:"Wrong line number",tc_meta:"Part %a of %b — next bit: %c",tc_s1:"Go to the change place",tc_s1b:"Go",tc_s2:"Mount the bit: ",tc_s2b:"Mounted",tc_s3:"Measure Z with the plate (or zero Z by hand)",tc_s3b:"Measure now",s_estop:"The E-stop button is wired to the program",s_estop_b:"The E-stop button is NOT wired to the program — it can't feel it",s_probe:"Touch plate wired",s_probe_b:"Touch plate not wired yet",s_lim:"Move limits on (from Home)",s_lim_b:"Move limits start after the first Home",s_mach:"Mach3's own limits",s_on:"on",s_off:"off",s_pins:"Free inputs on the card:",jog_cont_h:"Hold to move, let go to stop. After Home only.",jog_lim:"End of travel",saved:"Saved ✓",fl_piece:"Piece",pre_thick:"I measured the sheet with a caliper",pre_thick_s:"and the screen says:",pre_flat:"The sheet is flat and the table is clean",pre_clamps:"Screws and clamps are outside the cut",pre_clamps_s:"Trace the outline and look",pre_clamps_ok:"Outline traced ✓",pre_bit:"The right bit, sharp and tight",pre_dust:"Dust extraction is on",pre_new:"New file or material: I'll stand by the first piece and measure it",pre_done:"All good ✓",w_list:"Tick «Before you start»",fl_bit:"Bit",park_saved:"Park place saved ✓",nojobs:"No files. Approved files from the system arrive here, or plug a USB stick."};
+nl_p:"Mach3 not linked",nl_e:"Not linked to Mach3 — close Mach3 and open it again",cut_month:"Total cutting",mm:"mm",stopped_at:"Stopped at",line:"line",power_note:"The PC went off while cutting. Home and zero Z again, then continue.",usb:"USB",queue:"From the system",c_limits:"Inside the machine limits",c_limits_b:"Goes past the machine limits:",c_limits_w:"Limits are known after Home",c_bits:"Bits in this file:",c_bits_b:"Mount the first one:",w_limits:"Past the limits",w_bits:"Mount the first bit",k_time:"Estimated time",k_size:"Size",k_depth:"Depth",k_bits:"Bits",k_feed:"Feeds",k_lines:"Lines",elapsed:"elapsed",op_probe:"Measuring Z",op_gozero:"Going to zero",op_park:"Parking",op_outline:"Tracing the outline",ops_start:"Starting…",ops_up:"Bit going up…",ops_xy:"Moving…",ops_down:"Going down over the sheet…",ops_go:"Going to the first corner…",ops_around:"Going around the job…",ops_touch:"Touch the plate to the bit (contact test)",ops_place:"OK ✓ — put the plate on the sheet under the bit",ops_probing:"Going down to measure…",op_go:"Start measuring",op_stop:"Stop",op_ok:"Done ✓",op_close:"OK",e_probe_stuck:"The plate is touching or its wire has a fault — remove it and try again",e_probe_notouch:"No touch felt — check the clip and the wire",e_probe_miss:"The bit went down and did not touch the plate — check the plate is under it",e_stopped:"Stopped",e_timeout:"Time ran out",e_home:"Home first",e_limit:"That is past the machine limits",e_file:"Choose a file first",e_estop:"E-stop pressed",e_plate_t:"Enter the plate thickness in «Settings»",e_offline:"Not connected to the machine — press «Connect» above",m3_port:"Port address",rm_t:"⚠ Management will start the machine remotely — stand clear",rm_s:"If someone is near the machine or it is not ready, press Cancel",rm_x:"Cancel — do not start",rm_armed:"Management is moving the machine remotely",rm_bx:"Stop remote control",rr_t:"The machine is warning the people near it",rr_s:"The command runs by itself after the countdown",rr_x:"Cancel",rr_cancelled:"The operator cancelled it at the machine",rr_armed:"Remote moves allowed",rr_done:"Done ✓",e_remote_wait:"Wait — a command is counting down",e_noscreen:"The smart screen is off on the machine PC",e_remote:"Not available remotely",rc_run:"Start cutting",rc_run_from:"Start from a line",rc_continue:"Continue the piece",rc_resume:"Continue cutting",rc_home:"Home",rc_reset:"Switch on",rc_jog:"Jog",rc_jogstep:"Jog",rc_gozero:"Go to the sheet zero",rc_park:"Park",rc_outline:"Trace the outline",rc_probe:"Measure Z",rc_probe_go:"Measure Z",rc_tc_continue:"Continue with the new bit",w_ok_r:"All checks passed ✓",m3_none:"Mach3 not found — open it with the machine profile",l_estop:"E-stop button",l_probe:"Touch plate",l_home:"Home",l_lim:"Move limits",l_cloud:"System",l_spin:"Spindle",e_probe_wire:"The touch plate is not wired yet",e_home_jog:"Hold-to-move works after Home only — use steps",e_bit:"Mount the bit needed first",e_line:"Wrong line number",tc_meta:"Part %a of %b — next bit: %c",tc_s1:"Go to the change place",tc_s1b:"Go",tc_s2:"Mount the bit: ",tc_s2b:"Mounted",tc_s3:"Measure Z with the plate (or zero Z by hand)",tc_s3b:"Measure now",s_estop:"The E-stop button is wired to the program",s_estop_b:"The E-stop button is NOT wired to the program — it can't feel it",s_probe:"Touch plate wired",s_probe_b:"Touch plate not wired yet",s_lim:"Move limits on (from Home)",s_lim_b:"Move limits start after the first Home",s_mach:"Mach3's own limits",s_on:"on",s_off:"off",s_pins:"Free inputs on the card:",jog_cont_h:"Hold to move, let go to stop. After Home only.",jog_lim:"End of travel",saved:"Saved ✓",fl_piece:"Piece",pre_thick:"I measured the sheet with a caliper",pre_thick_s:"and the screen says:",pre_flat:"The sheet is flat and the table is clean",pre_clamps:"Screws and clamps are outside the cut",pre_clamps_s:"Trace the outline and look",pre_clamps_ok:"Outline traced ✓",pre_bit:"The right bit, sharp and tight",pre_dust:"Dust extraction is on",pre_new:"New file or material: I'll stand by the first piece and measure it",pre_done:"All good ✓",w_list:"Tick «Before you start»",fl_bit:"Bit",park_saved:"Park place saved ✓",nojobs:"No files. Approved files from the system arrive here, or plug a USB stick."};
 const W=k=>(L==="en"?EN:AR)[k]||k;
 function tr(){document.documentElement.lang=L;document.documentElement.dir=L==="en"?"ltr":"rtl";
  document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(!e.dataset.ar)e.dataset.ar=e.textContent;e.textContent=L==="en"?(T.en[k]||e.dataset.ar):e.dataset.ar;});
  $("lang").textContent=L==="en"?"عربي":"EN";}
 const $=id=>document.getElementById(id);
-let PRE={f:"",on:{}};let S=null,PATH=null,pathFile="",tab="run",jogSpeed=3000,jogMode=0,busy=false,TF=null,PICK=0,GC={from:0,lines:[],file:""};
+const EZ={on:true,pick:0,back:[],l:"",xy:{},sig:""};const MSG={at:0,h:"",set now(v){this.h=v;this.at=Date.now()},get now(){return this.h}};let PRE={f:"",on:{}};let S=null,PATH=null,pathFile="",tab="run",jogSpeed=3000,jogMode=0,busy=false,TF=null,PICK=0,GC={from:0,lines:[],file:""};
 async function cmd(b){try{const r=await fetch("/api/cmd",{method:"POST",headers:{"Content-Type":"application/json","X-Ninety-Token":TOKEN},body:JSON.stringify(b)});const j=await r.json();if(j&&j.err==="token")setTimeout(()=>location.reload(),300);return j;}catch(e){return {ok:false,err:String(e)}}}
 function fmtT(s){s=Math.max(0,Math.round(s));if(s<120)return `${s} ${L==="en"?"s":"ث"}`;const h=Math.floor(s/3600),m=Math.round((s%3600)/60);return h?`${h} ${W("hr")} ${m} ${W("min")}`:`${m} ${W("min")}`}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -435,11 +502,11 @@ function draw(){const cv=$("cv"),r=cv.getBoundingClientRect(),dpr=window.deviceP
  // the view: the file (plus a margin), or the whole table when no file. Machine Y (long side) runs left→right.
  let x0=0,x1=tx[0],y0=0,y1=tx[1];
  if(bx&&(bx.x1>bx.x0||bx.y1>bx.y0)){const m=Math.max(20,0.06*Math.max(bx.x1-bx.x0,bx.y1-bx.y0));x0=Math.min(0,bx.x0)-m;x1=bx.x1+m;y0=Math.min(0,bx.y0)-m;y1=bx.y1+m;}
- const W0=y1-y0,H0=x1-x0,pad=16,sc=Math.min((r.width-2*pad)/W0,(r.height-2*pad)/H0),ox=(r.width-W0*sc)/2,oy=(r.height-H0*sc)/2;
- const P=(x,y)=>[ox+(y-y0)*sc,oy+(x1-x)*sc];TF={ox,oy,sc,x1,y0};
+ const up=!!EZ.up,W0=up?x1-x0:y1-y0,H0=up?y1-y0:x1-x0,pad=16,sc=Math.min((r.width-2*pad)/W0,(r.height-2*pad)/H0),ox=(r.width-W0*sc)/2,oy=(r.height-H0*sc)/2;
+ const P=up?(x,y)=>[ox+(x-x0)*sc,oy+(y1-y)*sc]:(x,y)=>[ox+(y-y0)*sc,oy+(x1-x)*sc];TF={ox,oy,sc,x0,x1,y0,y1,up};
  // sheet / table outline
  const sh=bx?[[Math.min(0,bx.x0),Math.min(0,bx.y0)],[bx.x1,bx.y1]]:[[0,0],[tx[0],tx[1]]];
- const a0=P(sh[1][0],sh[0][1]),a1=P(sh[0][0],sh[1][1]);g.fillStyle=C("--sheet");g.strokeStyle=C("--line2");g.lineWidth=2;g.fillRect(a0[0],a0[1],a1[0]-a0[0],a1[1]-a0[1]);g.strokeRect(a0[0],a0[1],a1[0]-a0[0],a1[1]-a0[1]);
+ const a0=up?P(sh[0][0],sh[1][1]):P(sh[1][0],sh[0][1]),a1=up?P(sh[1][0],sh[0][1]):P(sh[0][0],sh[1][1]);g.fillStyle=C("--sheet");g.strokeStyle=C("--line2");g.lineWidth=2;g.fillRect(a0[0],a0[1],a1[0]-a0[0],a1[1]-a0[1]);g.strokeRect(a0[0],a0[1],a1[0]-a0[0],a1[1]-a0[1]);
  if(PATH&&PATH.segs&&PATH.segs.length){const line=(S&&S.line_orig)||0;const running=S&&S.m&&S.m.interp!=="idle";
   for(const pass of ["r","f"]){g.beginPath();g.lineWidth=pass==="r"?1:1.8;if(pass==="r")g.setLineDash([5,5]);
    for(const s of PATH.segs){if(s[4]!==pass)continue;const a=P(s[0],s[1]),b=P(s[2],s[3]);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);}
@@ -455,16 +522,16 @@ async function loadPath(){try{PATH=await (await fetch("/api/path")).json();pathF
 // ---- render
 function pill(el,cls,txt){el.className="pill "+cls;el.querySelector("span").textContent=txt}
 function render(){if(!S)return;const m=S.m||{};const ch=S.check;const hm=m.homed||!!(ch&&ch.rotary);/* 1.5.1: the rotary profile has no Home */
- const st=m.task==="estop"?["p-bad",W("st_estop")]:m.task!=="on"?["",W("st_off")]:!hm?["p-wa",W("st_home")]:m.interp==="run"&&!m.paused?["p-run",W("st_run")]:m.interp!=="idle"?["p-wa",W("st_pause")]:["p-ok",W("st_ready")];
+ const st=m.err?["p-bad",W("nl_p")]:S.need_reason&&m.task==="on"&&m.interp==="idle"?["p-wa",W("st_pause")]:m.task==="estop"?["p-bad",W("st_estop")]:m.task!=="on"?["",W("st_off")]:!hm?["p-wa",W("st_home")]:m.interp==="run"&&!m.paused?["p-run",W("st_run")]:m.interp!=="idle"?["p-wa",W("st_pause")]:["p-ok",W("st_ready")];
  pill($("pState"),st[0],st[1]);
  const c=S.cloud||{};$("pCloud").className="pill "+(c.paired&&c.ok_ago!=null&&c.ok_ago<90?"p-ok":"");$("pCloud").textContent=c.paired===false?W("cl_pair"):(c.ok_ago!=null&&c.ok_ago<90?W("cl_ok"):W("cl_no"));
- $("errs").innerHTML=(S.errors||[]).filter(e=>Date.now()/1000-e.at<30).map(e=>`<div class="err">${esc(e.text)}</div>`).join("");
+ $("errs").innerHTML=(S.errors||[]).filter(e=>Date.now()/1000-e.at<30).map(e=>`<div class="err">${esc(/^mach3 |script object/.test(e.text)?W("nl_e"):e.text)}</div>`).filter((x,i,a)=>a.indexOf(x)===i).join("")+(Date.now()-MSG.at<6000?MSG.h:"");
  const p=m.pos||[0,0,0];$("dx").textContent=p[0].toFixed(2);$("dy").textContent=p[1].toFixed(2);$("dz").textContent=p[2].toFixed(2);
  $("dfs").textContent=m.spindle?`F ${Math.round(m.vel||0)}`:"";
  {const rpm=(m.spindle&&m.spindle.on)?(m.spindle.rpm||0):0;$("spV").textContent=Math.round(rpm).toLocaleString("en")+" rpm";$("spRing").setAttribute("stroke-dasharray",`${(Math.min(1,rpm/24000)*201).toFixed(1)} 201`);$("spRing").style.opacity=rpm>0?1:0;}
  {const sf=S.safety||{},lm=S.limits||{},cl=S.cloud||{},led=(st,k)=>`<div><span>${W(k)}</span><i class="${st}"></i></div>`;
   $("leds").innerHTML=led(sf.estop_in?"on":"bad","l_estop")+led(sf.probe_in?"on":"off","l_probe")+led(hm?"on":"off","l_home")+led(lm.ok?"on":"off","l_lim")+led(m.spindle&&m.spindle.on?"on":"off","l_spin")+led(cl.ok_ago!=null&&cl.ok_ago<90?"on":"off","l_cloud");}
- const fn=(ch&&ch.file)||m.file||"";$("fname").textContent=fn?fn.split("/").pop():(L==="en"?"No file open":"مفيش ملف مفتوح");
+ const fn=(ch&&ch.file)||m.file||"";$("fname").textContent=fn?fn.split(/[\\/]/).pop():(L==="en"?"No file open":"مفيش ملف مفتوح");
  $("fmeta").textContent=ch?`${S.sheet.mat} · ${S.sheet.t} ${W("mm")}`:"";
  $("pcs").textContent=ch&&S.pieces?`${W("piece")} ${S.piece} ${W("of")} ${S.pieces}`:"";
  if(ch&&ch.file!==pathFile)loadPath();
@@ -476,7 +543,7 @@ function render(){if(!S)return;const m=S.m||{};const ch=S.check;const hm=m.homed
  $("cReason").classList.toggle("hide",!nr);
  $("startWrap").classList.toggle("hide",!idle||!!nr||!on||!hm);$("runBtns").classList.toggle("hide",!showRun);$("contBtns").classList.toggle("hide",!nr);
  // job
- $("jobN").textContent=fn?fn.split("/").pop():"—";
+ $("jobN").textContent=fn?fn.split(/[\\/]/).pop():"—";
  $("jobM").textContent=ch?`${ch.lines.toLocaleString()} ${W("line")} · ${fmtT(ch.est_sec)} · ${S.pieces} ${W("piece")}`:"";
  if(document.activeElement!==$("sheetT"))$("sheetT").value=S.sheet.t;if(document.activeElement!==$("sheetM"))$("sheetM").value=S.sheet.mat;
  // checks
@@ -590,7 +657,7 @@ $("estop").onclick=()=>cmd({c:"estop"});
 $("bOn").onclick=()=>cmd({c:"reset"});
 $("bHome").onclick=$("bHome2").onclick=()=>cmd({c:"home"});
 $("bEngine").onclick=()=>cmd({c:"engine"});
-$("bRz").onclick=$("bRz2").onclick=async()=>{const r=await cmd({c:"restore_zero"});if(!r.ok)return alertBox(r);$("errs").innerHTML=`<div class="hint">${W("rz_done")} ${esc(r.axes||"")}${r.zNeeded?" — "+W("rz_note_xy"):""}</div>`};
+$("bRz").onclick=$("bRz2").onclick=async()=>{const r=await cmd({c:"restore_zero"});if(!r.ok)return alertBox(r);$("errs").innerHTML=MSG.now=`<div class="hint">${W("rz_done")} ${esc(r.axes||"")}${r.zNeeded?" — "+W("rz_note_xy"):""}</div>`};
 $("bStart").onclick=async()=>{$("bStart").disabled=true;const r=await cmd({c:"run"});if(!r.ok)alertBox(r)};
 $("bPause").onclick=()=>cmd({c:S&&S.m&&S.m.paused?"resume":"pause"});
 $("bAbort").onclick=()=>{if(confirmBox())cmd({c:"abort"})};
@@ -608,7 +675,7 @@ $("jobs").onclick=async e=>{const b=e.target.closest("[data-open]");if(!b)return
 $("jspd").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;jogSpeed=+b.dataset.s;$("jspd").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))};
 $("jmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;jogMode=+b.dataset.m;$("jmode").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))};
 document.querySelectorAll("[data-ax]").forEach(b=>{const ax=+b.dataset.ax,d=+b.dataset.d;
- const down=async e=>{e.preventDefault();if(jogMode){const r=await cmd({c:"jogstep",axis:ax,dist:jogMode*d,speed:Math.min(jogSpeed,ax===2?2400:jogSpeed)});if(!r.ok)alertBox(r);else if(r.clamped)$("errs").innerHTML=`<div class="hint">${W("jog_lim")}</div>`;return}
+ const down=async e=>{e.preventDefault();if(jogMode){const r=await cmd({c:"jogstep",axis:ax,dist:jogMode*d,speed:Math.min(jogSpeed,ax===2?2400:jogSpeed)});if(!r.ok)alertBox(r);else if(r.clamped)$("errs").innerHTML=MSG.now=`<div class="hint">${W("jog_lim")}</div>`;return}
   b.dataset.on=1;try{b.setPointerCapture(e.pointerId)}catch(x){}clearInterval(b._p);b._p=setInterval(()=>{if(b.dataset.on)cmd({c:"jogping"})},150);
   const r=await cmd({c:"jog",axis:ax,dir:d,speed:ax===2?Math.min(jogSpeed,2400):jogSpeed});if(!r.ok){b.dataset.on="";clearInterval(b._p);alertBox(r)}};
  const up=()=>{clearInterval(b._p);if(b.dataset.on){b.dataset.on="";cmd({c:"jogstop",axis:ax})}};
@@ -619,8 +686,8 @@ $("maint").onclick=e=>{const a=e.target.closest("[data-maint]");if(a)cmd({c:"mai
 $("bNewBit").onclick=()=>$("mBit").classList.remove("hide");$("nbX").onclick=()=>$("mBit").classList.add("hide");
 $("nbOk").onclick=async()=>{await cmd({c:"bit_new",d:$("nbD").value,name:$("nbN").value,life_h:$("nbL").value});$("mBit").classList.add("hide")};
 $("lang").onclick=()=>{L=L==="en"?"ar":"en";try{localStorage.setItem("nfl",L)}catch(e){}tr();render()};
-function alertBox(r){if(r&&r.err&&(L==="en"?EN:AR)["e_"+r.err]){$("errs").innerHTML=`<div class="err">${esc(W("e_"+r.err))}</div>`;return}const m={checks:L==="en"?"Checks not passed":"الفحوصات لسه ما عدّتش",home:L==="en"?"Home first":"اعمل Home الأول",busy:L==="en"?"Machine busy":"المكنة مشغولة",zero:L==="en"?"Zero Z first":"صفّر Z الأول",state:L==="en"?"Switch on and home first":"شغّل المكنة واعمل Home الأول",noresume:L==="en"?"No safe start found for this piece":"مالقيتش بداية آمنة للقطعة دي",path:L==="en"?"File not allowed":"الملف ده مش مسموح",moved:L==="en"?"The sheet moved: zero by hand":"اللوح اتحرك: صفّر بإيدك"}[r.err]||r.err;
- $("errs").innerHTML=`<div class="err">${esc(m)}</div>`;}
+function alertBox(r){if(r&&r.err&&(L==="en"?EN:AR)["e_"+r.err]){$("errs").innerHTML=MSG.now=`<div class="err">${esc(W("e_"+r.err))}</div>`;return}const m={checks:L==="en"?"Checks not passed":"الفحوصات لسه ما عدّتش",home:L==="en"?"Home first":"اعمل Home الأول",busy:L==="en"?"Machine busy":"المكنة مشغولة",zero:L==="en"?"Zero Z first":"صفّر Z الأول",state:L==="en"?"Switch on and home first":"شغّل المكنة واعمل Home الأول",noresume:L==="en"?"No safe start found for this piece":"مالقيتش بداية آمنة للقطعة دي",path:L==="en"?"File not allowed":"الملف ده مش مسموح",moved:L==="en"?"The sheet moved: zero by hand":"اللوح اتحرك: صفّر بإيدك"}[r.err]||r.err;
+ $("errs").innerHTML=MSG.now=`<div class="err">${esc(m)}</div>`;}
 let abortArm=0;function confirmBox(){const now=Date.now();if(now-abortArm<3000){abortArm=0;return true}abortArm=now;$("bAbort").textContent=L==="en"?"Press again to cancel":"دوس تاني للإلغاء";setTimeout(()=>{$("bAbort").textContent=L==="en"?"Cancel":"إلغاء"},3000);return false}
 window.addEventListener("resize",draw);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!window.NF_REMOTE)cmd({c:"estop"})});
@@ -637,14 +704,14 @@ $("mLineX").onclick=()=>{$("mLine").classList.add("hide");PICK=0;draw()};
 $("flN").onchange=()=>pickLine(+$("flN").value);$("flUp").onclick=()=>pickLine(PICK-1);$("flDn").onclick=()=>pickLine(PICK+1);
 $("gcPick").onclick=e=>{const d=e.target.closest("[data-ln]");if(d)pickLine(+d.dataset.ln)};
 $("cv").addEventListener("click",e=>{if($("mLine").classList.contains("hide")||!TF||!PATH||!PATH.segs)return;const r=$("cv").getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
- const y=(px-TF.ox)/TF.sc+TF.y0,x=TF.x1-(py-TF.oy)/TF.sc;let best=null,bd=1e18;for(const q of PATH.segs){if(q[4]!=="f")continue;const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;best=q}}if(best)pickLine(best[5])});
+ const y=TF.up?TF.y1-(py-TF.oy)/TF.sc:(px-TF.ox)/TF.sc+TF.y0,x=TF.up?(px-TF.ox)/TF.sc+TF.x0:TF.x1-(py-TF.oy)/TF.sc;let best=null,bd=1e18;for(const q of PATH.segs){if(q[4]!=="f")continue;const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;best=q}}if(best)pickLine(best[5])});
 $("flGo").onclick=async()=>{const r=await cmd({c:"run_from",line:PICK});if(!r.ok)return alertBox(r);$("mLine").classList.add("hide");PICK=0};
 $("preList").onclick=async e=>{const b=e.target.closest("[data-pre]");if(!b||(S&&S.pre_ok))return;const k=b.dataset.pre;PRE.on[k]=PRE.on[k]?0:1;
  const ks=(S&&S.check&&S.check.rotary)?["rprof","rhold","bit","dust"]:["thick","flat","clamps","bit","dust"];if(ks.every(x=>PRE.on[x])){const r=await cmd({c:"prestart",items:ks});if(!r.ok)alertBox(r)}render()};
 $("bOutline").onclick=async()=>{const r=await cmd({c:"outline"});if(!r.ok)alertBox(r)};
 $("bGoZero").onclick=async()=>{const r=await cmd({c:"gozero"});if(!r.ok)alertBox(r)};
 $("bPark").onclick=async()=>{const r=await cmd({c:"park"});if(!r.ok)alertBox(r)};
-$("bParkSet").onclick=async()=>{const r=await cmd({c:"park_set"});if(!r.ok)return alertBox(r);$("errs").innerHTML=`<div class="hint">${W("park_saved")}</div>`};
+$("bParkSet").onclick=async()=>{const r=await cmd({c:"park_set"});if(!r.ok)return alertBox(r);$("errs").innerHTML=MSG.now=`<div class="hint">${W("park_saved")}</div>`};
 $("bProbe").onclick=async()=>{const r=await cmd({c:"probe"});if(!r.ok)alertBox(r)};
 $("opGo").onclick=()=>cmd({c:"probe_go"});
 $("opX").onclick=()=>cmd({c:S&&S.op&&S.op.done?"op_clear":"op_stop"});
@@ -653,15 +720,79 @@ $("tcSteps").onclick=async e=>{const b=e.target.closest("[data-tc]");if(!b)retur
 $("bTcGo").onclick=async()=>{const r=await cmd({c:"tc_continue"});if(!r.ok)alertBox(r)};
 const setFeed=v=>{v=Math.max(10,Math.min(150,v));$("feed").value=v;$("feedv").textContent=v+"%";cmd({c:"feed",v:v/100})};
 $("fUp").onclick=()=>setFeed(+$("feed").value+10);$("fDn").onclick=()=>setFeed(+$("feed").value-10);$("f100").onclick=()=>setFeed(100);
-$("sSave").onclick=async()=>{const r=await cmd({c:"settings",plate_t:$("sPlate").value,plate_feed:$("sPfeed").value,ztravel:$("sZt").value});$("errs").innerHTML=r.ok?`<div class="hint">${W("saved")}</div>`:""};
+$("sSave").onclick=async()=>{const r=await cmd({c:"settings",plate_t:$("sPlate").value,plate_feed:$("sPfeed").value,ztravel:$("sZt").value});$("errs").innerHTML=MSG.now=r.ok?`<div class="hint">${W("saved")}</div>`:""};
 $("bits").addEventListener("change",e=>{const sl=e.target.closest("[data-bt]");if(sl)cmd({c:"bit_t",id:sl.dataset.bt,t:sl.value})});
 // «إيه الجديد» on the machine screen (once per version)
-const NEWS={ar:["شكل جديد لشاشة المكنة",[["⚠","تشغيل من بعيد بتنبيه","لو الإدارة شغّلت أو حرّكت المكنة من السيستم، الشاشة هتزمّر وتعدّ 10 ثواني. لو في حد جنب المكنة دوس «إلغاء — متشغّلش»."],["▣","كل حاجة في شاشة واحدة","الرسمة في النص، ومكان البنطة X Y Z بأرقام كبيرة تحت، والتحريك والسرعات جنبها — من غير ما تقلب بين صفحات."],["■","الطوارئ والمداخل على الشمال","زرار الطوارئ الكبير فوق، وتحته حالة المكنة ولمبات المداخل (الطوارئ، لوح القياس، Home، السبندل)."],["≡","الشغلانة والكود على اليمين","الملف والفحص و«قبل ما تبدأ»، وتحتهم سطور الكود والسطر اللي شغال دلوقتي."],["⚙","إعدادات Mach3","تبويب «الإعدادات» بيوريك أرقام Mach3 نفسه (الخطوات والسرعات والحدود) — للقراية بس."],["☑","«قبل ما تبدأ»","زي ما هي: علّم عليها قبل كل لوح، و«ابدأ» من هنا بس."]],"تمام"],
- en:["New look for the machine screen",[["⚠","Remote start with a warning","If management starts or moves the machine from the system, the screen beeps and counts 10 seconds. If someone is near the machine, press «Cancel — do not start»."],["▣","Everything on one screen","The drawing in the middle, big X Y Z numbers below, with jog and speeds beside them — no page switching."],["■","E-stop and inputs on the side","The big E-stop on top, then the machine state and input lights (E-stop, touch plate, Home, spindle)."],["≡","Job and code on the other side","The file, the checks and «Before you start», with the code lines and the running line under them."],["⚙","Mach3 settings","The «Settings» tab shows Mach3's own numbers (steps, speeds, travel) — read only."],["☑","«Before you start»","Same as before: tick it before every sheet; Start only here."]],"OK"]};
-function showNews(){if(window.NF_REMOTE)return;let seen="";try{seen=localStorage.getItem("nf.cnc.news")||""}catch(e){}if(seen==="1.6.1")return;const n=NEWS[L==="en"?"en":"ar"];$("nwT").textContent=n[0];
+const NEWS={ar:["شكل أسهل لشاشة المكنة",[["1","خطوة خطوة","الشاشة تقولك تعمل إيه دلوقتي بس: شغّل، Home، الملف، التصفير، المراجعة، القص."],["↕","تحريك أوضح","أسهم كبيرة و3 اختيارات: 1 مم، 10 مم، مستمر. الرسمة واقفة زي الطاولة."],["■","وقّف فورًا","الزرار الأحمر ظاهر على طول."],["≡","كل الأدوات","الشكل القديم كامل موجود من زرار «كل الأدوات»."]],"تمام"],
+ en:["An easier machine screen",[["1","Step by step","The screen shows only what to do now: On, Home, File, Zero, Check, Cut."],["↕","Clearer moves","Big arrows and 3 choices: 1 mm, 10 mm, hold. The drawing stands like the table."],["■","STOP","The red button is always there."],["≡","All tools","The full old layout is behind «All tools»."]],"OK"]};
+function showNews(){if(window.NF_REMOTE)return;let seen="";try{seen=localStorage.getItem("nf.cnc.news")||""}catch(e){}if(seen==="1.7.0")return;const n=NEWS[L==="en"?"en":"ar"];$("nwT").textContent=n[0];
  $("nwC").innerHTML=n[1].map(c=>`<div style="display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px"><i style="flex:0 0 34px;height:34px;border-radius:10px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;font-weight:700;color:var(--blue)">${c[0]}</i><span><b style="display:block;font-size:15px">${esc(c[1])}</b><span class="mute">${esc(c[2])}</span></span></div>`).join("");
  $("nwX").textContent=n[2];$("mNews").classList.remove("hide");}
-$("nwX").onclick=()=>{$("mNews").classList.add("hide");try{localStorage.setItem("nf.cnc.news","1.6.1")}catch(e){}};
+$("nwX").onclick=()=>{$("mNews").classList.add("hide");try{localStorage.setItem("nf.cnc.news","1.7.0")}catch(e){}};
+// 1.7.0 the easy screen: it only re-arranges the same buttons and the same checks — nothing here talks to the machine by itself
+const EZT={ar:{s:["شغّل","Home","الملف","التصفير","المراجعة","القص"],all:"كل الأدوات",back:"الشكل السهل",mv:"حرّك البنطة",m1:"1 مم",m10:"10 مم",m0:"مستمر",up:"ارفع",dn:"نزّل",
+ off_h:"اتصل بالمكنة",off_t:"دوس «اتصال» وكمبيوتر المكنة لازم يكون مفتوح وعليه نت.",con:"اتصال",conn_h:"بيتصل بالمكنة…",conn_t:"استنى كام ثانية.",nopc_h:"كمبيوتر المكنة مش متوصل",nopc_t:"افتحه واتأكد من النت عنده، وبعدين دوس «اتصال».",old_h:"المكنة مش بترد",old_t:"استنى دقيقة ودوس «اتصال» تاني.",
+ nl_h:"البرنامج مش ماسك Mach3",nl_t:"وقّف المكنة، اقفل Mach3 خالص وافتحه تاني، واستنى نص دقيقة. الشاشة هتكمّل لوحدها.",nc_h:"Mach3 مقفول",nc_t:"افتح Mach3 من أيقونته على كمبيوتر المكنة واستنى نص دقيقة.",show:"ورّيني Mach3",
+ on_h:"شغّل المكنة",on_t:"اتأكد إن زرار الطوارئ الأحمر اللي على المكنة مش مضغوط، والطاولة فاضية.",home_h:"رجّعها لنقطة البداية",home_t:"المكنة هتتحرك لوحدها لحد الحساسات عشان تعرف مكانها. ابعد عنها.",
+ file_h:"اختار ملف القص",file_t:"الملفات المعتمدة من السيستم والفلاشة.",file_n:"مفيش ملفات لسه. اعتمد شغلانة من «مكنة الـCNC» أو حط فلاشة.",zero_h:"صفّر على اللوح",zero_t:"1) حرّك البنطة لركن اللوح ودوس «صفّر X و Y».\n2) نزّلها لحد ما تلمس وش اللوح ودوس «صفّر Z».",xy:"صفّر X و Y",z:"صفّر Z",xyd:"✓ X و Y متصفّرين",zd:"✓ Z متصفّر",
+ look_h:"راجع قبل القص",look_t:"علّم على كل سطر بعد ما تتأكد منه.",look_ok:"الفحص التلقائي سليم ✓",go_h:"جاهزة للقص",go_t:"دوس «ابدأ القص» لما تكون بعيد عن الطاولة.",go_r:"المكنة هتزمّر 10 ثواني وبعدين تبدأ. اللي واقف عندها يقدر يلغي.",run_h:"بتقص دلوقتي",pause_h:"واقفة مؤقت",why_h:"المكنة وقفت",why_t:"اختار السبب، صلّحه، وبعدين كمّل.",tc_h:"غيّر البنطة",wait:"استنى المكنة تخلص حركتها.",mlock:"الحركة بتشتغل بعد ما المكنة تتشغّل.",mrun:"الحركة مقفولة والمكنة بتقص.",nof:"مفيش ملف مفتوح",np:"مش متصلة"},
+en:{s:["On","Home","File","Zero","Check","Cut"],all:"All tools",back:"Easy view",mv:"Move the bit",m1:"1 mm",m10:"10 mm",m0:"Hold",up:"Up",dn:"Down",
+ off_h:"Connect to the machine",off_t:"Press «Connect». The machine PC must be on and online.",con:"Connect",conn_h:"Connecting to the machine…",conn_t:"Wait a few seconds.",nopc_h:"The machine PC is offline",nopc_t:"Switch it on, check its network, then press «Connect».",old_h:"The machine is not answering",old_t:"Wait a minute and press «Connect» again.",
+ nl_h:"Not linked to Mach3",nl_t:"Stop the machine, close Mach3 fully, open it again and wait half a minute. This screen goes on by itself.",nc_h:"Mach3 is closed",nc_t:"Open Mach3 from its icon on the machine PC and wait half a minute.",show:"Show Mach3",
+ on_h:"Switch the machine on",on_t:"Make sure the red button on the machine is not pressed and the table is clear.",home_h:"Send it home",home_t:"The machine moves by itself to its switches to learn where it is. Stand back.",
+ file_h:"Choose the cutting file",file_t:"Approved files from the system and the USB stick.",file_n:"No files yet. Approve a job on the CNC page or plug in a USB stick.",zero_h:"Zero on the sheet",zero_t:"1) Move the bit to the sheet corner and press «Zero X and Y».\n2) Lower it to touch the sheet and press «Zero Z».",xy:"Zero X and Y",z:"Zero Z",xyd:"✓ X and Y are zeroed",zd:"✓ Z is zeroed",
+ look_h:"Check before cutting",look_t:"Tick each line once you have made sure of it.",look_ok:"Automatic check is fine ✓",go_h:"Ready to cut",go_t:"Press «Start cutting» when you are clear of the table.",go_r:"The machine beeps for 10 seconds, then starts. Whoever stands there can cancel.",run_h:"Cutting now",pause_h:"Paused",why_h:"The machine stopped",why_t:"Pick the reason, fix it, then continue.",tc_h:"Change the bit",wait:"Wait for the machine to finish its move.",mlock:"Moving works after the machine is switched on.",mrun:"Moving is locked while cutting.",nof:"No file open",np:"Not connected"}};
+const Z=k=>(L==="en"?EZT.en:EZT.ar)[k];
+try{EZ.on=localStorage.getItem("nf.cnc.easy")!=="0"}catch(e){}
+const ezw=n=>document.querySelector(`#ez [data-w="${n}"]`);
+function ezPut(n,dst){if(!n)return;const c=document.createComment("");n.parentNode.insertBefore(c,n);EZ.back.push([n,c]);dst.appendChild(n)}
+function ezSet(on){if(on===!!EZ.up)return;EZ.on=on;try{localStorage.setItem("nf.cnc.easy",on?"1":"0")}catch(e){}
+ const q=s=>document.querySelector(s);
+ if(on){if(tab!=="run")setTab("run");EZ.up=1;const top=$("ezTop");ezPut($("pState"),top);ezPut($("estop"),top);
+  [["cOn","on"],["cHome","home"],["jobs","file"],["cCheck","look"],["cPre","look"],["startWrap","go"],["cRun","run"],["feedRow","run"],["runBtns","run"],["cReason","why"],["contBtns","why"],["cTc","tc"]].forEach(x=>ezPut($(x[0]),ezw(x[1])));
+  ezPut($("bOutline"),$("ezPv"));ezPut($("opBar"),$("ezErr"));ezPut($("errs"),$("ezErr"));ezPut(q(".cv"),$("ezMid"));
+  const mv=$("ezMove");ezPut(q(".dro"),mv);mv.insertBefore(q("#ez .dro"),$("ezMode"));ezPut(q(".pad"),$("ezPad"));ezPut(q(".zb"),$("ezPad"));ezPut($("bGoZero"),$("ezGo"));ezPut($("bPark"),$("ezGo"));
+  $("pState").parentNode.insertBefore($("pState"),$("ezSteps"));if(!EZ.jm){EZ.jm=1;jogMode=1}EZ.l="";
+ }else{EZ.up=0;while(EZ.back.length){const[n,c]=EZ.back.pop();c.parentNode.insertBefore(n,c);c.remove()}
+  document.querySelectorAll("[data-ax]").forEach(b=>{if(b.dataset.t0)b.textContent=b.dataset.t0});
+  $("jmode").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",+x.dataset.m===jogMode));}
+ document.documentElement.classList.toggle("easy",on);JOBSIG="";if(S)render();else ezRender();setTimeout(()=>{try{draw()}catch(e){}},30)}
+function ezTexts(){if(EZ.l===L)return;EZ.l=L;$("ezMh").textContent=Z("mv");$("ezAll").textContent=Z("all");$("ezCon").textContent=Z("con");$("ezM3").textContent=Z("show");
+ const ic={"1,1":["▲","Y+"],"1,-1":["▼","Y−"],"0,1":["▶","X+"],"0,-1":["◀","X−"],"2,1":["▲",Z("up")],"2,-1":["▼",Z("dn")]};
+ document.querySelectorAll("#ez [data-ax]").forEach(b=>{const a=ic[b.dataset.ax+","+b.dataset.d];if(!b.dataset.t0)b.dataset.t0=b.textContent;b.innerHTML=`<b>${a[0]}</b><span dir="auto">${a[1]}</span>`});}
+function ezRender(){if(!EZ.up)return;ezTexts();
+ const m=(S&&S.m)||{},ch=S&&S.check,R=window.NF_REMOTE,P=R&&parent.nfCncPanel&&parent.nfCncPanel.state,ps=P?P.st:"on",hm=m.homed||!!(ch&&ch.rotary);
+ const on=m.task==="on",idle=m.interp==="idle",nr=S&&S.need_reason,run=on&&!idle&&!nr;
+ const cks=(ch&&ch.checks)||[],zero=cks.some(k=>k.k==="zero"&&k.st==="ok"),bad=cks.filter(k=>k.st==="bad"&&k.k!=="zero");
+ const done=[on,on&&hm,!!ch,!!ch&&zero,!!ch&&!!S.pre_ok&&!bad.length,false];
+ let st=done.findIndex(x=>!x)+1;if(!S||(R&&ps!=="on"))st=0;
+ if(EZ.pick&&(!st||EZ.pick>=st||!idle||nr||(S&&S.tc)))EZ.pick=0;
+ const cur=EZ.pick||st;let w="",h="",t="";
+ if(!S||(R&&ps!=="on")){w="link";const k=ps==="connecting"||(!S&&ps==="on")?"conn":ps==="nopc"?"nopc":(ps==="old"||ps==="slow"||ps==="err")?"old":"off";h=Z(k+"_h");t=Z(k+"_t");$("ezCon").classList.toggle("hide",k==="conn"||!R)}
+ else if(m.err){w="m3";const c=/closed/.test(m.err);h=Z(c?"nc_h":"nl_h");t=Z(c?"nc_t":"nl_t");$("ezM3").classList.toggle("hide",c||!!R)}
+ else if(S.tc){w="tc";h=Z("tc_h")}
+ else if(nr){w="why";h=Z("why_h");t=Z("why_t")}
+ else if(run){w="run";h=Z(m.paused?"pause_h":"run_h")}
+ else{w=["","on","home","file","zero","look","go"][cur];h=Z(w+"_h");t=w==="go"&&R?Z("go_r"):Z(w+"_t")}
+ const link=w==="link"||w==="m3";if(w==="link")pill($("pState"),"",Z("np"));
+ document.querySelectorAll("#ez [data-w]").forEach(x=>x.classList.toggle("hide",x.dataset.w!==w));
+ if($("ezH").textContent!==h)$("ezH").textContent=h;if($("ezT").textContent!==t)$("ezT").textContent=t;$("ezT").classList.toggle("hide",!t);
+ const sg=[L,st,cur,link,run,!!nr].join();if(sg!==EZ.sig){EZ.sig=sg;$("ezSteps").innerHTML=Z("s").map((n,i)=>{const d=!link&&(done[i]||run||nr),c=!link&&(run||nr?i===5:i+1===cur);return`<button class="ezs ${c?"now":d?"done":""}" data-ez="${i+1}" ${link||run||nr||i+1>=st||i<2?"disabled":""}><i>${d&&!c?"✓":i+1}</i>${n}</button>`}).join("")}
+ if(w==="file"){renderJobs(false);if(!(S.jobs||[]).length)$("jobs").textContent=Z("file_n")}
+ if(w==="zero"){const f=ch.file,xy=EZ.xy.f===f;$("ezXY").textContent=xy?Z("xyd"):Z("xy");$("ezXY").style.opacity=xy?.65:1;$("ezZ").textContent=zero?Z("zd"):Z("z");$("ezZ").style.opacity=zero?.65:1;$("bOutline").style.width="100%"}
+ if(w==="look"){document.querySelectorAll("#checks .ck").forEach(x=>x.classList.toggle("okk",!!x.querySelector("i.ok")||/^.?$/.test(x.textContent)));let o=$("ezOk");if(!o){o=document.createElement("div");o.id="ezOk";o.style.cssText="font-size:16px;font-weight:600;color:var(--greenink)";ezw("look").prepend(o)}o.textContent=cks.some(k=>k.st!=="ok")?"":Z("look_ok")}
+ const fn=(ch&&ch.file)||m.file||"";$("ezFile").textContent=fn?fn.split(/[\\/]/).pop():Z("nof");
+ const mv=!link&&on&&idle;$("ezPad").classList.toggle("off",!mv);$("ezMove").classList.toggle("run",!!run);$("ez").classList.toggle("busy",!!run);$("ezMn").textContent=mv?(jogMode===0?W("jog_cont_h"):""):link?"":run?Z("mrun"):Z("mlock");
+ const mk=[1,10,0].map(v=>`<button class="btn ${jogMode===v?"sel":""}" data-ezm="${v}">${Z("m"+v)}</button>`).join("");if($("ezMode").dataset.k!==L+jogMode){$("ezMode").dataset.k=L+jogMode;$("ezMode").innerHTML=mk}}
+$("ezMode").onclick=e=>{const b=e.target.closest("[data-ezm]");if(b){jogMode=+b.dataset.ezm;ezRender()}};
+$("ezSteps").onclick=e=>{const b=e.target.closest("[data-ez]");if(b&&!b.disabled){EZ.pick=+b.dataset.ez;ezRender()}};
+$("ezAll").onclick=()=>ezSet(false);
+$("ezCon").onclick=()=>{try{parent.nfCncPanel.connect()}catch(e){}ezRender()};
+$("ezM3").onclick=()=>cmd({c:"engine"});
+$("ezXY").onclick=async()=>{const r=await cmd({c:"zero",axes:"XY"});if(!r.ok)return alertBox(r);EZ.xy={f:S&&S.check&&S.check.file};ezRender()};
+$("ezZ").onclick=async()=>{const r=await cmd({c:"zero",axes:"Z"});if(!r.ok)return alertBox(r);if(EZ.pick===4)EZ.pick=0;ezRender()};
+{const b=document.createElement("button");b.className="btn dark";b.id="ezBack";b.style.minHeight="40px";b.onclick=()=>ezSet(true);const g=$("lang");g.parentNode.insertBefore(b,g);const r0=render;render=function(){r0.apply(this,arguments);b.textContent=Z("back");try{ezRender()}catch(e){console.error("easy",e)}};b.textContent=Z("back")}
+ezSet(EZ.on);setInterval(()=>{if(EZ.up&&window.NF_REMOTE)ezRender()},500);
 tr();poll();setTimeout(showNews,800);
 </script>
 </body>
