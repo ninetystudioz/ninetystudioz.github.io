@@ -1410,11 +1410,11 @@ try{n=+sessionStorage.getItem("nf.boot.n")||0}catch(e){}
 m.textContent=en?"Opening…":"بيفتح…";b.textContent=en?"Reload":"حمّل تاني";
 function go(){try{location.replace(location.pathname+"?nfr="+Date.now()+location.hash)}catch(e){location.reload()}}
 b.onclick=go;
-function drawn(){var r=document.getElementById("root");return!!(r&&r.firstElementChild)}
+var sg=0,nl=0;try{var LS=window.localStorage,q;if(LS.getItem("nf.stageOff")!=="1")for(q=0;q<LS.length;q++)if(/^sb-.+-auth-token$/.test(LS.key(q)||""))sg=1}catch(e){}function hold(){try{if(!sg||(cu&&Date.now()-cu>20000))return false;var x=window.nfStage;if(x&&(x.st.phase==="open"||x.off()))return false;var a=(typeof S=="object"&&S)?S:null;if(a&&a.mode&&a.mode!=="boot"&&a.mode!=="sb")return false;if(a&&a.mode==="sb"&&!a.session&&!a.sbUser){nl=nl||Date.now();if(Date.now()-nl>1500)return false}else nl=0;return true}catch(e){return false}}/*nf11687*/function drawn(){var r=document.getElementById("root");return!!(r&&r.firstElementChild)&&!hold()}
 function done(){clearInterval(iv);try{mo&&mo.disconnect()}catch(e){}try{sessionStorage.removeItem("nf.boot.n")}catch(e){}try{el.parentNode&&el.parentNode.removeChild(el)}catch(e){}try{/[?&]nfr=/.test(location.search)&&history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
 function tick(){if(drawn())return done();var s=(Date.now()-t0)/1000;
 /* the app code is running: it draws by itself — never stand in its way */
-if(typeof boot=="function"){cu=cu||Date.now();if(Date.now()-cu>4000)return done();return}
+if(typeof boot=="function"){cu=cu||Date.now();if(Date.now()-cu>4000&&!hold())return done();return}
 if(s>8){m.textContent=en?"Still loading — the connection is slow.":"لسه بيحمّل — النت بطيء.";b.style.display=""}
 if(s>45&&n<2){clearInterval(iv);try{sessionStorage.setItem("nf.boot.n",String(n+1))}catch(e){}go()}}
 iv=setInterval(tick,250);
@@ -1424,7 +1424,7 @@ window.nfBootSplash={done:done}})();</script>
 (function(){try{if(/[?&]nfquiet=0/.test(location.search))return;try{if(localStorage.getItem("nf.quietOff")==="1")return}catch(e){}var SI=window.setInterval,KEEP=/geo|gps|locat|track|trip|watch|sync|presence|online|call|ringing|ringtone|record|audio|push|upload|attend|heartbeat|ping|beat|nfNg|socket|channel|realtime|supabase|alarm|remind|countdown/i,st={wrapped:0,kept:0,skipped:0};window.setInterval=function(f,ms){var t=+ms||0;if(typeof f!="function"||t>5000)return SI.apply(window,arguments);var src="";try{src=String(f)}catch(e){}if(KEEP.test(src.replace(/\.call\(|\.apply\(|callback|strip|typing|mapping|string|beating/gi,""))){st.kept++;return SI.apply(window,arguments)}st.wrapped++;var a=Array.prototype.slice.call(arguments,2);return SI.call(window,function(){if(document.hidden){st.skipped++;return}return f.apply(this,a)},ms)};window.__nfQuiet=st}catch(e){}})();</script>
 <script id="nf-iw">/* v11.405 — window.innerWidth kept in a variable, refreshed on resize (no forced re-layout on each read) */
 (function(){try{if(/[?&]nfiw=0/.test(location.search))return;try{if(localStorage.getItem("nf.iwOff")==="1")return}catch(e){}var d=Object.getOwnPropertyDescriptor(window,"innerWidth");if(!d||!d.get||!d.configurable)return;var w=d.get.call(window),up=function(){try{w=d.get.call(window)}catch(e){}};Object.defineProperty(window,"innerWidth",{configurable:true,enumerable:true,get:function(){return w},set:function(){}});addEventListener("resize",up,true);addEventListener("orientationchange",function(){up();setTimeout(up,300)},true);try{window.visualViewport&&visualViewport.addEventListener("resize",up)}catch(e){}addEventListener("pageshow",up);window.__nfIw={on:1,real:function(){return d.get.call(window)},up:up}}catch(e){}})();</script>
-<script id="nf-snap-boot">/* v11.380 — the kept last screen, shown at once on Android while the code loads (see add-on a11380-snap) */
+<script id="nf-ih">/* v11.638 — window.innerHeight kept in a variable, like innerWidth (nf-iw): reading it made the phone lay out the whole page */(function(){try{if(/[?&]nfiw=0/.test(location.search))return;try{if(localStorage.getItem("nf.iwOff")==="1")return}catch(e){}var d=Object.getOwnPropertyDescriptor(window,"innerHeight");if(!d||!d.get||!d.configurable)return;var h=d.get.call(window),up=function(){try{h=d.get.call(window)}catch(e){}};Object.defineProperty(window,"innerHeight",{configurable:true,enumerable:true,get:function(){return h},set:function(){}});addEventListener("resize",up,true);addEventListener("orientationchange",function(){up();setTimeout(up,300);setTimeout(up,900)},true);try{window.visualViewport&&visualViewport.addEventListener("resize",up)}catch(e){}addEventListener("pageshow",up);addEventListener("fullscreenchange",function(){setTimeout(up,60)},true);window.__nfIh={on:1,real:function(){return d.get.call(window)},up:up}}catch(e){}})();</script><script id="nf-snap-boot">/* v11.380 — the kept last screen, shown at once on Android while the code loads (see add-on a11380-snap) */
 (function(){try{var D=document,i,k,st=D.querySelectorAll("style");for(i=0;i<st.length;i++)st[i].setAttribute("data-nf0","");
 window.__nfBootHash=location.hash||"";
 if(/[?&]nfr=/.test(location.search))return;
@@ -1462,9 +1462,9 @@ try{new PerformanceObserver(function(l){var e=l.getEntries();for(var j=0;j<e.len
 var t0=Date.now(),seen=0,cu=0,lg=0,iv=0,dead=false;
 function gone(){if(dead)return;dead=true;clearInterval(iv);try{info.gone=now()}catch(e){}
 function rm(){try{wrap.parentNode&&wrap.parentNode.removeChild(wrap)}catch(e){}try{if(s2){var x=Array.prototype.slice.call(D.adoptedStyleSheets||[]),j=x.indexOf(s2);if(j>=0){x.splice(j,1);D.adoptedStyleSheets=x}}}catch(e){}}
-try{wrap.style.transition="opacity .12s";wrap.style.opacity="0";setTimeout(rm,150)}catch(e){rm()}}
+if(window.nfStage){rm();return}try{wrap.style.transition="opacity .12s";wrap.style.opacity="0";setTimeout(rm,150)}catch(e){rm()}}
 iv=setInterval(function(){try{var s=(Date.now()-t0)/1000,r=D.getElementById("root"),drawn=!!(r&&r.firstElementChild),sk=!!(r&&r.querySelector(".nfsk")),bm=window.nfBootMarks,app=(typeof S=="object"&&S)?S:null;
-if(drawn&&!sk&&app&&app.session&&bm&&bm.r1){if(!seen){seen=Date.now();return}if(Date.now()-seen>=200)return gone();return}
+if(drawn&&!sk&&app&&app.session&&bm&&bm.r1&&!(window.nfStage&&nfStage.busy())){if(!seen){seen=Date.now();return}if(Date.now()-seen>=200)return gone();return}
 if(app&&app.mode&&app.mode!=="boot"&&!app.session){lg=lg||Date.now();if(Date.now()-lg>3000)return gone()}else lg=0;
 if(typeof boot=="function"){cu=cu||Date.now();if(Date.now()-cu>15000)return gone()}
 else if(s>12)tx.textContent=en?"Still loading — slow connection…":"لسه بيحمّل — النت بطيء…";
@@ -1617,12 +1617,12 @@ html.nfcalm .top i,html.nfcalm .al i,html.nfcalm .nw-ni i{background:var(--ink-2
 html.nfcalm .nw-ni.bad i,html.nfcalm .nfd-dot{background:var(--ink)!important}
 html.nfcalm .nw-off button,html.nfcalm .nw-w b{color:var(--ink)!important}
 }</style><script id="nf-calm-early-js">(function(){try{if(/[?&]nfcalm0=1/.test(location.search)){var e=document.getElementById("nf-calm-early");e&&e.parentNode.removeChild(e);return}var L=null;try{L=window.localStorage}catch(x){}if(L&&L.getItem("nf.calmOff")==="1"){var e2=document.getElementById("nf-calm-early");e2&&e2.parentNode.removeChild(e2);return}document.documentElement.classList.add("nfcalm")}catch(x){}})();</script><script src="config.js"></script>
-<script>window.NF_PWA=true;window.NF_BUILD="20261225-1125-5d9404";</script>
+<script>window.NF_PWA=true;window.NF_BUILD="20261225-1528-b211ce";</script>
 
 <noscript id="nf-code"><script src="core.js?v=cd0429d5d1" data-nf-core></script>
 <script src="app-base.js?v=142601de05" data-nf-appbase></script>
 <script src="app-lib.js?v=5fedbefd82" data-nf-applib></script>
-<script src="app.js?v=20261225-1125-5d9404" data-nf-app></script></noscript><script id="nf-code-load">/* v11.491 — see tools/patch_index_11491.py */
+<script src="app.js?v=20261225-1528-b211ce" data-nf-app></script></noscript><script id="nf-sb-first">/* v11.638 — see tools/patch_index_11687.py */(function(){try{var W=window,L=W.localStorage,k=L.getItem("nf.dc.uid"),t=0,i;for(i=0;i<L.length;i++)if(/^sb-.+-auth-token$/.test(L.key(i)||""))t=1;if(!k||!t||L.getItem("nf.stageOff")==="1")return;var v;Object.defineProperty(window,"supabase",{configurable:true,enumerable:true,get:function(){return v},set:function(x){v=x;try{var c=x&&x.createClient;if(typeof c!="function"||c.__nf1)return;var w=function(){var r=c.apply(this,arguments);try{if(r&&typeof r.rpc=="function"&&!r.__nf1){r.__nf1=1;var q=r.rpc;r.rpc=function(n){if(n==="nf_needs_bootstrap")return new Promise(function(ok){var t0=Date.now(),h=setInterval(function(){if(W.nfStage||Date.now()-t0>7000){clearInterval(h);ok({data:false,error:null})}},20)});return q.apply(this,arguments)}}}catch(e){}return r};w.__nf1=1;try{x.createClient=w}catch(e){}if(x.createClient!==w){var y={};for(var p in x)y[p]=x[p];y.createClient=w;v=y}}catch(e){}}})}catch(e){}})();</script><script id="nf-code-load">/* v11.491 — see tools/patch_index_11491.py */
 (function(){var D=document,W=window,N=D.getElementById("nf-code"),T=N?String(N.textContent||N.innerHTML||""):"";
 var tags=T.match(/<script src="[^"]+" data-nf-[a-z]+><\/script>/g)||[];if(!tags.length)return;
 function plain(){D.write(tags.join(""))}
