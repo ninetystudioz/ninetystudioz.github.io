@@ -1,14 +1,14 @@
 /* Ninety Fabrication — service worker (app shell cache). Data never lives here: it is on the server. */
-const BUILD = '20261225-1935-f8c42a';
+const BUILD = '20261225-2128-be57eb';
 /* v4.17: several Ninety apps share one origin (/ = factory, /studioz/ = office) — each service worker keeps to its own scope and its own cache prefix */
 const SCOPE = new URL(self.registration.scope).pathname;
 const TAG = SCOPE.replace(/^\/|\/$/g, '').replace(/\//g, '-');
 const CACHE = 'nf-shell-' + (TAG ? TAG + '-' : '') + BUILD;
-const SHELL = ["./core.js?v=cd0429d5d1", "./app-base.js?v=142601de05", "./app-lib.js?v=5fedbefd82", "./app.js?v=20261225-1935-f8c42a", "./index.html", "./config.js", "./manifest.json", "./vendor/supabase.js", "./icons/icon-192.png", "./icons/icon-512.png"];
+const SHELL = ["./core.js?v=cd0429d5d1", "./app-base.js?v=142601de05", "./app-lib.js?v=5fedbefd82", "./app.js?v=20261225-2128-be57eb", "./index.html", "./config.js", "./manifest.json", "./vendor/supabase.js", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener('install', e => {
   /* v8.87: a new worker no longer takes over an open app by itself (that was a second reload in front of the person) —
      it waits until the app is closed, or the page asks for it («حدّث» or the app going to the background with an update) */
-  e.waitUntil(caches.open(CACHE).then(async c => { for (const u of SHELL) { try { const had = /index\.html$/.test(u) ? null : await caches.match(new Request(u)); if (had && had.ok) { await c.put(u, had); continue; } const r = await fetch(new Request(u, { cache: 'reload' })); if (r.ok || r.type === 'opaque') await c.put(u, r); } catch (x) { /* next */ } } }).catch(() => { }).then(async () => { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); const mine = cs.filter(c => { const p = new URL(c.url).pathname; return p.startsWith(SCOPE) && !(SCOPE === '/' && /^\/(studioz|construction)\//.test(p)); }); if (!mine.length) self.skipWaiting(); } catch (x) { self.skipWaiting(); } }));
+  e.waitUntil(caches.open(CACHE).then(async c => { let LT = false; try { LT = !!(await (await caches.open('nf-lite')).match('./nf-lite')); } catch (x) { LT = false; } /* v11.641: the light files, only on the phones that use them */ for (const u of (LT ? ['./base-w.js?v=f4e69629dc', './app-w.js?v=' + BUILD] : []).concat(SHELL)) { try { const had = /index\.html$/.test(u) ? null : await caches.match(new Request(u)); if (had && had.ok) { await c.put(u, had); continue; } const r = await fetch(new Request(u, { cache: 'reload' })); if (r.ok || r.type === 'opaque') await c.put(u, r); } catch (x) { /* next */ } } }).catch(() => { }).then(async () => { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); const mine = cs.filter(c => { const p = new URL(c.url).pathname; return p.startsWith(SCOPE) && !(SCOPE === '/' && /^\/(studioz|construction)\//.test(p)); }); if (!mine.length) self.skipWaiting(); } catch (x) { self.skipWaiting(); } }));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('nf-shell-' + (TAG ? TAG + '-' : '')) && !(TAG ? false : /^nf-shell-[^\d]/.test(k)) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
