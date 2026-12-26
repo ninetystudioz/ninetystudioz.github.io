@@ -2999,6 +2999,7 @@ I did not get a code
 I got the sample from purchasing
 I got the sample from the head
 I handed it to him
+I know him — choose his name
 I left the next day (after midnight)
 I need a vehicle to take me
 I opened it and approved
@@ -3327,6 +3328,7 @@ Keys saved — not tested yet
 Kindly send your best offer for the items below as specified — unit price, delivery time, payment terms, validity, and whether VAT is included.
 Kinds (pick the closest code):
 Kit/track selection is provisional until all door masses and profile compatibility are resolved. Wooden and aluminium variants are separate.
+Know somebody in a picture? Press it and say who it is.
 Kuwait Finance House – Egypt (KFH)
 L corner: bottom/top are two pieces with a joint — check it on the drawing
 L fill is bigger than the tank (
@@ -8787,6 +8789,7 @@ Yes, check on me
 Yes, it is me
 Yes, it reached the factory
 Yes, send it to the management
+Yes, that is him
 Yes, the next day
 Yesterday's punches that need a look:
 You agreed to a cash payment
@@ -10364,6 +10367,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 ✓ You said: the name is right
 ✓ Your current place is saved (at the supplier)
 ✓ — send it to the supplier
+✓ — the computer will know him by his look for the rest of the day
 ✗ Connection failed — check the keys and the bucket name
 👋 I'm the assistant. Ask me anything about the system — where to go, how to do something, or find a project or supplier — or tell me if something at work is bothering you or you have an idea, and I'll pass it to the management if you want.
 👋 I'm the assistant. If something at work is bothering you or you have an idea, tell me — I'll listen and we'll find a way together.
