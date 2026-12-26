@@ -13,6 +13,7 @@
 #mform.nfws-xmodal, #mform .nfws-xmodal, .nfws-xmodal
 #modalroot .overlay .nw-sheet, #modalroot .overlay .nw-list
 #modalroot .overlay, .overlay .modal
+#modalroot .qn-f, .qn-mk, .qn-cw
 #modalroot input, form input, .wabox input, .chatbox input
 #modalroot, .modal, .nfwg.edit, .nfw-del, .nfw-sz, nav, aside, .sidebar, #nav
 #modalroot, .overlay, .sdprev, .sdoc
@@ -983,6 +984,7 @@ Allow the app to use the microphone in the phone/browser settings.
 Allow the browser to use the microphone
 Allow the drawing window in your browser.
 Allow the microphone first
+Allow the microphone in the phone settings
 Allow the microphone once
 Allow the microphone: Settings → the app → Microphone
 Allowance — week of Saturday
@@ -1076,6 +1078,7 @@ Another colour for this line
 Another item (type it)…
 Another line (another item on the same receipt)
 Another paper, I will write it
+Another product is done or waits for you
 Another profile — write it
 Another project / site (type it)
 Another system — write it
@@ -1672,6 +1675,7 @@ Choose two different departments
 Choose white, grey, any listed finish or a new code. Screen colours are approximate; use the supplier sample. Each unit can have its own finish inside the design.
 Choose who fixes it
 Choose who fixes it. When the department fixes it and sends a photo, it comes back to you to close.
+Choose who worked on it, or “Not sure”
 Choose: full or partial overtime
 Choosing cams or screws does not define machining; an exact documented hardware pattern and count are required.
 Cleaned, fingerprints wiped, packaging removed
@@ -2144,6 +2148,7 @@ Done with the ready ones — clear them
 Done — a call will show on the screen even when it is locked ✓
 Done — he was told
 Done — it comes back if the number grows
+Done — press to open
 Done — recalculate and send to the management (
 Done — send it to
 Done — send, and it is solved
@@ -2440,6 +2445,7 @@ Every project in one place: progress and stages, what was collected, what is due
 Every project of your department has a line. Tap it, move the percent, and say when it will finish.
 Every project with a lifecycle is already in the plan.
 Every punch try — also the ones that did not save
+Every remark now has a chat
 Every return to a supplier passes the factory manager first.
 Every round has its colour and numbered stops.
 Every row needs a job order and an amount
@@ -2500,6 +2506,7 @@ Expenses that look entered twice:
 Export Development Bank of Egypt (EBE)
 Export page as PDF
 Export section as PDF
+Export the files to the product
 Export the files — what Codex wrote in the workbench goes to the product
 Exterior architectural visualization, golden hour, wide angle
 External carcass dimensions exclude fronts, legs and worktop. Empty fields follow the project. Nominal thickness follows the selection; measured thickness remains separate.
@@ -2638,6 +2645,7 @@ Fixed top light (bar M953) + casement sash + fixed fly screen
 Fixed width, or zero to distribute
 Fixed — waiting for quality
 Fixed — waiting for the update
+Fixed, waiting for quality to check
 Fixing face to nearest glass · mm
 Fixing face → nearest glass surface g
 Fixing firm and level
@@ -2883,6 +2891,7 @@ He still works here — he confirms himself
 He was notified a moment ago — give it a little time
 He will only get a notification — it will not ring like a phone (old or closed app)
 Head confirmed · no lines — type them and they go into the store
+Head of department: press “Fixed, take a photo” and the photo goes into the chat.
 Head of transport assigns the trip
 Head — the factory manager decides
 Headers: Content-Type: application/json ; x-intake-key:
@@ -3052,6 +3061,7 @@ If one of them is not him, press it to leave it out.
 If passed: close the stage now
 If someone in your department did not come and has no leave or request, HR may open a chat about it — you get a notification and an «attendance follow-up» task.
 If something goes back to the client, press “Return to the client” in the same place.
+If something is left, quality sends it back there with a comment and a photo.
 If something is wrong with your attendance, overtime, a penalty or your pay, tell us here — every step is reviewed and you get the answer.
 If the answer is not in the system (a material price, a supplier) it searches the web and names the source.
 If the browser asks «Open NinetyPC?», allow it — the PC connects in a few seconds
@@ -3142,6 +3152,7 @@ In «New sale» pick an old buyer and the name and phone fill themselves.
 In «Planning board» there is now «All projects on one board»: every open project together, as a Gantt, a table or a canvas.
 In “External work” open “Your service suppliers”: the phone, the place and the last order of each one.
 In “New service factory” choose “It comes and works at our factory”; no location is asked for.
+In “Quality remarks”, under every remark: “Talk about this remark”. Quality, the head of the department, the manager, planning and management all see it.
 In “Running costs” you will find “Repairs that need a cost”. Press “Cost”, write the amount and photograph the invoice; it goes to management for the transfer by itself.
 In “Transfers”, next to any supplier or approved running cost, press “Pay in cash”. The request goes to management.
 Included — no duplicate purchase
@@ -4050,6 +4061,7 @@ No prices. Calculated from the survey and the systems library; if a size changes
 No problems waiting for you now 👌
 No product has a pipeline yet
 No product presentations on this order yet
+No product with this name
 No production geometry, BOM or cutlist replacement
 No project (store / consumables)
 No project at risk right now.
@@ -4068,6 +4080,7 @@ No punch yet today
 No purchase requests on this project yet.
 No quality defects are booked on anybody yet — this card starts talking a few weeks after the quality gate is on.
 No remaining quantities for products with a pipeline
+No remarks on anyone in this month
 No reminders for you
 No reminders waiting for a reply
 No report for today yet.
@@ -4293,6 +4306,7 @@ Not sent — check the reminder and try again
 Not sent — no connection, try again
 Not sent — try again
 Not sent — try from the dispatch board
+Not sent. Weak connection? Press send again
 Not set — meetings run device to device (up to 6 cameras)
 Not set — the confirmation cannot go by itself
 Not specified by reviewed sources
@@ -4304,6 +4318,7 @@ Not waiting for a transfer
 Not what I meant — I want to talk about a problem or idea
 Not with «Done» — open it, mark the offers and decide; the task closes by itself.
 Not yet — needs a paper
+Not yet — press and the request is written in the chat
 Not yet — tap to prepare the request
 Not your turn yet — you'll be notified when it reaches you. You can still open and approve.
 Not yours to approve — the named approver or the owner
@@ -4663,6 +4678,7 @@ Open «Requests» and approve or reject. With no answer in a day they go up to t
 Open «Set the vehicles' maintenance» in the fleet page.
 Open «Tools & equipment» — you will find your department's machines.
 Open — waiting for the goods
+Open “Quality remarks” and press “Talk about this remark” under any remark: text, photos, video and voice.
 OpenAI did not confirm the key — try again.
 OpenAI key (starts with sk-)
 Opened by the driver
@@ -5040,6 +5056,7 @@ Planning changed it. Refresh the page
 Planning task: department first, then the person
 Planning: the date stays
 Plate support and sliding fit R21
+Play the voice message
 Playing in the factory…
 Please quote this PO number on your invoice and delivery note.
 Please send your offer before
@@ -5229,6 +5246,7 @@ Put them in departments
 Put them on the product as «Product file v
 Putting it on the board…
 QR for all machines
+Quality changed the remark
 Quality check at the supplier
 Quality check — receipt from a service factory
 Quality compares before and after and closes it. The remarks also show on the project page.
@@ -5246,6 +5264,7 @@ Quantities, condition, any difference…
 Quantity and paper are needed
 Questions about the system (where to go, how to do something) are answered from the system and do not reach the management. When you talk about work or a problem, a summary reaches the management each week with your name, so they can help. The full conversation is sent only with your OK; your head and HR never see it, and it is never used to evaluate you. A safety risk is reported to the management right away.
 Queued — it starts by itself when another product finishes
+Quicker answers, uses more of the plan
 Quotations made from this survey:
 Quotes — no supplier chosen yet
 R17 sheets separate screws from pilot holes and included hardware from additional purchases.
@@ -5864,6 +5883,7 @@ Separate from the Ø5 bore dimension
 Separate — not in the salary
 Sequence: mount mechanisms, fix front brackets, clip front, adjust force, then test motion. Mass selects the fitting; it does not release manufacture.
 Serious defects keep coming with no improvement — look at the photos and decide.
+Server and account settings
 Server key (Routes API)
 Server key not set
 Server program not connected
@@ -6153,6 +6173,7 @@ Stays open until everyone confirms —
 Steel on them, aluminium on us
 Step number — choose its new place
 Steps close as before. Switch it on once the quality officer has an account — without him the stages will stop.
+Steps of the current work
 Stick the QR on every machine: whoever scans it opens the machine's page and reports a fault or logs the maintenance. The periodic schedule is added from the machine's «edit» (every how many days) — the system reminds a week before.
 Still connecting… the connection is slow
 Still in (no leave punch yet) — not counted
@@ -6292,6 +6313,8 @@ Taken — hand it to the driver
 Taken ✓ — waiting for accounts
 Takes the view in front of you and turns it into a photo-real image of the same design and finishes. Each image costs on the system’s OpenAI account.
 Taking work to a service factory and bringing it back appear under “Need a trip” on the dispatch board.
+Talk about quality remarks in one place
+Talk about this remark
 Talk and I will write it
 Talk it over in the chat, then pick: agree / part of it / another proposal.
 Talk it over with the reviewer below, then say what you think of the suggestion. Only what you send here reaches management — your chat stays yours.
@@ -6720,6 +6743,7 @@ The factory manager's own request — approved automatically
 The factory microphone is not open for you
 The factory's quote, price and deposit are with accounts
 The file did not download — try again
+The file did not upload well. Remove it and add it again
 The file did not upload — try again
 The file is bigger than 4 MB
 The file is for review only: the technical office checks it, then an air cut and a sample before any production.
@@ -6879,6 +6903,7 @@ The message is ready — one tap sends it from your WhatsApp.
 The message is written in the supplier's chat by itself, and the picture is copied.
 The metal finish is set (powder / RAL / galvanised)
 The microphone did not respond — try again
+The microphone does not work from here
 The microphone does not work on this device
 The microphone is blocked — allow it for the app and try again.
 The microphone is blocked — allow it for the app in the phone's settings, then try again
@@ -6906,6 +6931,7 @@ The most opened pages
 The name and the quantity come from the project's product list.
 The name is already fixed
 The name shows to everyone who opens the project. The number shows to you, Mahmoud El-Behiry and Haitham only. To take someone off, clear the name.
+The name was taken off
 The nesting is computed and saved on the order
 The net is the same. Only the explanation was added.
 The network or the server is not available now — the picture is saved on this device and will be sent by itself
@@ -7239,6 +7265,7 @@ The same name exists:
 The same paper is recorded with other numbers
 The same people are elsewhere that day
 The same place more than once in a day
+The same quality, a little slower, uses less
 The same view Midar has on its portal — quantities only, no prices. «Status» shows to Midar and in the PDF.
 The sample came back with the goods
 The sample comes back to the store with the goods
@@ -7289,6 +7316,7 @@ The solution is applied after the factory manager approves.
 The sound did not open — try again
 The sound of the pen on paper
 The spaces were not saved — try again
+The speed did not change. Try again
 The stage is already running
 The stage is waiting for its quality check — the inspector was asked; it closes once it passes
 The stage plan ends
@@ -7471,6 +7499,7 @@ The viewer is not available
 The voice assistant got smarter
 The voice files did not download. Check the connection and try again.
 The voice is not available right now
+The voice message was not sent. Press the microphone to send it again
 The voice note did not upload — the complaint goes without it
 The voiceprint files did not load — back to «Hands-free»
 The waiting trips are fine — nothing better to combine or reorder ✓
@@ -7667,6 +7696,7 @@ This is not an automatic trip
 This is not the email on your account — use the same one or ask the owner to change it
 This is not your phone (
 This is not your phone — its fingerprint belongs to its owner, so open your payslip with your face or your PIN.
+This is only a count. No points or deductions come from it.
 This is the first stage — move the plan start from «Start & delivery»
 This is the last invoice — custody settled
 This is the requester's task
@@ -7928,6 +7958,7 @@ Too many requests — wait a little and try again.
 Too short or too quiet — bring the phone closer and read it again.
 Too short to tell — say a sentence
 Too short — say a longer sentence
+Too short, try again
 Tool selection does not release screw drilling.
 Tools, hardware and boards — at the suppliers' website prices
 Top light (to bar axis)
@@ -8340,6 +8371,7 @@ We've talked a lot today — let's continue tomorrow 🙏
 We, the undersigned, confirm receipt of the items and quantities listed above.
 We, the undersigned, confirm receiving the items above in good condition.
 Weak connection — trying again every half minute
+Weak connection. Trying again…
 Weekly digest of repeated trips
 Weekly pay & punching (owner and HR manager only)
 Weekly planning & quality report
@@ -8507,6 +8539,7 @@ When you receive it you get a confirmation.
 When you save the order, the store and accounts are told by themselves.
 When you see “Played ✓”, it was heard in the factory.
 When you use the system most:
+When you write a remark, choose “Who worked on it?”. If you are not sure, choose “Not sure”.
 Where are my tasks?
 Where does it work?
 Where does this come from?
@@ -8520,6 +8553,7 @@ Where the drivers are
 Where the factory is
 Where the sample is shows at the top of the request page.
 Where the work is done
+Where the workshop sits
 Which part exactly? (e.g. 20/11 only)
 Which piece? (if only one)
 Which project should I start with today, and why?
@@ -8560,6 +8594,7 @@ Who was paid a meal and stayed, who was paid and left, who stayed with no meal
 Who was seen where
 Who was where and when — from the analysis computer, owner only
 Who welds, who finishes?
+Who worked on it?
 Who works on it? (crew of
 Whoever installs it opens Terminal on the computer and types this command:
 Whole project / no product
@@ -8690,6 +8725,7 @@ Write the colour code, then the profiles: from the store or from your department
 Write the count that left
 Write the count you took
 Write the fact first
+Write the first comment
 Write the invoice amount
 Write the invoice value
 Write the item name first — there are sizes or files with no item name
@@ -8778,6 +8814,7 @@ Written in English automatically — check it
 Written in English automatically — if the bank has it differently, fix it on the supplier page
 Written on Sunday morning — numbers only, no ranking of people.
 Wrong or old code — open the program again
+Wrong product? Press the pencil → “Change it”; the photos and the chat move with it.
 X recorded the receipt — waiting for yours
 Yes — S490 sliding screen sash + S376 interlock, fibreglass mesh
 Yes — fixed screen panel over the sash, fibreglass mesh
@@ -10264,6 +10301,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 — phone sent no place
 — pick a known place (optional) —
 — pick it from the list instead of coding it again
+— press again to send
 — received. Paid from the supplier account («payment on account») when due.
 — record when you left first
 — register them as partial overtime (no meal)
