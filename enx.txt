@@ -6598,6 +6598,7 @@ The computer did not recognise him that day.
 The computer has not recognised anybody yet today.
 The computer is still sorting the pictures. Come back in ten minutes.
 The computer shows a QR code.
+The computer watches these cameras too, but did not recognise him there that day.
 The connection dropped — press the mark to go on
 The connection to the server is down — retrying by itself
 The contract photo is needed
