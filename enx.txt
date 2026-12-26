@@ -232,6 +232,7 @@
 . How can he make it?
 . If they stay there, lower the numbers above so the dates are real.
 . If this is another one, press again.
+. In the store — ask for them on the project page, card “Client materials”.
 . Keep the cabinets, their layout, sizes, door divisions, handles and finishes exactly as they are; change only what is asked. Photorealistic, no text, no watermark.
 . Leave what you are not sure of blank: blank means unknown, not zero. “And before” marks every earlier stage as done; you can edit before saving.
 . Never mix these regional editions. A55 mm frame of T21.2 is outside the India envelope despite satisfying the face width.
@@ -1677,6 +1678,8 @@ Click the map to zoom with the wheel
 Client added and the message linked
 Client cheques and payments by project
 Client drawings in the product book
+Client materials now have a place in the store
+Client materials show on the project
 Client name on the offer
 Clip front on both arms
 Clip the metal plinth profile on and fit the end caps
@@ -2351,6 +2354,7 @@ Enter the name and amount
 Enter the number you transferred to
 Enter the parts first
 Enter the payment percentages from the contract so the system knows what is due now.
+Enter the project, who handed them over, the items and quantities, and take a photo.
 Enter the punch-out time
 Enter the quantity and the amount
 Enter the real arrival and leaving time for each day
@@ -2399,6 +2403,7 @@ Every department’s tasks by stage, with photos
 Every face a camera captures shows here with its picture and time. Once people are named, the name shows under the picture.
 Every head decides before
 Every hour from check-in to check-out counts double, with no regulation.
+Every item needs a name and a quantity
 Every line needs a description and a quantity
 Every line was deferred or stopped
 Every line was stopped
@@ -3025,6 +3030,7 @@ If it is your turn, the “Next step” button takes you straight to the button 
 If it says “Waiting for the factory manager”, hand nothing to the supplier.
 If passed: close the stage now
 If someone in your department did not come and has no leave or request, HR may open a chat about it — you get a notification and an «attendance follow-up» task.
+If something goes back to the client, press “Return to the client” in the same place.
 If something is wrong with your attendance, overtime, a penalty or your pay, tell us here — every step is reviewed and you get the answer.
 If the answer is not in the system (a material price, a supplier) it searches the web and names the source.
 If the browser asks «Open NinetyPC?», allow it — the PC connects in a few seconds
@@ -3102,6 +3108,7 @@ In the menu you will find “Tonight’s overtime”. Tick who is staying, choos
 In the permission request tick «Emergency permission».
 In the side menu «CNC machine»: the cutting queue and the machine right now.
 In the side menu «Face review»: camera pictures of your days.
+In the store ✓ — the heads were told
 In the system, not counted here yet
 In the transfer card pick «Ahmed Abdel Zaher's custody».
 In the «Employee of the Month» celebration the medal now shows the person's own picture instead of two letters.
@@ -3805,6 +3812,7 @@ No change in the written data.
 No cheque photos yet
 No cheques waiting to clear
 No clear height for proposed fascia final fixing
+No client materials in the store
 No close items — search above
 No coded items recorded for this supplier yet — write the lines as usual
 No collections here yet.
@@ -4295,6 +4303,7 @@ Nothing is waiting for your review
 Nothing is waiting for your review.
 Nothing is waiting in
 Nothing is waiting to be fetched right now.
+Nothing left of the client's materials
 Nothing linked yet — speak or type and it finds it, or add from search
 Nothing matches — try another word
 Nothing needs a design right now
@@ -4322,6 +4331,7 @@ Nothing waiting to be exported — everything in the workbench is already out
 Nothing waits for your decision
 Nothing will reach him now — no phone registered for notifications
 Nothing with exactly this name — did you mean
+Nothing with this name
 Nothing yet — the first results come after the first night.
 Notifications are off for the app — open Settings → Ninety → Notifications → Allow
 Notifications are off on this phone
@@ -4829,8 +4839,10 @@ Photo did not match
 Photo of the bill
 Photo of the defect
 Photo of the finished work
+Photo of the handover
 Photo of the invoice
 Photo of the material at the supplier
+Photo of the materials
 Photo of the new licence
 Photo of the page (optional)
 Photo of the quote or the item
@@ -5011,6 +5023,7 @@ Press «Done» — after approval the cutting list opens.
 Press «Download the program» — two files: door-bridge.js (with the office key inside) and install-windows.bat. IT puts them in one folder on the office server and runs install-windows.bat as Administrator (needs Node.js 18+). It starts with the server. A new download cancels the old key.
 Press «Suggest a plan»: the AI groups the requests, picks vehicle, driver and time, and writes the messages. You decide.
 Press “Change the plan” or “Keep the date”. The dates of the departments after it move by themselves.
+Press “Issue to a product” and pick the quantity and the product.
 Press “New order” next to a supplier and the order opens with him chosen.
 Press ▶ on the camera you want to watch. One stream at a time.
 Pressure fitted to your hand ✓
@@ -5264,6 +5277,7 @@ Received — into the store
 Received — waiting for owner approval
 Received — waiting for the technical receipt
 Received ✓ — the amount is in your custody
+Received, add to the store
 Recessed (in the front)
 Recheck mass after front dimensions, material or handle change
 Reconfirmed in Hettich December catalogue, printed p.14 / PDF p.16
@@ -5436,7 +5450,9 @@ Retrieved Blum data09 Dec2019 for79T8500 /06466533 confirms45 pitch and9.5 eccen
 Return confirmed — stock updated
 Return it to the supplier
 Return the invoice to the supplier
+Return to the client
 Return to the supplier
+Returned to the client
 Returned to the supplier
 Returned to the supplier:
 Returned to the technical office
@@ -5652,6 +5668,7 @@ Search by project code or client…
 Search by task name…
 Search by vehicle name or plate
 Search client, number or area
+Search item or project
 Search model or author
 Search the catalog… e.g. wood bench 1800
 Search: order code, supplier, material, task…
@@ -5775,6 +5792,7 @@ Sent to the owner — not counted until he approves
 Sent to the payer and the owner — the amount stays open
 Sent to the quality officer ✓
 Sent to the service factory
+Sent to the store ✓ — voucher
 Sent to the storekeeper
 Sent to the supplier
 Sent to the workbench
@@ -6181,6 +6199,8 @@ Tables now fit the phone
 Take a photo after the fix
 Take a photo of the defect first — a snag needs a photo
 Take a photo of the finished work
+Take a photo of the handover first
+Take a photo of the materials first
 Take a photo of the sample first
 Take a photo or a video, write or say your remark, and tap the photo to mark the place.
 Take a photo or choose a file
@@ -6500,6 +6520,7 @@ The client camera approval is not logged
 The client got the confirmation on WhatsApp ✓
 The client opens the link with no account and sees the truck on the map, the destination and the trip status. The link dies 3 h after the trip ends. «New link» cancels the old one.
 The client rejected / asked for changes
+The client, his rep, a courier…
 The code expired — HR makes a new one.
 The code goes to the email saved on your account.
 The code has 6 digits
@@ -7215,6 +7236,8 @@ The storekeeper confirms the goods left, as usual.
 The storekeeper confirms the return
 The storekeeper hands it over
 The storekeeper hasn't confirmed the return yet
+The storekeeper prepares them and you confirm on “Requests”.
+The storekeeper prepares them; you confirm on «Requests» and they leave the stock.
 The storekeeper received and photographed it — waiting for confirmation
 The stream would not start
 The sum of the steps
@@ -7455,6 +7478,7 @@ These are the pages you open most, one tap away. The system orders them from you
 These are the pricing sizes — preview only.
 These are the pricing sizes. The cutting list comes from
 These are the unknown pictures the camera took at the entrance in the minutes around his check-in. Tap his picture — pick two or three with a clear face. The camera learns him within two minutes.
+These belong to the client: for their project only, not in the stock value or in purchase requests.
 These buttons were not showing on phones for a few days — fixed now.
 These choices belong to this unit. Drawings/cut sizes follow dimensions; sample and machining release are separate.
 These choices stay on this phone only. «My 4 most opened» is counted on your phone, sent to nobody, and adjusted once a day.
@@ -8331,6 +8355,8 @@ WhatsApp could not send the code right now — ask HR
 WhatsApp number for the confirmation
 WhatsApp refused the message
 When a cash return leaves the store you get «Receive cash from a return».
+When a client sends materials or accessories for his project, record them here.
+When a client sends materials or accessories: “Inventory” → “Client materials” → “Receive client materials”.
 When a department makes an external order you are told: count the work and press “Taken”.
 When a service factory has several payments waiting,
 When a vehicle reaches a place it is going to, you get a notification with the place, the driver and the time. Every stop of a round has its own.
@@ -8350,6 +8376,7 @@ When purchasing or accounts record a return to a supplier, you get a notice and 
 When purchasing sends a request back, you get it with its lines.
 When someone calls you about a request, purchase or trip,
 When the client approves, apply it to work order
+When the client's materials reach the store you are told, and you find them on the project page in the card “Client materials”.
 When the department head confirms it is finished, you are told to write the value; then the approvals and the transfer.
 When the factory manager stays, you get «Approve the factory manager's overtime».
 When the goods arrive (even if the supplier brought them) press «Supply arrived».
@@ -8424,6 +8451,7 @@ Who brings the material?
 Who came is on top (
 Who did what and when — with a step-by-step walkthrough
 Who gets the week's meals
+Who handed them over?
 Who has not answered my reminders?
 Who holds the most open tasks
 Who in the department
@@ -8548,6 +8576,7 @@ Write a reply or a question…
 Write a valid tax number
 Write anything missing in the note.
 Write at how many km each item was last done.
+Write at least one item
 Write at least one line with quantity and price
 Write at least one task
 Write at least two names
@@ -8595,8 +8624,10 @@ Write the price of each line
 Write the problem first
 Write the problem you ran into in the system — what happened and on which page. You can add a picture, a voice note or a screen video. It reaches the management right away.
 Write the product name
+Write the quantity going back
 Write the quantity to return
 Write the quantity to return per item (not more than received). The storekeeper confirms the goods left — then the stock goes down and the return is recorded in our favour on the supplier account.
+Write the quantity you need
 Write the real size of each opening to the mm and photograph each.
 Write the reason (at least 5 characters)
 Write the reason for rejecting
@@ -8641,6 +8672,8 @@ Write what the trip is for
 Write what was solved
 Write what you bought
 Write when each item was last done: at how many km, or the date. Without it the alert counts from zero and comes out wrong.
+Write who handed them over
+Write who took them
 Write why it goes back
 Write why it is rejected
 Write why it is urgent
@@ -9035,6 +9068,7 @@ changed after this offer:
 changed parts restart. OK?
 cheaper — about 3 cents a minute
 chosen by hand stays until it is switched off by hand
+client materials: store notice
 closes here («didn't go back») and the new trip starts from the same place with the same vehicle. The fleet manager and the factory manager get a notice.
 cm between aluminium posts — the fixed light is set to it.
 cm hole in the fixed glass, no posts. Check the diameter on the fan sheet before the glass is drilled.
@@ -9612,6 +9646,7 @@ notices for information only
 now — you are working on your own version
 of his department stayed after 6
 of it is due now
+of it waiting to be handed over
 of the last 8 days
 of them at exactly the same spot (most likely a fixed thing, not a person)
 of them recorded by hand
