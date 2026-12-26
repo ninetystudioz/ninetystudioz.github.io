@@ -3047,6 +3047,7 @@ If it is right tap «Approve» and each one gets his task.
 If it is right tap «Approve» and it is saved and sent.
 If it is your turn, the “Next step” button takes you straight to the button you need.
 If it says “Waiting for the factory manager”, hand nothing to the supplier.
+If one of them is not him, press it to leave it out.
 If passed: close the stage now
 If someone in your department did not come and has no leave or request, HR may open a chat about it — you get a notification and an «attendance follow-up» task.
 If something goes back to the client, press “Return to the client” in the same place.
@@ -3190,6 +3191,7 @@ Is it the same person?
 Is something wrong with the pay or attendance?
 Is the data on Google Drive? Link the project folder and the workbench pulls its files.
 Is the invoice different from what was transferred? Record the right price.
+Is this picture him
 Issued to projects with an issue voucher; when the stock drops below the minimum the system raises a material request by itself.
 Issued to the project — site purchase
 It alerts you in time: an order due soon with materials not in, or a follow-up with no reply after a day («To his head» or «Him again»).
@@ -3349,6 +3351,7 @@ Latest service company transfers
 Layout placed — check the review below and refine
 Leaf1800–3000 high /700–1500 wide / max50 kg
 Learned from your decisions:
+Leave at least one picture
 Leave empty to keep the current one
 Leave it for the end
 Leave only — the meeting goes on
@@ -3896,6 +3899,7 @@ No earlier day to repeat
 No editable fields in the proposal
 No external orders with this factory
 No extra hours waiting
+No faces are waiting for a name
 No faces recorded on this day yet. The camera capturing faces right now: the entrance (main entranc login).
 No file by that name
 No files or photos on this project yet.
@@ -4175,6 +4179,7 @@ Nobody on this request can be called
 Nobody on this task can be called
 Nobody on this work can be called
 Nobody registered for tonight yet
+Nobody with that name
 Nominal geometry permits a trial; sample verification remains required.
 Nominal runner screw-tip gap
 Nominal thickness; measured finished thickness is required
@@ -4203,6 +4208,7 @@ Not back at the factory today
 Not bought yet — I need a car to take me first
 Not cancelled — try again
 Not checked in yet
+Not clear / not one of us
 Not closed — try again
 Not completed — try again
 Not confirmed yet — the amount stays
@@ -4231,6 +4237,7 @@ Not going back to the factory after this trip? Add the next one (a project, a su
 Not handed out yet
 Not handed over yet
 Not here? New material “
+Not in the list: not in front of a camera, or the computer does not know him yet.
 Not in the store — add them with «New item» in the order
 Not later than the gate time (
 Not linked to a project
@@ -4248,6 +4255,7 @@ Not on a work order yet
 Not on any overtime night
 Not on credit — I will transfer
 Not on credit — back to a transfer before delivery
+Not on the cameras
 Not opened — the PC did not answer
 Not paid out to the people yet
 Not paired — try again
@@ -4844,6 +4852,7 @@ People outside the system open the link without an account, type their name and 
 People riding (if any)
 People see the name, department and thank-you line only. The reward shows to you, Said and the employee, and is paid with the month's salary.
 People the camera knows (
+People the computer recognised
 People who work on the router
 Periodic maintenance due within a week:
 Permissions for this conversation
@@ -6578,6 +6587,10 @@ The colour that arrived
 The colours you use show up here
 The company WhatsApp is not set up
 The company has the right to apply additional charges due to any increase that may occur in raw-material prices.
+The computer asks here only when it sees somebody it does not know.
+The computer did not recognise him that day.
+The computer has not recognised anybody yet today.
+The computer is still sorting the pictures. Come back in ten minutes.
 The computer shows a QR code.
 The connection dropped — press the mark to go on
 The connection to the server is down — retrying by itself
@@ -8538,6 +8551,7 @@ Who welds, who finishes?
 Who works on it? (crew of
 Whoever installs it opens Terminal on the computer and types this command:
 Whole project / no product
+Whom does the computer know?
 Whose work was this?
 Why (the requester is told)
 Why did it stop?
@@ -9527,6 +9541,7 @@ isn't going back — heading to
 issued from the store
 issues at the last purchase price
 issues with no price — not counted
+it has a clear picture of
 it has records — the count stays
 it is usually on
 item(s) — check the items and quantities with the supplier before you collect.
