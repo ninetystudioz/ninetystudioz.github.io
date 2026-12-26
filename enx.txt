@@ -2092,6 +2092,7 @@ Diagonal plate 0 mm, included fixings
 Diagonals (corner to corner)
 Diameter, depth, position and entry datum PENDING
 Did not download — try again
+Did not load — no connection, try again
 Did that solve it?
 Did the call screen show and ring?
 Did we keep the dates?
@@ -2130,6 +2131,7 @@ Do not transfer its wood-screw specification to this extra fixing
 Do not transfer runner attachment to this unit.
 Do not use21.2−4−9.5 as glass clearance: glass depth and fixing-seat datum are not documented.
 Do this from the project's own board
+Do you have a question? Speak to human resources.
 Documented review candidates — purchase assembly incomplete:
 Documents the client asks for
 Does not authorise a Ø6 drill
@@ -2248,6 +2250,7 @@ Each aluminium member has its own datum.9303247 centres are defined; hole type, 
 Each colour is a department. Red is behind its plan.
 Each department apart, everyone with his nights.
 Each edit is saved on its project's board
+Each employee sees the camera and face recognition notice once; this is the answer.
 Each item runs from the start of the order to the delivery date; the dots are its tasks. Items move through the departments with the order.
 Each item shows the order, the factory and the project; issue it with «Move».
 Each month you have one regular day off.
@@ -2525,6 +2528,7 @@ Face18–22 / T18–24 mm; groove and screw engagement still need the actual sec
 Faces the cameras captured — owner only
 Face≥50 / T16–25 mm; actual wall, glass pocket and handed fitting pending
 Face≥55 AND T16–20; current profile fails at least one limit
+Factory cameras and face recognition
 Factory departments (for the route):
 Factory departments (use the id in dept):
 Factory floor (head custody)
@@ -4249,6 +4253,7 @@ Not reviewed before manufacturing yet
 Not saved for the factory yet
 Not saved on the system — check the internet and try again
 Not saved — check the connection and try again
+Not saved — no connection, try again
 Not saved — press Save again
 Not saved — press “Save”
 Not saved — try again
@@ -4502,6 +4507,7 @@ Only management can lift a compulsory check
 Only the author or owner can delete; main models are owner-only
 Only the management changes it afterwards.
 Only the management sees it.
+Only the management sees who appeared on the cameras.
 Only the orders that need the store receipt: count what the supplier delivered and record it. If the rest arrives later, open the order and press «The rest arrived — update my receipt».
 Only the owner and the technical office see them. When you are done, deliver the design and the product gets one link with everything.
 Only the owner can change this.
@@ -6645,6 +6651,7 @@ The face terminal checked
 The face terminal checked you out
 The factory computer that analyses the cameras — owner only
 The factory did not answer and it was not played. Try again
+The factory has cameras that record, and the system recognises your face from your photo.
 The factory has no price
 The factory has not answered yet, waiting…
 The factory location is not set in the settings — distances cannot be computed
@@ -7014,6 +7021,7 @@ The picture is sent ✓ — it is being checked and the result will reach you
 The picture is still loading — open the task and attach it there
 The picture says the transfer did not go through
 The picture you shared to
+The pictures are kept on the camera recorder and on the system's server, and they pass through the camera company's service.
 The place (if not the factory)
 The place is marked on the photo. Confirm whose work it was within 24 hours.
 The place of the work cannot be changed now
@@ -7508,6 +7516,7 @@ These parts are saved on the product — counts are per one product.
 These payments are not waiting for a transfer now
 They are the same PDF files on the product, shown as their own tab.
 They are uploaded as working files inside the workbench (the product is not a draft, or no delivery permission).
+They are used for safety, to verify check-in and check-out, and to know who was where in the factory and when.
 They bring the material
 They can edit it now
 They can only view it now
