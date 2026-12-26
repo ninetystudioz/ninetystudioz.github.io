@@ -923,6 +923,7 @@ After the final handover
 After the head confirms, it enters the store and you issue it as usual.
 After the head, the machine comes to you.
 After the receipt the amount due shows in “Credit suppliers”, and you get a notice on its due day.
+After the two bells
 After the work is done
 After this page you usually open
 After you approve, accounts receive and the store hands over.
@@ -1199,6 +1200,7 @@ Arrived — waiting to be received
 ArtCAM: open the cutting file in it (DXF)
 Article-based hinge fit calculated; quantity and vertical placement remain a proposal pending door mass and motion review.
 As soon as Accounts approves, the department head and the store get a notice.
+As soon as somebody appears, you get the picture
 As soon as someone creates an external work order you get a notice and a task.
 As soon as the management sends your advance, you get a notice.
 Ask ChatGPT about this product
@@ -1298,6 +1300,7 @@ Automatic — the system decides
 Automatic: each brush gets its own layer · Manual: you pick the layer
 Available bi-fold cup tool
 Available in the hosted version only
+Average number of people on the cameras in each hour.
 Awaiting owner approval and client conversion
 Awaiting owner approval and client transfer/cheque
 Awaiting the fleet manager
@@ -1489,6 +1492,7 @@ Came in this month
 Camera pictures of your days. Pick the right name from the staff list and the camera learns it. «Right ✓» when the camera got it right.
 Camera reference pictures not working:
 Cameras are opening the backup (slower) way.
+Cameras the guard ignores
 Can't tell / not staff
 Cancel the award? Every company goes back to where it was.
 Cancel the batch — the items go back one by one
@@ -2315,6 +2319,8 @@ Employee of the Month
 Employees of the Month
 Employees who have not activated their account yet. Press «Activation code» and send it to the employee on WhatsApp — the code is valid for 48 hours.
 Enabled skills go into every workspace (.agents/skills and .claude/skills) and are invoked with $name.
+End of day sentence
+End of the day
 End the meeting for everybody
 End the meeting for everybody?
 End voice and go back to the chat
@@ -2654,6 +2660,7 @@ For a transfer already made. It is booked on the order and the factory account o
 For all departments, not only these two
 For each input string return its translation into the OTHER language: Arabic → natural, professional English; English → natural Arabic as used by Egyptian businesses (clear Modern Standard wording).
 For each item return: ref (the client's item number), desc (short, max 200 chars), qty (number or null), unit, specs (materials / finish / standards, max 300 chars), dims (sizes if written), match:
+For example: closing in 10 minutes
 For example: the department needs it, or the count is wrong
 For high-set doors, STB11 guide may be lowered4 mm if needed; this is not a new drilling row
 For internal manufacturing order
@@ -2680,6 +2687,7 @@ Friday has no shift and no rules.
 Friday work by the hour
 Friday — weekly day off
 Friday: every hour from check-in to check-out counts double, no regulation. If the factory manager refused the overtime, the day counts to 5:00.
+Fridays and holidays: the loudspeakers are silent.
 From 1 November nobody types check-in / check-out times by hand — a correction is a «forgot to punch» or «attendance correction» request, approved by Bahaa or Saeed.
 From 9 AM to 9 PM — and later only if you have an installation or overtime — the app sends your approximate location about every 10 minutes.
 From Said — open «Collections» and approve or return it.
@@ -3016,6 +3024,7 @@ Idling more than (minutes)
 Idling with the engine on (fuel waste)
 If I approve, what exactly is counted for him?
 If a VPN, security program or ad blocker is on, turn it off and try again
+If a camera is often wrong, press it and the guard leaves it out.
 If a day is not counted, the reason is written next to the name: no task for this day, or no check-out.
 If a day is wrong, tap it and correct it — the request goes to
 If a head asks for another date, it shows in “Dates” with who gets delayed after him.
@@ -3227,6 +3236,7 @@ It is deleted forever
 It is in the amount box — check it and approve.
 It is inside a pay batch
 It is on the project's board ✓ — add the department and people
+It is only recorded here, no notification
 It is open until 7 PM. After that, ask the factory manager to record it.
 It is the profile picture. Someone with no picture keeps the letters.
 It is written on the machine and goes by itself to management to be transferred.
@@ -3954,12 +3964,14 @@ No names in the department
 No network to check right now — nothing is waiting to be sent
 No new items to add
 No new suggestions now — the system brings them out when the number is clear (never from a single case).
+No nights recorded yet. The first one appears here in the morning.
 No notes left — you can send the batch
 No notes this month
 No number on file
 No number or group — the message is only copied
 No number registered — the supplier is on credit, paid later from his account
 No number yet — you write it when you pay
+No numbers from the cameras now.
 No offcuts yet. Register leftover board pieces (over 25×25 cm) and the designer will cut from them first.
 No old tasks match.
 No older versions yet — one is kept every 10 minutes of editing
@@ -4432,6 +4444,7 @@ On the board only
 On the board · nobody on it yet
 On the board — by
 On the boards page or inside any board tap «Say it» and say what you want, on which project and by when. Inside a project's board you need not name it.
+On the cameras now
 On the credit supplier account
 On the home page, the «Assistant follow-ups» card: late tasks, orders, buying and requests, each with a ready follow-up message.
 On the iPhone try Portrait from Control Center → Video Effects
@@ -4480,6 +4493,7 @@ One moment, working out the week…
 One of the project's products, with its stages
 One or more words separated by commas, so the open projects are recognised
 One per department — once you announce, everyone sees the celebration when they open the app.
+One person can appear on two cameras, so this is an estimate.
 One quote is enough
 One round instead of
 One routed panel with rear rebate — proposed
@@ -5307,6 +5321,7 @@ Record it out of the store and hand it to the driver with purchasing.
 Record it so the trip counts and your route is kept.
 Record or choose a video
 Record quality receipt (photo)
+Record somebody of yours. Recordings of well-known muezzins are protected.
 Record the check (photo + accepted and rejected)
 Record the count first
 Record the first count
@@ -5577,6 +5592,7 @@ Save did not complete; edits remain as a draft in the editor.
 Save first, then upload the files.
 Save for the factory
 Save in the draft
+Save it for the loudspeakers
 Save on the product
 Save on the server
 Save on the system
@@ -5622,6 +5638,7 @@ Saved ✓ the department will answer
 Saved ✓ you will be in time
 Saved ✓ — accounts were told
 Saved ✓ — all your work on this project is saved
+Saved ✓ — it plays at its time
 Saved ✓ — no network to check right now
 Saved ✓ — on the factory's account
 Saved ✓ — steps copied to
@@ -5732,6 +5749,7 @@ Send for the transfer
 Send it for review
 Send it from your WhatsApp
 Send it to another box
+Send it to my phone
 Send it to support
 Send me a test notification
 Send me the code on WhatsApp
@@ -6004,6 +6022,7 @@ Some products are missing checklist items — they will be sent anyway.
 Some snags are not fixed yet
 Some suppliers bring the goods to the factory with no trip; you get a notice with the supplier and the order number.
 Some tasks were not sent — try again
+Somebody in the factory
 Someone called you about a task and you answered? The task opens while you talk.
 Someone else saved a newer copy — refresh before you go on
 Someone else saved a newer copy — refresh the page
@@ -6050,6 +6069,7 @@ Sources: Blum official Ukraine product page79T8500; Catalogue2024/2025 p.673; US
 Sources: Hettich914390002_0114 pp.8–11 and official rear-set9206507 page. These steps do not approve the9288842 extrusion connection or load.
 Space name — e.g. Tarek's office
 Spacing between parts · mm
+Speak close to the phone, in a quiet place.
 Speak to the whole factory
 Speak… and press the mark when you finish
 Speak… it sends when you stop
@@ -6102,6 +6122,7 @@ Started ✓ — the department head confirms when it is finished
 Starting dimensions can be edited. Your choices apply automatically to new units from the library.
 Starts at the factory
 Starts early at (if before the shift)
+Starts half an hour after the last person leaves
 Status follows the steps
 Status of the Al-Kharafi project
 Status: awaiting owner approval and the client transfer record — production doesn't start before both.
@@ -6440,6 +6461,7 @@ The amount is more than we owe the supplier (
 The amount is written on the purchase order page.
 The amount leaves your custody now and enters theirs when they press «Received ✓».
 The amount must be up to
+The analysis computer in the factory is not answering. Check that it is on and connected.
 The annual balance opens
 The answer arrives here and as a notice
 The answer had no layout
@@ -6579,6 +6601,7 @@ The date must be today or earlier
 The date was moved
 The dates are an internal suggestion from the counts and the people. Not a promise to the client.
 The day has started — a sick leave is asked before the shift. Call HR
+The day so far
 The day started with no approval — it counts as an absence. Only HR can change it
 The day, your punch and what is next
 The decision was not saved — try again
@@ -6709,6 +6732,7 @@ The free day of the month was cancelled because the leaves were 4 days or more.
 The full product page
 The goods you take from the store
 The google-services.json file is not valid
+The guard was not on
 The head approves the new item
 The head cannot confirm before the quality check; his task arrives with the result.
 The head confirmed the work is finished
@@ -7238,6 +7262,7 @@ The sizes are LOF's usual ones — change them and pick the materials; the parts
 The sketchbook — your drawings and your projects' drawings
 The slip photo is needed
 The solution is applied after the factory manager approves.
+The sound did not open — try again
 The sound of the pen on paper
 The spaces were not saved — try again
 The stage is already running
@@ -7854,6 +7879,7 @@ To confirm — department head, then factory manager
 To fix it faster:
 To fix it faster: what exactly happened, and what did you expect?
 To go back to the old look: “My page”, then “Screen settings”, then “Back to the old look”.
+To name them by department: open “Cameras” and press “Arrange”.
 To open with your face: ask HR to register it.
 To opposite long edge
 To scale — real profile widths, sizes in mm
@@ -8071,6 +8097,7 @@ Unspecified depth is PENDING, never zero or through. Clearance bores and pilot b
 Until the official WhatsApp works: make a password reset code for the employee and send it. The code is valid for 48 hours. Once WhatsApp works this card disappears by itself.
 Until you set it, the calculation uses 3 welders and the rest finishing.
 Up to 4 pages at a time
+Up to 5 minutes. Without it a soft tune plays.
 Up to two minutes.
 Update the Ninety app
 Update the app first
@@ -8192,6 +8219,7 @@ Waiting for accounts to decide the payment
 Waiting for approval (outside the shift)
 Waiting for management to upload and send the cheque photos
 Waiting for management to upload the cheque photos
+Waiting for people to leave
 Waiting for the PC screen…
 Waiting for the accounts manager
 Waiting for the advance
@@ -8394,10 +8422,12 @@ When an aluminium project's sizes change,
 When an order enters
 When an urgent site purchase is bought on credit you get a notice.
 When do we finish?
+When goods are marked arrived
 When he approves you get a notice: hand the goods over and press “Confirm it left”.
 When it comes back: write the count and check the colour. It enters the store with its name and colour.
 When it is back and confirmed, press “Handed over” and it leaves the stock by itself.
 When it is finished: press “Finished — write the value”. Credit goes on the account; the rest goes to the approvals and the transfer.
+When it is marked as arrived
 When it reaches you tap «Received» — then it enters your custody.
 When it sends again you get «Tracker back» and how long it was off.
 When off: no usage log, no adaptive screens, no suggestions, no rules and no morning report. The Smart desk and the assistant stay on.
@@ -8790,6 +8820,7 @@ You did not punch out on
 You disconnected. Press «Connect» to see and control it.
 You do not approve them yourself.
 You get a notice for information only, no approval needed.
+You get a notification at 9:35 every working day; the details appear here.
 You get one notice with all the rounds that were sent.
 You have 4 hours a month, split or together.
 You have a missed punch-out on
@@ -9701,6 +9732,7 @@ one of the 2 paid days
 one short line in Egyptian Arabic
 one short line in English
 only after a crash under it (once) or by the manual escape key nf_cam_way
+only if people are still in
 only; no usage log for the others. Changing this needs the PIN in the chat.
 open in the workbench — from any brand and project. Tap one and continue where you stopped.
 open items have no pipeline yet
@@ -10087,6 +10119,7 @@ with the week's meals — each person on his own wallet. Whoever leaves before 9
 without an overtime task —
 work stayed ready outside before pick-up (
 workbench… you will get a notice
+worked out every day
 working hours per department)
 write the sizes on the product
 written before the decision
