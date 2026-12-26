@@ -977,6 +977,7 @@ All your departments answered
 Allow for this conversation
 Allow location for the app so the trip is recorded — Settings → Ninety → Location
 Allow the app to use the microphone
+Allow the app to use the microphone in the phone settings
 Allow the app to use the microphone in the phone/browser settings.
 Allow the browser to use the microphone
 Allow the drawing window in your browser.
@@ -2530,6 +2531,7 @@ Factory floor (head custody)
 Factory manager refused the night
 Factory manager's overtime — waiting for the accounts manager
 Factory manager, then the management
+Factory microphone: it did not arrive — try again
 Factory rules — the system’s brain
 Faisal Islamic Bank of Egypt
 Family-specific construction, fixing and loading require review
@@ -2926,10 +2928,13 @@ His tax registration no. is not on file — get it and record it with «Record t
 Hob unit with drawers
 Hold at the end of a line
 Hold still at the end of a line and it straightens
+Hold the button and speak
+Hold the button while you speak; as soon as you release it, it plays on the loudspeakers.
 Hold the mark while you talk — let go when you are done
 Hold the mic to record
 Hold the pen still, or the pen squeeze / double-tap
 Hold the sticker to the back of the phone…
+Hold to talk, release to play
 Hold while you talk
 Hole sizes from cited article where present; positions/count, process allowances and substrate suitability remain separately reviewed.
 Hole Ø/depth NOT supplied in catalogue: use connector template
@@ -3190,6 +3195,7 @@ It comes in with your next tap, or from the «New» button at the bottom.
 It comes off your custody after management agrees and you add the receipt.
 It counts from your 4 hours.
 It delays nobody after it.
+It did not arrive — try again
 It did not open. Try again
 It extracts the items and matches them to the catalog — no prices. Big files can take a minute or two.
 It goes from your own WhatsApp — each supplier gets the sheet with his name and a short message. On the phone WhatsApp opens with the picture ready; press «Send», then the next one.
@@ -3229,6 +3235,7 @@ It needs an OpenAI API key once. Create it at platform.openai.com and paste it i
 It only rings, without the answer screen. Allow Ninety «full-screen notifications» — one tap, then come back here.
 It opens in a couple of seconds where HLS needs 13–18 s on the iPhone. Anything that goes wrong sends that camera back to the normal way by itself. ---- */
 It opens outside the app (Chrome or a PDF reader). Print or send it from there. The link works for a day.
+It plays on all the factory loudspeakers. Up to one minute at a time.
 It proves your attendance and overtime if a punch is ever disputed. No GPS, to save the battery.
 It reaches the management with a number
 It reaches the owner in «Money waiting for you» as a payment on the supplier account on that date.
@@ -3284,6 +3291,7 @@ Just the chat in a corner
 Keep as a credit with the supplier
 Keep every cabinet exactly as it is; style the scene like an interior-design magazine photo with props and styling.
 Keep every cabinet exactly as it is; you may add tasteful light decor (plants, books, small objects) on counters and shelves.
+Keep holding the button while you speak
 Keep the exact layout, cabinet sizes, door divisions, handles and finishes. Do not add or remove any cabinet. Only improve materials, lighting and realism.
 Keep the key in an environment variable (NINETY_CNC_KEY), never in a file or a commit.
 Kept as a credit with the supplier
@@ -3889,6 +3897,7 @@ No hours allocated to this order yet. The department head allocates hours from A
 No hours logged this month yet
 No hours recorded on this project yet. Hours are split when the daily attendance is recorded on the department’s running orders.
 No inspector on the system yet — checks go to the planning & quality manager
+No internet — it cannot be played now
 No internet — try again.
 No internet — voice note not sent
 No issue vouchers for your department on this order.
@@ -4057,6 +4066,7 @@ No size — set the size
 No sliding attachment in this unit
 No snags recorded yet
 No sound was recorded — check the microphone
+No sound was recorded — try again
 No speech was recorded — check the mic and that recording was on
 No staff in this department
 No staff list available now.
@@ -4468,6 +4478,7 @@ One quote is enough
 One round instead of
 One routed panel with rear rebate — proposed
 One second — reading the picture
+One second, the microphone is opening…
 One stage's remaining time follows the template, not an estimate.
 One transfer for several payments
 One transfer goes to one factory — pick payments of the same factory
@@ -4992,6 +5003,7 @@ Planning changed it. Refresh the page
 Planning task: department first, then the person
 Planning: the date stays
 Plate support and sliding fit R21
+Playing in the factory…
 Please quote this PO number on your invoice and delivery note.
 Please send your offer before
 Please sign in again.
@@ -5369,6 +5381,7 @@ Rejected: urgent site purchase
 Rejected? It goes back to the store keeper to fix.
 Release cams from inside through adjacent open door; pull fixed front forward. Validate screwdriver access with actual basket.
 Release the purchases? The requests go to purchasing already approved:
+Release to play it
 Reload the page and press «Allow» when it asks about notifications
 Remaining details for this model
 Remind a stuck purchase step
@@ -6030,6 +6043,7 @@ Sources: Blum official Ukraine product page79T8500; Catalogue2024/2025 p.673; US
 Sources: Hettich914390002_0114 pp.8–11 and official rear-set9206507 page. These steps do not approve the9288842 extrusion connection or load.
 Space name — e.g. Tarek's office
 Spacing between parts · mm
+Speak to the whole factory
 Speak… and press the mark when you finish
 Speak… it sends when you stop
 Speak… it sends when you stop — or press the mark
@@ -6630,7 +6644,9 @@ The face did not match — try again or use the PIN
 The face terminal checked
 The face terminal checked you out
 The factory computer that analyses the cameras — owner only
+The factory did not answer and it was not played. Try again
 The factory has no price
+The factory has not answered yet, waiting…
 The factory location is not set in the settings — distances cannot be computed
 The factory manager (the department has no head)
 The factory manager and accounts approved — waiting for you in «Requests».
@@ -6648,6 +6664,7 @@ The factory manager's overtime
 The factory manager's overtime goes straight to the accounts manager.
 The factory manager's overtime goes to accounts
 The factory manager's own request — approved automatically
+The factory microphone is not open for you
 The factory's quote, price and deposit are with accounts
 The file did not download — try again
 The file did not upload — try again
@@ -6807,6 +6824,7 @@ The message is ready — one tap sends it from your WhatsApp.
 The message is written in the supplier's chat by itself, and the picture is copied.
 The metal finish is set (powder / RAL / galvanised)
 The microphone did not respond — try again
+The microphone does not work on this device
 The microphone is blocked — allow it for the app and try again.
 The microphone is blocked — allow it for the app in the phone's settings, then try again
 The microphone is blocked — allow it in the browser settings
@@ -6814,6 +6832,7 @@ The microphone is blocked — allow it in the settings
 The microphone is busy (a call or another app) — close it and try again
 The microphone is not available in this browser — type your question in the chat
 The microphone is not available now
+The microphone is ready — hold and speak
 The microphone stopped — what was recorded is sent
 The missing items are in the chat box — check and press send
 The missing step was redone
@@ -8421,6 +8440,7 @@ When you open the app, your last screen stays still until everything has arrived
 When you receive aluminium you see the bars and the expected weight.
 When you receive it you get a confirmation.
 When you save the order, the store and accounts are told by themselves.
+When you see “Played ✓”, it was heard in the factory.
 When you use the system most:
 Where are my tasks?
 Where does it work?
@@ -8746,6 +8766,7 @@ You can no longer sign in with this account, and you are signed out now.
 You can now record a cash return on purchases yourself
 You can pay in cash from your custody
 You can quickly toggle the grid in the Precision or Layers menus.
+You can speak to the whole factory from your phone: “Factory microphone” on Home or from the “+” button.
 You can turn it off any time from «Automation rules».
 You can turn it off for yourself only.
 You can undo any line until that month’s payroll is locked.
