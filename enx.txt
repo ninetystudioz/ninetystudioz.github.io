@@ -871,6 +871,7 @@ Add the items with prices
 Add the next trip
 Add the parts so the system knows how many complete sets are ready and never opens an incomplete lot.
 Add the people we talk to. Only Mahmoud El-Behiry and Haitham see the numbers.
+Add the picture and number
 Add the project box first
 Add the project products first.
 Add the supplier's warehouses so drivers can pick them for a trip.
@@ -1658,6 +1659,7 @@ Choose the end day, after the start
 Choose the key file (.json)
 Choose the key file (.p8) first
 Choose the kind of problem
+Choose the picture or write the number
 Choose the project, then the product, and press “New remark”.
 Choose today or a later day
 Choose two different departments
@@ -2696,6 +2698,7 @@ From the server — even with the app closed
 From the site survey to the quotation
 From the supplier catalogue
 From the system brain
+From the transfer message
 From this month's attendance. Your call: stop a line, or send the batch as it is.
 From your custody — balance
 From your custody — record it with the receipt
@@ -5067,6 +5070,7 @@ Projects running in the month.
 Projects that need you
 Projects with no board yet
 Projects without items — set a percentage (
+Proof of the transfer
 Proof photo (cheque / receipt)
 Proof photo did not match
 Proposal received; review the details.
@@ -7321,6 +7325,7 @@ The transfer does not match
 The transfer does not match — sent to the owner to review
 The transfer for advance batch
 The transfer picture is being checked…
+The transfer picture is required — nothing is recorded yet
 The transfer picture is uploaded and attached
 The transfer picture was downloaded — drag it into the supplier's chat
 The transfer request to
@@ -7855,6 +7860,7 @@ Transfer it now, before its time? Advances asked after this go into a new batch.
 Transfer number (none on file — add it if you have it)
 Transfer or cheque number
 Transfer photos inside the work order
+Transfer picture and number
 Transfer recorded ✓ — awaiting owner approval
 Transfer request to a service company
 Transfer screenshot (one picture for the total)
@@ -7875,6 +7881,7 @@ Transferred to the ticked
 Transferred — settle after you spend
 Transferred — the picture is on the order
 Transferred — upload the screenshot
+Transferred, no picture yet
 Transfers waiting for you
 Transfers waiting for you — pick several and pay once
 Transfers waiting for you:
@@ -9641,6 +9648,7 @@ opened the backup (slower) way — the fast way is tried again in a while
 opening(s) need a decision (type, division or size)
 opening(s) still need a decision. Close the survey like this and finish them later?
 openings — details in survey
+opex transfer picture: tell
 or an unregistered supplier: name — phone
 or any project site (
 or paste an image
