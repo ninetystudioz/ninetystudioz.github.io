@@ -1330,6 +1330,7 @@ Awaiting owner approval and client transfer/cheque
 Awaiting the fleet manager
 Awaiting the owner's transfer
 Awarded to this company
+Axes: X across, Y up, Z in depth towards you. Change the script and the BOM if affected, save the GLB with the same name, and leave the rest as it is. If a joint or a fixing is affected, fix it and say so.
 B: integrated activator. Do not fit the separate A activator.
 BIFOLD / CLOSED PLAN · FLAT PANELS · CONNECTED PAIR
 BLUM DATA09 DEC2019 — current fitting and pilot still pending
@@ -1707,6 +1708,9 @@ Cleaned, fingerprints wiped, packaging removed
 Clear the conversation and start over?
 Clear the whole drawing for everybody?
 Clear what is stuck first
+Click selects a part · Alt + wheel button orbits · wheel button pans
+Click selects a part · drag orbits · right drag pans
+Click selects · Ctrl adds · drag a frame for many · right-click for all commands
 Click the lock 🔒 next to the address at the top
 Click the map to zoom with the wheel
 Client added and the message linked
@@ -2224,13 +2228,19 @@ Draft it from my chat
 Drag a box over the part you want changed, then write the change.
 Drag a box to move it · tap it to pick it · drag the empty space to move the board · pinch to zoom · tap any arrow or line to change it.
 Drag a box to move it · tap it to select · «Arrow →» then the next box · tap any arrow or line to change it · drag the point at the end of a line onto another box to move the link · drag the empty space to move the board · pinch to zoom.
+Drag a coloured arrow or type the number. Shift + drag makes a copy
+Drag a coloured circle or type the angle
+Drag a coloured square or type the size
 Drag it into place in 3D or the plan
 Drag the blue lines or type the size
 Drag the four dots onto the paper corners.
 Drag the two points until the line feels right and try it on the small sheet. Kept for you on this device (an iPad feels different from a tablet).
+Drag to orbit. Esc to leave
+Drag to pan. Esc to leave
 Drag to reorder the layer
 Drag to resize the preview
 Drag to turn it
+Drag up and down to zoom. Esc to leave
 Dragging boxes is quick even on a tablet, and zoomed out the boxes show their name only in big letters. The «Light» button makes it simpler still.
 Draw 3 light lines, the way you usually sketch
 Draw on the picture
@@ -2612,6 +2622,7 @@ Final handover in the last 30 days (
 Final handover to the client
 Final inspection before delivery —
 Final photos and client hand-over
+Find a part by name
 Find a product or project, or type a command…
 Find a project or a product
 Find and do anything fast
@@ -2657,6 +2668,7 @@ Fit the pressure to my hand
 Fit the top and bottom tracks, hang the sliding doors and adjust the wheels
 Fit to my hand
 Fit top track J, supports D at carcass sides, then bottom track H. Verify the selected edition and supplied kit before marking.
+Fit what is selected
 Fitting needs a pen (Apple Pencil / S Pen)
 Fitting to the drawing
 Fix the crew or lift the condition
@@ -3450,6 +3462,7 @@ Left the factory with no trip
 Left the next day
 Left with the driver
 Left — freeze the account
+Left. Right is on the cube
 Legacy addition — author not verified
 Legacy version requiresM31.1900 for bi-fold setup; verify it is present.
 Length and width at least 150 mm, thickness above zero
@@ -3548,6 +3561,7 @@ Location on the map
 Lock the screen now
 Locked for an hour after too many wrong tries
 Locked — the drawing goes on top
+Locked: they cannot be selected or moved. Alt+Shift+L opens them
 Log it and re-cut
 Log the arrival first
 Logged in his tasks — open for details and photos.
@@ -3571,6 +3585,7 @@ M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6.3-3.6
 M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm1 17.9V20h-2v-1.1A4 4 0 0 1 8 15h2a2 2 0 1 0 2-2 4 4 0 0 1-1-7.9V4h2v1.1A4 4 0 0 1 16 9h-2a2 2 0 1 0-2 2 4 4 0 0 1 1 7.9z
 M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 1 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z
 M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z
+M12 3v18M3 12h18M12 3l-2.500 2.500M12 3l2.500 2.500M12 21l-2.500-2.500M12 21l2.500-2.500M3 12l2.500-2.500M3 12l2.500 2.500M21 12l-2.500-2.500M21 12l-2.500 2.500
 M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2
 M14603 hook stile with integrated handle + M14602 hook
 M17 9h-1V7a4 4 0 1 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V7Z
@@ -3765,6 +3780,7 @@ Mount runners after carcass assembly; source requests +1 mm clearance if fitting
 Mount track using actual fixing slot/template
 Mounting plate screw article and pilot machining
 Mounting plate — review required
+Mouse like 3ds Max
 Move and tell the drivers
 Move it under another box
 Move the fixed dates by the same difference if the start changes
@@ -4788,7 +4804,9 @@ Or type a part number (e.g. 12) or a box (U3-1)
 Or type another answer…
 Or type his name if he has no account yet
 Or «another picture» — the task closes by itself once you decide
+Orbit as in 3ds Max: Alt + middle button, or drag the cube
 Orbit to the angle you want and take a picture.
+Orbit: Alt + middle button
 Order by due date
 Order cancelled — the money is still with him
 Order code, supplier, material, task, employee, page…
@@ -5116,6 +5134,7 @@ Picture (report / prescription) — optional
 Picture (the cash / weighbridge slip) — optional
 Picture of the cheque / transfer / receipt (front and back for a cheque)
 Picture of the supplier's new offer (required)
+Picture of the view
 Picture or file (PDF, AutoCAD, sheet…)
 Pictures that do not match the amount
 Pictures, PDF, AutoCAD, sheets… for this request
@@ -5171,8 +5190,12 @@ Prepared the purchase order from the request
 Preparing the full backup…
 Preparing the installer for your account…
 Preparing the purchase order…
+Press a place on the model and write your note
 Press any page while it loads and it opens as soon as loading ends.
+Press the first point. Near a corner it snaps to it
 Press the mark or the microphone to talk
+Press the seat part
+Press the second point
 Press «Done» — after approval the cutting list opens.
 Press «Download the program» — two files: door-bridge.js (with the office key inside) and install-windows.bat. IT puts them in one folder on the office server and runs install-windows.bat as Administrator (needs Node.js 18+). It starts with the server. A new download cancels the old key.
 Press «Suggest a plan»: the AI groups the requests, picks vehicle, driver and time, and writes the messages. You decide.
@@ -5325,6 +5348,7 @@ Put it on the account
 Put it on the project board
 Put on hold by the management
 Put on the board
+Put on the ground
 Put the cursor inside the table first
 Put the files back as before this reply
 Put the items into the store from the task — «Done» works only after that.
@@ -5761,6 +5785,7 @@ Saved — the owner was told
 Saved — type a new one only to change it
 Saved — type a new one to replace it
 Saved — waiting for his confirmation
+Saved ✓ It is on top beside the views
 Saved ✓ the department will answer
 Saved ✓ you will be in time
 Saved ✓ — accounts were told
@@ -5848,12 +5873,14 @@ See manufacturer drawing: runner A versus B
 Seen in the studio by you and
 Seen on TR-26-341 / RFQ-26-062 (carpentry head Osama Hassan, 2 Nov 10:09).
 Sees it by job
+Select a part, then drag a coloured handle
 Select actual basket article; Magic Corner and LeMans are different mechanisms
 Select extrusion, glass deduction and corner connector; frame thickness alone cannot define aluminium machining
 Select fascia pilot diameter from actual substrate and screw
 Select items for bulk actions
 Select the command and copy it
 Select the exact backing material
+Select the same kind
 Selected alternative connector requires its own pattern
 Selected diagonal front thickness · mm
 Selected front thickness · mm
@@ -5918,6 +5945,7 @@ Send to the supplier's number instead
 Send to the task
 Send to the workbench
 Send to the workbench (
+Send to the workshop
 Send what is missing to the chat
 Send your word on the reviewer's suggestion
 Send, and it is solved
@@ -5964,6 +5992,7 @@ Sent to the store ✓ — voucher
 Sent to the storekeeper
 Sent to the supplier
 Sent to the workbench
+Sent to the workshop. The new model opens by itself when it is ready
 Sent to transport ✓ — you will get the vehicle, driver and time
 Sent while it was working
 Sent — late, so the factory manager approves it first
@@ -6104,6 +6133,7 @@ Site purchases on the supplier's account
 Site snag open for
 Site survey & fabrication sizes
 Six attachments at most
+Six views at most. Remove one first
 Size and opacity are kept per brush. Your hand's sensitivity, the sound and the paper are in «⚙ → Pen settings».
 Size from the model
 Size, access or assembly sequence is not covered by the documented pattern
@@ -6312,6 +6342,7 @@ Store has not received
 Straight from the design to the factory: cut list, drawings, assembly, nesting, labels and machine files.
 Straight to the project site
 Straight to the suppliers
+Straight view, same angle
 Stripes: the place is a guess
 Structural-back proposal requires18–19 mm cam/bolt body, existing backs and no alternate connector
 Structural18–19 mm backs + cams — proposal
@@ -7033,6 +7064,7 @@ The microphone stopped — what was recorded is sent
 The missing items are in the chat box — check and press send
 The missing step was redone
 The missing steps were redone
+The model is too heavy to show its edges
 The module is on
 The money goes into his custody; he pays every item from it with a screenshot — you see each one close here.
 The money goes to:
@@ -7718,6 +7750,7 @@ These are the pricing sizes. The cutting list comes from
 These are the unknown pictures the camera took at the entrance in the minutes around his check-in. Tap his picture — pick two or three with a clear face. The camera learns him within two minutes.
 These belong to the client: for their project only, not in the stock value or in purchase requests.
 These buttons were not showing on phones for a few days — fixed now.
+These changes were made by hand on the model on the screen. Apply them to the file itself with exactly these sizes:
 These choices belong to this unit. Drawings/cut sizes follow dimensions; sample and machining release are separate.
 These choices stay on this phone only. «My 4 most opened» is counted on your phone, sent to nobody, and adjusted once a day.
 These fabrication sizes are not approved yet — preview only; purchases open after approval.
@@ -8385,6 +8418,7 @@ Vertical hinge layout and motion sample
 Video devices on the network
 Video encryption is on for the recorder
 Video encryption is still on for the recorder — turn it off in the Hik-Connect app (Device → recorder → Video and Image Encryption).
+View cube: press a face or a corner, or drag it
 View only — changes are made by the technical office.
 View only — registering and changes are with the department heads and the factory manager.
 View the keyboard shortcuts.
@@ -9175,6 +9209,7 @@ Zone heights do not close /
 Zoom on the face
 Zoom — tap: 100% / whole drawing / a number
 Zoom, move and turn the paper
+Zoom: turn the wheel
 a fault on its side
 a finishing step is gone
 a meal was paid for him
@@ -9368,9 +9403,11 @@ card tight dnk dnk-ok
 cash payments wait for your yes
 cash yes to all
 change it to approve a different time
+change on the screen
 changed after payment — call the supplier and record the new price
 changed after this offer:
 changed parts restart. OK?
+changes on the screen
 cheaper — about 3 cents a minute
 choose from the calendar
 chosen by hand stays until it is switched off by hand
@@ -9687,6 +9724,7 @@ hears nobody unless you hold the mark
 heights do not close inside the carcass
 here — a summary of the open ones reaches you every day at 9 PM.
 hidden there; what stays (look switch, quick actions, alerts) is one rounded card at the end of the page. */
+hidden. Alt+U shows them
 high — 5 hinges and a straightener
 higher power in overlapping ranges
 his check-in was logged there
@@ -10032,6 +10070,7 @@ page in full screen. Now a group header inside the full-screen menu opens / clos
 paid on Saturday with the advance batch
 paid to the supplier
 part of one transfer
+parts selected. Right-click for all commands
 passed its delivery date
 past the agreed date
 past the usual time
@@ -10072,6 +10111,7 @@ pm gets no meal.
 pm, paid on Thursday
 points from the driver phone
 position frozen between readings
+press the wheel and drag
 price difference after the edit — needs a payment
 problems must be fixed first
 produce the materials list from the model
@@ -10106,6 +10146,7 @@ recorded the transfer of
 recorded «arrived» — the receipt went to the department head and the storekeeper
 refund from the supplier — record it when it arrives
 refund — waiting to be recorded
+remove it from the model
 removed from this transfer — still waiting
 removed the credit terms of
 repeating-conic-gradient(#e9e9ec 0 25%,#fff 0 50%) 0 0/18px 18px
@@ -10417,6 +10458,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 » yet — mark it assembled anyway?
 » — choose a new place and type its name
 » — double-tap the layer to show all
+», its centre is off it by:
 ». Department requests go to the head (
 ». Link the request to him and make the code?
 »: the end is before the start
