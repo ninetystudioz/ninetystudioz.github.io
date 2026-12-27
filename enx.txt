@@ -722,6 +722,7 @@ A purchase says who has it now
 A purchase tells you who has it
 A purchase that has not arrived
 A question before an early check-out
+A receipt goes into the store once
 A receipt waiting for your check no longer moves to someone else after 24 hours. It stays on your list until you close it.
 A recurring task that opens by itself
 A reminder on the board
@@ -1081,6 +1082,7 @@ An injury day is fully paid and not taken from the balance. It counts after HR a
 An instant alert with your current position, vehicle and trip goes to the owner, the fleet manager and the managers. Use it for accidents, breakdowns or any danger.
 An item management can change
 An opening has no price — set its manual rate first
+An outside-work order needs a project
 An update for you
 An «important» or «urgent» task not opened by its assignee within this time is escalated: direct manager / department head → factory manager (the same time between steps). Money tasks and accounts tasks never go to the factory manager: an accounts task goes to the accounts manager, and if it stays unopened for 24 hours it goes to the owner.
 And if it goes first?
@@ -1690,6 +1692,8 @@ Choose the key file (.json)
 Choose the key file (.p8) first
 Choose the kind of problem
 Choose the picture or write the number
+Choose the project first
+Choose the project first. For sharpening or tool repairs choose «The factory's tools»
 Choose the project, then the product, and press “New remark”.
 Choose today or a later day
 Choose two different departments
@@ -2702,6 +2706,7 @@ For high-set doors, STB11 guide may be lowered4 mm if needed; this is not a new 
 For internal manufacturing order
 For meetings with more than 5–6 people or guests on weak networks: picture and voice pass through the nearest Cloudflare server. Pay as you go, with a big free allowance.
 For monthly salaries these are deducted as absence (no penalty) if left like this until the month is closed. Tap a day to record it as present, absent or leave.
+For sharpening or tool repairs choose «The factory's tools».
 For the developer — fixed in the next update
 For today only, and it is approved at once.
 For which job or stage?
@@ -3104,6 +3109,7 @@ If something is left, quality sends it back there with a comment and a photo.
 If something is wrong with your attendance, overtime, a penalty or your pay, tell us here — every step is reviewed and you get the answer.
 If the answer is not in the system (a material price, a supplier) it searches the web and names the source.
 If the browser asks «Open NinetyPC?», allow it — the PC connects in a few seconds
+If the connection drops while you save, just press again. It will not be repeated.
 If the day was closed as absent or leave, only the management changes it.
 If the department has a head, the name shows next to it.
 If the driver made the trip from his phone, press “Done” and pick the trip.
@@ -3135,6 +3141,7 @@ If there is no invoice yet, leave it empty. You add it after the payment.
 If they send an attendance fix later, it goes to the head, the factory manager, then you.
 If this part repeats or has a mirrored twin, apply the same change to them.
 If this worker carries a card (like your personal card) that you send the custody money to, write the bank. His custody requests will say «transfer to …'s card» straight away. Leave it empty to go back to the transfers number.
+If two people receive the same order at the same time, the quantity is counted only once.
 If you add yourself, the workers are approved as usual and you wait for the accounts manager.
 If you already stock this item under another name, pick it here: its price will follow the website, and no purchase request is made.
 If you are driving it, confirm.
@@ -6849,6 +6856,7 @@ The factory manager's overtime goes to accounts
 The factory manager's own request — approved automatically
 The factory microphone is not open for you
 The factory's quote, price and deposit are with accounts
+The factory's tools (sharpening, repairs)
 The file did not download — try again
 The file did not upload well. Remove it and add it again
 The file did not upload — try again
@@ -7074,6 +7082,7 @@ The number of complete sets is unknown until every part is counted.
 The number we measure
 The number you transferred to (saved for the factory)
 The numbers come from the delivery notes recorded on each work order. Tap a project to see its items.
+The odometer of this trip is mistyped
 The office inboxes — from inside the system
 The official Blum Ukraine page for173L8100 /04417806 confirms Ø5 bores and11.5 depth in a European-region source. The previous EU/US wording must not imply that screw diameter and bore diameter conflict. This confirms the MAIN holes only; no third support hole is generated.
 The official European-region product also states Ø5 main bores. A Ø6 system-screw description does not mean a Ø6 bore or prove a regional incompatibility.
@@ -8017,6 +8026,7 @@ This version was approved and merged into the product.
 This voice note cannot be played on this device
 This voice note was recorded as WebM, which this iPhone cannot play — update iOS or play it on a computer/Android
 This waits for management first
+This way the cost of each order goes to its own project.
 This work is closed
 This work is done at our factory — the department head confirms it with a photo
 This work order is not available to you
@@ -8673,6 +8683,7 @@ When you delete your account:
 When you finish: «Deliver the design», then it goes to review and approval
 When you get the message asking you to approve their overtime, open it and the names are already ticked.
 When you get the money, open the purchase and tap «I received the cash».
+When you make a new order, choose the project from the list. Without it the order is not saved.
 When you make the order, pick: the work comes back to us, or the service factory works at our place.
 When you open it you see your last screen right away.
 When you open it, the screen stays still until everything arrives.
@@ -8704,6 +8715,7 @@ Which drawing or approval?
 Which part exactly? (e.g. 20/11 only)
 Which piece? (if only one)
 Which project finishes first?
+Which project is this order for?
 Which project should I start with today, and why?
 Which projects are late, and who should follow up?
 Which projects is this product on?
