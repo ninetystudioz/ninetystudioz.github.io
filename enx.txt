@@ -29,6 +29,7 @@
 % supplied — due when the rest is supplied
 %%i in ('where node') do (set
 %) or stuck in a department past the usual · purchases stuck
+%), so nothing is learned from it
 ' + (-pad) + ' ' + (-pad) + ' ' + (W + 2 * pad) + ' ' + (H + 2 * pad) + '
 ' + fields(ui.form, u) + warns(p.b) +
 ' + fields(ui.selForm, u) + warns(p.b) +
@@ -249,6 +250,7 @@
 . Sheets from the cut list / part drawings (one DXF per sheet); output in out/cnc/ with the toolpath picture and report.
 . Source dimensions; elmen spacing/sequence proposals are identified separately.
 . The dates count them as free.
+. The product's times were adjusted ✓
 . The same supplier and value were recorded earlier today — check before you pay.
 . The system spreads it over the profiles.
 . These are its last numbers.
@@ -661,6 +663,7 @@ A new project, not in the system yet
 A new rule for the system
 A new rule that runs by itself
 A new tab orders the projects by importance and delivery date, and says when each one finishes and what holds it.
+A new tab, “Ask”: write a question about any project, such as “Why is it late?” or “What should I do first?”, and it answers from the numbers.
 A new task from planning
 A new trip for you —
 A new update of the system is ready
@@ -1217,6 +1220,7 @@ Ask ChatGPT about this project
 Ask Claude and Codex
 Ask Codex for them
 Ask Codex to review
+Ask about any running project
 Ask about this complaint
 Ask at least an hour before your shift. Your head, the factory manager and HR get a notice.
 Ask for a vehicle in 3 taps
@@ -1236,6 +1240,7 @@ Ask me about any project, PO or person
 Ask me about this product
 Ask me about this project
 Ask the head to confirm the item
+Ask the “Digital twin”
 Ask to delete the materials request
 Ask, or tell us…
 Asked by the management
@@ -2981,6 +2986,7 @@ Hours allowed for an urgent approval
 Hours are recorded at once and count towards your salary; the owner is notified of every entry.
 Hours change in attendance only after you press it.
 Hours on an internal manufacturing order count on its project.
+Hours somebody wrote on their project
 Housing and Development Bank (HDB)
 Housing name (e.g. Carpenters flat)
 How crowded each month is
@@ -2990,6 +2996,7 @@ How do I use Support?
 How do the goods arrive?
 How does it listen?
 How far are we? (
+How far can it be trusted?
 How is it paid?
 How it was entered
 How long did we wait?
@@ -3048,6 +3055,7 @@ Idling with the engine on (fuel waste)
 If I approve, what exactly is counted for him?
 If a VPN, security program or ad blocker is on, turn it off and try again
 If a camera is often wrong, press it and the guard leaves it out.
+If a client wants 10 benches, what date can I promise?
 If a day is not counted, the reason is written next to the name: no task for this day, or no check-out.
 If a day is wrong, tap it and correct it — the request goes to
 If a head asks for another date, it shows in “Dates” with who gets delayed after him.
@@ -3222,6 +3230,8 @@ Issued to projects with an issue voucher; when the stock drops below the minimum
 Issued to the project — site purchase
 It alerts you in time: an order due soon with materials not in, or a follow-up with no reply after a day («To his head» or «Him again»).
 It answers from the system's numbers only — no money, no names. It suggests and changes nothing.
+It answers from the twin's numbers only. It sees no money and no names, and changes nothing.
+It began before hours were kept, so it is no measure
 It cannot be undone.
 It cannot hang under itself
 It cannot start before the previous stage ends
@@ -3301,6 +3311,7 @@ It takes you to the thing itself so you carry on there.
 It tells you who to collect it from (e.g. Bahaa).
 It took too long — try again or ask for less.
 It took too long — try again.
+It took too long. Ask again
 It understands you better, and remembers a word or name you correct.
 It updates by itself when you leave the app — or tap here
 It uses every project that has numbers. Nothing changes in the system.
@@ -3322,6 +3333,7 @@ Its name on work orders
 Its name, e.g. reception bookcase
 Its place at the alert
 Its products at website prices — refreshed every morning
+Its products have no saved times to compare with
 Its purchases and supplies
 Its state and the bit position show in a few seconds.
 Its wood-screw specification belongs to that plate
@@ -3714,6 +3726,7 @@ Most % of the salary in a month
 Most absences this month
 Most important first. Tap a line, write the right number and save.
 Most manual points at once
+Most of its hours were never written (only
 Most one approval can cost
 Most one task can cost
 Most products working at once per person (the rest wait in a queue)
@@ -3850,6 +3863,7 @@ No advances this month
 No alerts in this period
 No amounts in the reason
 No annual balance left now — ask for unpaid leave
+No answer now. Try again in a while
 No answer this time
 No answer this time:
 No approval needed — open the board if you want to change one.
@@ -4085,6 +4099,7 @@ No project (store / consumables)
 No project at risk right now.
 No project by that name
 No project has a product plan yet.
+No project has finished since the twin began. When one does, you will see here what it said and what happened.
 No project in this filter
 No project is late or stopped
 No project is losing or under
@@ -4869,6 +4884,7 @@ Passed to the next step
 Past the agreed date
 Paste it from the PetroApp letter
 Paste the App ID and the App Token
+Patchi Park Street now has an expected date, measured on the City Stars branch.
 Paused because nobody was talking — press the mark to go on
 Pay & upload the picture
 Pay / attendance complaint waiting for you —
@@ -7277,6 +7293,7 @@ The request went to
 The request went to your department head
 The request will not be accepted. Lateness counts as usual.
 The rest arrived — update my receipt
+The rest is shared out by the system, and the twin learns nothing from it.
 The rest of home
 The rest of the AI
 The rest to the factory
@@ -7989,6 +8006,7 @@ To the store — project not known (issued to projects later)
 Today is not a working day for him
 Today is the weekly rest day — you have no assignment today. To work on a day off, your head of department or the factory manager must give you a task for today or add you to the overtime task.
 Today's brief — start with these
+Today's limit was reached. Try tomorrow
 Today's live minutes are used — going on the usual way
 Today's trips and the state of each
 Told to come back
@@ -8178,6 +8196,7 @@ US reference: Ø5 bore / minimum depth11.5
 US2025 p13:20–24 mm, B3–8, all entries0 at factory setting
 Under oven, fridge and dishwasher
 Under the absence and leave line you find each day by itself: its date, the reason, and what it cost.
+Under the projects, “How far can it be trusted?” shows what it said and when the project really finished.
 Under-head screw length − assumed under-head seat. Pilot datum: panel face; verify material and seating.
 Under-head seat above wood face
 Undo the last change
@@ -8475,6 +8494,7 @@ What is wrong at number
 What is wrong in the picture?
 What is wrong with the delivery?
 What is wrong? (recorded on the product)
+What it said, and when it finished
 What matters to the owner
 What must finish before it?
 What needs a follow-up today?
@@ -8483,6 +8503,7 @@ What needs updating in the system?
 What needs you, orders that may be late, department load and the weekly report
 What needs you, the delay chance of each project, team load, the client file and the weekly report — for the two of you only
 What percentage was supplied?
+What should I do first to cut the delay?
 What should be done? Type or talk — I will write the reply to him.
 What should change here? e.g. make this leg 5 cm longer
 What should change? (required)
@@ -8606,8 +8627,10 @@ Where the factory is
 Where the sample is shows at the top of the request page.
 Where the work is done
 Where the workshop sits
+Which department is the busiest?
 Which part exactly? (e.g. 20/11 only)
 Which piece? (if only one)
+Which project finishes first?
 Which project should I start with today, and why?
 Which projects are late, and who should follow up?
 Which projects is this product on?
@@ -9544,6 +9567,7 @@ h — it is overtime now and goes on to the overtime approval
 h — waiting for the head / factory manager
 h) — approved by itself (once a month, from the permission balance)
 h). Lateness will count as usual.
+h. Projects of the same client are measured on it ✓
 half overlay (two doors on one partition)
 has a transfer picture from accounts — review it on its own first
 has an advance that is not paid yet
@@ -9714,6 +9738,7 @@ matched with the driver's entry ·
 material in the model
 materials not in store
 meals are paid on
+measured on a finished project
 memory — Codex reads it in every conversation and adds important decisions
 messages to the drivers and requesters?
 meta tiny muted cnc-fn
