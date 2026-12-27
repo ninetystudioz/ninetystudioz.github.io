@@ -1406,6 +1406,7 @@ Before you move the vehicle
 Before: the order was whatever list(
 Below is «Service factories — what we owe» with what is left per order.
 Below: the piece number, the percent and the time left, refreshed every 3 seconds.
+Best result, highest cost
 Best: install the Ninety app (it sends with the phone locked). Or here: tap the lock by the address → Permissions → Location → Allow, and turn GPS on.
 Better: the week before
 Bi-fold corner hinge (Blum CLIP top 60°)
@@ -2065,6 +2066,7 @@ Deactivate lift-off guards before hanging; follow actual fitting sequence
 Debt — deducted from the weekly pay
 December overtime review — 5 to 6:30 pm
 Decide here — the task closes by itself afterwards
+Decides from the request
 Decisions in the plan
 Decisions that go into the plan:
 Decisions waiting for you
@@ -2721,6 +2723,7 @@ For each item return: ref (the client's item number), desc (short, max 200 chars
 For each project: move the percent, say when you will finish and what you need. It takes a minute.
 For example: closing in 10 minutes
 For example: the department needs it, or the count is wrong
+For hard problems, slower
 For high-set doors, STB11 guide may be lowered4 mm if needed; this is not a new drilling row
 For internal manufacturing order
 For meetings with more than 5–6 people or guests on weak networks: picture and voice pass through the nearest Cloudflare server. Pay as you go, with a big free allowance.
@@ -2865,6 +2868,7 @@ Going back saves the current one as an older version first.
 Going out with a vehicle?
 Going to the site — check-out must be at the site
 Good, as approved sample
+Good, start with this plan
 Good, we follow it
 Goods at the factory while the trip is still open? Record the arrival.
 Goods posted — receipt confirmed
@@ -2908,6 +2912,7 @@ Hafele India · F-Line42 50C installation ver1.00-01 · publisher Hafele India �
 Hafele reference guide only
 Hafele50C: lower roller row19 mm/pitch32 mm; screw4×13 does not specify pilot diameter. Upper pattern is asymmetric and needs the handed template.
 Half overlay protrudes7.2 mm; not a zero-protrusion inner-drawer solution.
+Half the cost, for clear work
 Hand it over in cash and upload his photo on the task — it clears your custody.
 Hand the supplier cash from your custody
 Hand to the department
@@ -3036,6 +3041,7 @@ How do the goods arrive?
 How does it listen?
 How far are we? (
 How far can it be trusted?
+How hard it thinks
 How is it paid?
 How it was entered
 How long did we wait?
@@ -4393,6 +4399,7 @@ Not saved — press “Save”
 Not saved — try again
 Not saved — try again or call HR
 Not saved. No connection, try again
+Not saved. Try again
 Not saved. Weak connection? Press again
 Not saved. Weak connection? Try again
 Not sent to quality yet
@@ -4806,6 +4813,7 @@ Opens once the fabrication sizes are approved: drawings, cutting list and purcha
 Operate cam from inside before installing shelves; dry assembly and tool-access trial required
 Operations details (the old dashboard)
 Opposed mounting-plate bores intersect in divider: use a validated twin fitting or vertical layout
+Opus reached this month's limit and stopped. Continue with Codex.
 Or open the notification on your phone and press approve.
 Or send the picture to a task below
 Or tap «The request is right» — it goes back to purchasing.
@@ -5389,6 +5397,7 @@ Quantity and paper are needed
 Quantity or store needs confirming
 Questions about the system (where to go, how to do something) are answered from the system and do not reach the management. When you talk about work or a problem, a summary reaches the management each week with your name, so they can help. The full conversation is sent only with your OK; your head and HR never see it, and it is never used to evaluate you. A safety risk is reported to the management right away.
 Queued — it starts by itself when another product finishes
+Quick answers, costs less
 Quicker answers, uses more of the plan
 Quotations made from this survey:
 Quotes — no supplier chosen yet
@@ -5824,6 +5833,7 @@ Say an ask for planning
 Say bars or offcuts, the count and the length. The store takes them from you and hands them to transport.
 Say how much is left so the plan gets right
 Say or type the message
+Say what to change in the plan
 Say what you want and it lands on the board
 Say why in two words
 Say why: choose what you need, or write it below
@@ -6357,6 +6367,7 @@ Straight to the project site
 Straight to the suppliers
 Straight view, same angle
 Stripes: the place is a guess
+Strongest at 3D and long work
 Structural-back proposal requires18–19 mm cam/bolt body, existing backs and no alternate connector
 Structural18–19 mm backs + cams — proposal
 Such as the fixed monthly allowance and the transfer fees (InstaPay and wallets).
@@ -7886,6 +7897,7 @@ This is not your phone — its fingerprint belongs to its owner, so open your pa
 This is only a count. No points or deductions come from it.
 This is the first stage — move the plan start from «Start & delivery»
 This is the last invoice — custody settled
+This is the plan. Start?
 This is the requester's task
 This is the sign-in for the supply-tracking link
 This is the summary the management will get — edit it as you like.
@@ -8465,6 +8477,7 @@ Wait for the picture to finish uploading
 Wait for the red dot, then talk
 Wait for the running turn to finish
 Wait for the workbench to finish first
+Wait for this request to finish
 Wait where you are — we will call you
 Waiting for Said to confirm the cheque data
 Waiting for accounts to decide the payment
@@ -8993,6 +9006,7 @@ Write the transfer number holder
 Write the unit price on the supplier's invoice. Leave the lines that did not change.
 Write the worker's password
 Write the workshop name
+Write to Opus… e.g. make the wheels bigger and draw it
 Write to the workbench…
 Write to the workbench… e.g. make a PDF datasheet
 Write today's percent before you leave
@@ -9027,6 +9041,7 @@ Write your proposal for management…
 Write your proposal, or the part you agree with, first.
 Write your question first.
 Writes the cut list, BOM and manufacturing route on the product and saves the model and picture. Project nesting, shortage requests and department tasks run from them.
+Writes the plan first and does nothing until you press Start
 Writes the specification, materials and dimensions — you approve them
 Writing is off right now
 Writing out what you said…
