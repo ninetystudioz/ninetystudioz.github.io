@@ -452,6 +452,7 @@
 /Type /XObject /Subtype /Image /Width
 0 mm main and folding plates
 0) ? 1 : -1); // right-to-left page: pulling the picture to the right brings the next one
+1 cash payment waits for your yes
 1 — What is the problem?
 1) Service factories move permanently to the accounts officer (Ahmed, role acc); purchasing (Bahaa) is out of them.
 1) The company may adjust prices for any increase in raw-material prices (aluminum, glass) occurring before order confirmation.
@@ -920,6 +921,7 @@ After a transfer to a supplier you get «Transport trip: collect supply» — pl
 After editing tap «Send for approval» — it goes back for approval.
 After handing it, tap «Handed the cash» and photograph the receipt.
 After hanging and locking, close the external leaf in the centre and align E with K before fixing E.
+After it is paid you get a task to add the invoice. It stays open until you add it.
 After the contract you get «Site survey & fabrication sizes».
 After the contract: the technical office measures every opening on site and takes photos.
 After the departments finish — do the final inspection and tick every item.
@@ -2279,6 +2281,7 @@ Each item runs from the start of the order to the delivery date; the dots are it
 Each item shows the order, the factory and the project; issue it with «Move».
 Each month you have one regular day off.
 Each note goes to the factory manager and the chosen heads and into the project chats — everyone gets one notice with all his notes.
+Each one comes off the custody when its receipt is recorded.
 Each opening picks the section for its type
 Each opening — drawing and specs
 Each order gets its own share recorded.
@@ -3113,6 +3116,7 @@ If the window closes before «Save» (back button, another app…), open it agai
 If the work is aluminium, write it in the description and the material becomes ours.
 If the work is fine press «Accept». If not, photograph the defect, mark its place and pick whose work it was — it goes to the head of the department and the stage waits until it is fixed and you re-check it.
 If there is a big difference, write it in the receipt.
+If there is no invoice yet, leave it empty. You add it after the payment.
 If they send an attendance fix later, it goes to the head, the factory manager, then you.
 If this part repeats or has a mirrored twin, apply the same change to them.
 If this worker carries a card (like your personal card) that you send the custody money to, write the bank. His custody requests will say «transfer to …'s card» straight away. Leave it empty to go back to the transfers number.
@@ -3216,6 +3220,7 @@ Invalid soft-opening runner version
 Invalid workshop trial mode
 Invited colleagues get a notice and see it under «Meetings».
 Invoice / receipt photo (optional — the PetroApp bill comes from the app)
+Invoice / receipt picture (if you have it)
 Invoice after the price change
 Invoice and scale photos are on the order page — decide in «Requests».
 Invoice total — on credit with the supplier
@@ -3882,6 +3887,7 @@ No call possible right now —
 No camera sighting on:
 No cameras in the Team yet.
 No cap, mask or sunglasses
+No cash payment is waiting for you.
 No change in the written data.
 No cheque photos yet
 No cheques waiting to clear
@@ -3967,6 +3973,7 @@ No inspector on the system yet — checks go to the planning & quality manager
 No internet — it cannot be played now
 No internet — try again.
 No internet — voice note not sent
+No invoice yet — it comes after the payment
 No issue vouchers for your department on this order.
 No issue vouchers in the last
 No issue vouchers yet
@@ -4063,7 +4070,6 @@ No overtime registered today
 No overtime this week.
 No overtime tonight in
 No page was removed or added — the same pages, better arranged.
-No paid purchases waiting for delivery.
 No papers on this project
 No payer is set in the settings (the advances payer).
 No payment is fully collected yet
@@ -4248,6 +4254,7 @@ Not a panel cut item. Do not use these bounds as profile/glass cutting sizes.
 Not a part or box QR
 Not activated yet? Activate with the code
 Not added — try again
+Not all saved — see what is left and try again
 Not allowed for you
 Not allowed for your account
 Not available for this order
@@ -4424,6 +4431,8 @@ Nothing waiting for your transfer ✓
 Nothing waiting right now
 Nothing waiting to be exported — everything in the workbench is already out
 Nothing waits for your decision
+Nothing waits for your yes
+Nothing waits to be received from a supplier.
 Nothing will reach him now — no phone registered for notifications
 Nothing wins a full day right now
 Nothing with exactly this name — did you mean
@@ -4532,6 +4541,7 @@ On this work order
 On top of every purchase: who has it now, and since when.
 On top of that: zooming in brings the camera's full picture by itself, zooming out (or leaving the phone alone) gives the light one back. ---- */
 On your home page you will find “Work going out to service factories”. Press “Record it”, write the count that left and take a photo.
+On «Purchases», every order placed with a supplier and not here yet is in the tab «To receive», with the count.
 On — a daily push for due / soon items
 On — calls will reach you right away
 Once PetroApp offers its centre list in the integration it will be pulled automatically.
@@ -4705,6 +4715,7 @@ Open the trip, check the photos, and tap «Done» when the goods match.
 Open the work order
 Open the workbench and send it the difference
 Open the workbench right away
+Open them all together (
 Open this file to the departments? Heads and staff will see it on the orders.
 Open unit sheet to review and save
 Open work and its dates
@@ -4849,10 +4860,12 @@ Paid to the supplier —
 Paid — attach the picture
 Paid — collect the items and photograph the invoice
 Paid — no vehicle sent to fetch it
+Paid — the invoice is missing
 Paid — the vehicle has not left yet (
 Paid — waiting for the hand-over
 Paid — waiting for the requester's invoice photo
 Paid, not delivered yet
+Paid, the invoice is missing
 Paint finish (sealer + top coat) on the natural veneer
 Paint/veneer (m², both faces)
 Paint: natural veneer finish + primer and lacquer
@@ -5618,6 +5631,7 @@ Runner pilot penetrates its carrier
 Runner references12.5 /22: transfer with matching fitting
 Runner screw row above unit origin:
 Running and guide components; front-most left for2 / centre for3
+Running costs: the invoice comes after the payment
 Running count (all accepted so far)
 Runs for everyone; look problems go to support by themselves.
 Runs together with step
@@ -6683,6 +6697,7 @@ The cost so far
 The credit changed — open the order again
 The credit covers the whole order — no transfer needed.
 The custody amount must be above zero, up to
+The custody does not cover all of them. Agree to what it covers and transfer the rest.
 The custody goes to the owner (he picks the account) → settle it with the traffic receipts → the task closes only with a photo of the new licence and its expiry date.
 The custody has less than the amount due — its cash is used and you transfer the rest
 The custody is missing
@@ -8509,6 +8524,7 @@ What should change here? e.g. make this leg 5 cm longer
 What should change? (required)
 What should they do
 What stays on your list is only the trips that are really needed.
+What still misses its invoice is on top of the «Running costs» page.
 What stopped the work
 What stops a department's work comes first.
 What stops the work is on top, in red. Press “Hurry it” or “Open”, and “Solved ✓” when it is done.
@@ -8910,6 +8926,7 @@ Yes, the next day
 Yesterday's punches that need a look:
 You agreed to a cash payment
 You agreed — record the transfer
+You agreed, not recorded yet
 You already have an open emergency cash request
 You approve the price as usual; management agrees to the credit itself.
 You approve the price; management agrees to the credit.
@@ -8949,6 +8966,7 @@ You can no longer sign in with this account, and you are signed out now.
 You can now record a cash return on purchases yourself
 You can pay in cash from your custody
 You can quickly toggle the grid in the Precision or Layers menus.
+You can send a request without the invoice picture if there is none yet. Leave the picture empty.
 You can speak to the whole factory from your phone: “Factory microphone” on Home or from the “+” button.
 You can turn it off any time from «Automation rules».
 You can turn it off for yourself only.
@@ -9123,6 +9141,7 @@ after the debt instalment
 after the owner approves
 after your shift ended
 ago. Are you really leaving now? (Tap Cancel if you pressed it by mistake.)
+agreed, he was told
 agricultural bank of egypt
 ah-l notr ah-bot ah-live
 al ahli bank of kuwait
@@ -9273,6 +9292,8 @@ cancelled after the payment to
 cancelled after the payment to the supplier
 cancelled the trip — go back to the factory or call the fleet manager.
 card tight dnk dnk-ok
+cash payments wait for your yes
+cash yes to all
 change it to approve a different time
 changed after payment — call the supplier and record the new price
 changed after this offer:
@@ -9638,6 +9659,7 @@ inset-inline-start:calc(var(--lw) + 6px + (100% - var(--lw) - 6px) *
 installed, waiting for handover ·
 into the catalogue and the factory?
 into the new box instead of losing the stream
+invoice on the expense
 is a day off — follow-up is for the last working day
 is an open request
 is approved — it cannot be deleted
