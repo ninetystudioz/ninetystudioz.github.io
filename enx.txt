@@ -8043,6 +8043,7 @@ Tools, hardware and boards — at the suppliers' website prices
 Top light (to bar axis)
 Top of base units (no worktop)
 Top quality would not open (the connection may be weak) — back to normal
+Top quality would not open (the connection may be weak) — try again in a while
 TopLine L lower guide track
 TopLine L mounting on this exact extrusion
 TopLine L wood runner / lower guide plates
