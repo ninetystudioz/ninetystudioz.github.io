@@ -181,6 +181,7 @@
 , max: false, auto: false, noAuto:
 , noteT: null, lay: null, back: null, uiT: null, uiWas: true, arr: null, hintZ: false
 , ok: false, timer: null, rm:
+, on the client's date
 , press this button in front of him:
 , the camera's full size in
 , the photos are still here
@@ -250,6 +251,7 @@
 . The dates count them as free.
 . The same supplier and value were recorded earlier today — check before you pay.
 . The system spreads it over the profiles.
+. These are its last numbers.
 . This is a minimal patch to the exact supplied library unit and revision, not a replacement template. Omitted properties retain the original. Do not change block, libraryRef, machining, systemDetails, familyDetails, workshop settings, material thickness or other unspecified properties. Preserve the original finishes/hardware unless asked. Finishes only existing ids; null means project inheritance. For special corner/sliding/appliance/sink units keep cols unchanged; new mechanism/structural edits require unhandled review. Show ambiguous changes as questions. Full source unit is read-only context. Library modification is NEVER automatic.
 . Type another time and the overtime is counted from it — the final count. The punch itself stays as it is.
 . Vertical hinge quantity and layout remain proposals pending leaf mass and motion trial.
@@ -779,6 +781,7 @@ A worker account does not register notifications on someone else's phone
 A workspace file — the workbench will use it
 A wrong penalty or deduction
 A wrong request goes back to its department
+A yellow strip stays on top of your screen until you write today's percent. Press “Write” and it opens “Department work”.
 A «to the suppliers» batch is paid from the batch itself
 A3 sheets linked to the current unit. Select a sheet, or open the complete book to print.
 A4 sticker sheet — 24 labels (70×37 mm). The QR opens the part.
@@ -1068,6 +1071,8 @@ An item management can change
 An opening has no price — set its manual rate first
 An update for you
 An «important» or «urgent» task not opened by its assignee within this time is escalated: direct manager / department head → factory manager (the same time between steps). Money tasks and accounts tasks never go to the factory manager: an accounts task goes to the accounts manager, and if it stays unopened for 24 hours it goes to the owner.
+And if it goes first?
+And if it waits for its turn?
 And it is first on your list: «You were called about these».
 And one number everywhere: the card, the call and the end-of-day report read the same pass.
 And where to check out: the factory, or the project site.
@@ -1656,6 +1661,7 @@ Cheques in custody — payout not started
 Cheques sent — waiting to be received
 Cheques split over several orders
 Choose a file or type the token
+Choose a product, overtime or an absence
 Choose a supported soft-close runner /
 Choose at least one advance
 Choose from the actual fitting, not leaf hand. Pilot and screw engagement are not released.
@@ -1741,6 +1747,7 @@ Codex's connection dropped — it continues the same request by itself
 Codex's connection is unstable — retrying (
 Codex's connection is unstable — retrying…
 Collect / deliver / drop the team
+Collect from the service factory the day it is ready
 Collect it from the store and tap «The sample is back with me» on the order.
 Collect the items from the supplier and photograph the invoice — the photo closes the task.
 Collected a payment? Tap «Record a payment»: amount, date, method and the receipt picture. You can edit what you recorded, and the old value stays visible.
@@ -2101,6 +2108,7 @@ Diagonals (corner to corner)
 Diameter, depth, position and entry datum PENDING
 Did not download — try again
 Did not load — no connection, try again
+Did not load. No connection, try again
 Did that solve it?
 Did the call screen show and ring?
 Did we keep the dates?
@@ -2668,6 +2676,7 @@ For a transfer already made. It is booked on the order and the factory account o
 For all departments, not only these two
 For each input string return its translation into the OTHER language: Arabic → natural, professional English; English → natural Arabic as used by Egyptian businesses (clear Modern Standard wording).
 For each item return: ref (the client's item number), desc (short, max 200 chars), qty (number or null), unit, specs (materials / finish / standards, max 300 chars), dims (sizes if written), match:
+For each project: move the percent, say when you will finish and what you need. It takes a minute.
 For example: closing in 10 minutes
 For example: the department needs it, or the count is wrong
 For high-set doors, STB11 guide may be lowered4 mm if needed; this is not a new drilling row
@@ -2873,6 +2882,7 @@ Hang rear doors before front door
 Hanger articles selected; rail, wall substrate, anchors and actual load remain installation inputs
 Hanger bores coordinated; 18×29 back corner opening and lift-off path need assembly coordination
 Hanging requires dressing template /
+Hard. The nearest date is about
 Hardware bore overlaps handle bore; revise positions
 Hardware complete and working (locks / hinges / rollers)
 Has a password? Use it
@@ -3222,11 +3232,14 @@ It comes back with the goods to the store, then to the head.
 It comes back with the goods — tap «The sample is back with me».
 It comes in with your next tap, or from the «New» button at the bottom.
 It comes off your custody after management agrees and you add the receipt.
+It could not work it out. Try other numbers
 It counts from your 4 hours.
+It delays no project worked out.
 It delays nobody after it.
 It did not arrive — try again
 It did not open. Try again
 It extracts the items and matches them to the catalog — no prices. Big files can take a minute or two.
+It goes before every project
 It goes from your own WhatsApp — each supplier gets the sheet with his name and a short message. On the phone WhatsApp opens with the picture ready; press «Send», then the next one.
 It goes into your custody until you hand it in.
 It goes straight to accounts; after you spend, settle with the receipts.
@@ -3287,6 +3300,7 @@ It took too long — try again or ask for less.
 It took too long — try again.
 It understands you better, and remembers a word or name you correct.
 It updates by itself when you leave the app — or tap here
+It uses every project that has numbers. Nothing changes in the system.
 It will be transferred to:
 It will not show again unless it grows
 Item coded + purchase order
@@ -3349,6 +3363,7 @@ LOCAL L / W · W measured from finished FRONT edge
 LOWER GUIDE / STB11–12 / outer long-edge datum
 Last 30 days. The system resends any notice that did not reach after one minute; what is here is what still did not reach after that.
 Last 7 days — each transfer: recorded · picture · linked to the request or the PO · the notification reached the person's phone.
+Last date worked out
 Last done at km
 Last place of each person that day:
 Last test did not ring
@@ -4070,6 +4085,7 @@ No project has a product plan yet.
 No project in this filter
 No project is late or stopped
 No project is losing or under
+No project with a date came a day closer.
 No project with this name
 No projects are visible to you to pick from — ask your head of department (the punch was not saved)
 No punch for a week
@@ -4197,6 +4213,7 @@ Nobody on this request can be called
 Nobody on this task can be called
 Nobody on this work can be called
 Nobody registered for tonight yet
+Nobody said how much is left, so no guessing:
 Nobody with that name
 Nominal geometry permits a trial; sample verification remains required.
 Nominal runner screw-tip gap
@@ -4306,6 +4323,7 @@ Not sent — check the reminder and try again
 Not sent — no connection, try again
 Not sent — try again
 Not sent — try from the dispatch board
+Not sent. No connection, try again
 Not sent. Weak connection? Press send again
 Not set — meetings run device to device (up to 6 cameras)
 Not set — the confirmation cannot go by itself
@@ -4317,6 +4335,7 @@ Not that much there:
 Not waiting for a transfer
 Not what I meant — I want to talk about a problem or idea
 Not with «Done» — open it, mark the offers and decide; the task closes by itself.
+Not worked out yet
 Not yet — needs a paper
 Not yet — press and the request is written in the chat
 Not yet — tap to prepare the request
@@ -4387,6 +4406,7 @@ Nothing waiting right now
 Nothing waiting to be exported — everything in the workbench is already out
 Nothing waits for your decision
 Nothing will reach him now — no phone registered for notifications
+Nothing wins a full day right now
 Nothing with exactly this name — did you mean
 Nothing with this name
 Nothing yet — the first results come after the first night.
@@ -4534,6 +4554,7 @@ One transfer goes to one factory — pick payments of the same factory
 One transfer must go to one person — pick lines for the same employee or the same supplier
 One transfer to the factory
 One way — not back
+One welder away for a week
 Only ONE of the supplied activator variants is fitted
 Only a signed paper counts. Factory or installation completion is not acceptance.
 Only accounts and the owner can use supplier credit
@@ -5071,6 +5092,7 @@ Position and levels as per drawings
 Positions and quantity: elmen proposal; sample and tool access pending.
 Positive gap is NOT a fit approval
 Positive points per bonus step
+Possible, not sure: about
 Posted as an expense and on the supplier account (supplier page → payments on account). The transfer picture is below under «Photos».
 Power / water / drain / AC
 Power / water / drain / AC:
@@ -5805,6 +5827,7 @@ Send the rest and upload its picture from the same card («Upload the next trans
 Send the transfer to the group or the number
 Send the transfer to the supplier on WhatsApp from the PO page
 Send this to the management
+Send to Khaled Khamis
 Send to Mr Mohamed
 Send to manufacturing again
 Send to quality again
@@ -6049,6 +6072,7 @@ So you can ask for an advance even if you have instalments.
 Solid wood-panel door required; no frame or mirror
 SolidWorks: drawings (SLDDRW + PDF + DXF)
 SolidWorks: part / assembly (SLDPRT / SLDASM)
+Solutions appear when the heads write their numbers.
 Solve it and press Resume
 Solved — bring it back
 Some parts are bigger than the stock:
@@ -6539,6 +6563,8 @@ The batch is paid for the rest (
 The batch now waits for your transfer — upload the transfer picture
 The batch was cancelled — nothing left.
 The batches add up to
+The best one wins:
+The best order of work
 The bin is empty
 The board is for the head of transport and the factory manager
 The board now fills the whole screen and opens at a size you can read.
@@ -6654,6 +6680,7 @@ The default — GPT-Live with an Egyptian voice; the heavy work by Astra. «Hold
 The delete request was refused
 The delivery date changed ✓
 The delivery date goes to the management.
+The delivery dates and the order of work are worked out from these numbers.
 The department head confirms first, then you — rejecting cancels the punch.
 The department head confirms that the work is finished
 The department head confirms the receipt.
@@ -6718,7 +6745,11 @@ The face did not match — try again
 The face did not match — try again or use the PIN
 The face terminal checked
 The face terminal checked you out
+The factory computer does not answer now. Try later
+The factory computer has been offline since
+The factory computer is working it out…
 The factory computer that analyses the cameras — owner only
+The factory computer works it out every night at 3. Or press “Work it out now”.
 The factory did not answer and it was not played. Try again
 The factory has cameras that record, and the system recognises your face from your photo.
 The factory has no price
@@ -7009,6 +7040,7 @@ The order is released to the departments after the owner's approval and recordin
 The order leaves «money waiting» and every transfer until you bring it back — find it under «On hold» and on its page. Purchasing is told.
 The order loops — check what must finish first
 The order moved on — not available now
+The order of work alone changes nothing
 The order page has “The road of the work”: what is done and whose turn it is.
 The order page has “The road of the work”: where it is and whose turn it is.
 The order says the material is on
@@ -7054,6 +7086,7 @@ The people on the work order can edit it (not only see it)
 The people on this stage
 The percent is too high
 The percent of every project and department, what it waits for, and how late it will be.
+The percent of your work, every day
 The percentages must add up to 100%
 The person says the problem is still there
 The person you add sees the task and all earlier messages and attachments, and gets notified of new messages.
@@ -7778,6 +7811,7 @@ This page is for the store and management only.
 This page is not available for your account
 This page is not available to you
 This page is not for you
+This page is not open for you
 This page is view-only for you
 This page lists your material requests.
 This paper is already recorded on this stage
@@ -8066,6 +8100,8 @@ Two 606P screws per catch; verify pilot depth on the sample; no 763 mounting geo
 Two connector centres per member; eight per frame. Member-local coordinates are measured from its outside long edge, not the glass opening or short mitre tip. Opposite members mirror only on assembly. Ø and depth remain unspecified: these are centre marks, not drilling operations. Connector9303247 supplies4 corners +8 screws per frame.
 Two continuous lift carriers not found
 Two fingers to move the map
+Two hours of overtime in
+Two hours of overtime in metal
 Two spaces have the same name
 Two units meet in the corner without a filler — doors will clash
 Two Ø5 through bores are a workshop proposal. Transfer alignment with template 65.2950, adjust front, then add final fixing screws; see the proposed final-fixing specification and layout in the special detail sheet.
@@ -8261,6 +8297,7 @@ Volcano Thermal Break TV200 — sliding
 Volcano Thermal Break TV400 — hinged
 WORKSHOP ASSUMPTIONS — LOCAL TRIAL ONLY.
 Wait a few seconds and try again
+Wait a minute and try again
 Wait a second and try again
 Wait for the current answer to finish
 Wait for the files to finish uploading
@@ -8405,6 +8442,7 @@ What exactly is wrong?
 What follows is an assumption on your device only. Nothing was recorded.
 What happened to the difference?
 What holds the date
+What if a new project comes in?
 What is asked (one per line)
 What is blocking the project
 What is cut shows green; the orange dot is where the bit is now.
@@ -8665,6 +8703,7 @@ Work in our factory
 Work injury recorded — waiting for HR
 Work injury waiting for you —
 Work it out before you promise
+Work it out now
 Work mode is off
 Work mode is on
 Work mode on the Android app
@@ -8704,6 +8743,7 @@ Write at least two names
 Write each item's count and photograph the work.
 Write each space of the project (an office, a room, a floor) and put in it the quantity of each product. One product can be split over several spaces.
 Write exactly what you need
+Write how far your work is
 Write its name and go on
 Write or pick the client
 Write the account holder in English — as the bank has it
@@ -8774,6 +8814,7 @@ Write the worker's password
 Write the workshop name
 Write to the workbench…
 Write to the workbench… e.g. make a PDF datasheet
+Write today's percent before you leave
 Write what actually arrived per line — only that enters the store or custody; the rest goes to purchasing to follow up with the supplier.
 Write what bothers you or your idea…
 Write what happened in your own words
@@ -9037,6 +9078,7 @@ after 12 (that day not counted)
 after a drag the picture keeps gliding a little, and ＋ / － / the number / double tap animate instead of jumping. */
 after delivery &amp; before installation
 after hours / no trip
+after the client's date
 after the debt instalment
 after the owner approves
 after your shift ended
@@ -9116,6 +9158,7 @@ batches into one transfer
 been closing the head's task, so the PO stayed
 before manufacturing — you will get a notice
 before the client deadline
+before the client's date
 before the delivery date ✓
 before the end of the shift.
 before you joined — read them
@@ -9258,6 +9301,7 @@ days to the factory manager? Unticked days will not count.
 days trips went to places near each other — one round would have saved about
 days · waiting for the client
 days — past the usual (
+days; collected the day it is ready,
 days? Only these are paid for this week's overtime.
 days? The overtime goes into attendance.
 degree drill point; not a confirmed connector pilot. Screw engagement and wall capacity need a trial.
@@ -9432,6 +9476,7 @@ from the head’s material request
 from the invoice. Check the items and quantities against the invoice photo:
 from the library? Its openings go back to manual pricing.
 from the phone of
+from the product's route
 from the purchase approval to arrival (
 from the recorded trip
 from the same cheque on another order
@@ -9457,6 +9502,7 @@ gap(s) without data (dashed)
 gets the first slot in the plan
 go back to the factory.
 go icon-only, full screen is hidden, gaps shrink */
+goes to a service factory
 goes to the owner to pay.
 google-services.json file (from Firebase)
 google-services.json is not for app.ninety.fabrication
@@ -9623,6 +9669,7 @@ left in the contract
 left on all contracts
 left the next day
 left — someone has to take over
+left, it takes a minute
 left, upload the next transfer picture
 light (to bar axis)
 line(s) as suggested (or as you edited them), skip the rest and lock the month?
@@ -9823,6 +9870,7 @@ order cancelled — the credit is back
 ordered, not here yet
 orders from the same supplier — one stop
 orders wait for the transfer
+orders: usually back after
 out of the plan? The project itself is not affected.
 out of the tender?
 out, not confirmed yet
@@ -9938,6 +9986,7 @@ rounds sent to the drivers ✓
 rounds to the drivers
 rounds to the drivers now?
 running) — pick him for the next project.
+runs of the factory
 salary cheque photos to
 salary cheques? From now on the month's money is in your custody until each person confirms receiving his salary.
 salary has not been handed out yet
@@ -10173,6 +10222,7 @@ with a negative net (deductions and advances bigger than the salary):
 with an unknown plate (check the vehicle plates)
 with attendance notes — send as is?
 with its lines and your note. Once fixed it comes straight back to you.
+with no date worked out
 with no free spot nearby — change the height
 with no movement for 14 days
 with no task anywhere. */
@@ -10185,6 +10235,7 @@ with the week's meals — each person on his own wallet. Whoever leaves before 9
 without an overtime task —
 work stayed ready outside before pick-up (
 workbench… you will get a notice
+worked out by estimate. Every percent a head writes brings them closer to the truth.
 worked out every day
 working hours per department)
 write the sizes on the product
