@@ -2788,6 +2788,7 @@ Gets a fixed amount every week — Thursday at 12:00 with the advance batch
 Getting live ready — first time only…
 Getting the blur ready…
 Getting the drivers' attendance…
+Getting the picture from the analysis computer…
 Getting the pictures taken around his check-in…
 Getting the recording from the factory…
 Getting traffic from Google…
@@ -4206,6 +4207,7 @@ Nobody else yet — send the link or wait for the invited
 Nobody has open work.
 Nobody has seen it yet
 Nobody in front of any camera right now.
+Nobody in the picture now
 Nobody in this department — tick «all departments»
 Nobody in this filter
 Nobody in this period
@@ -6527,6 +6529,7 @@ The amount is more than we owe the supplier (
 The amount is written on the purchase order page.
 The amount leaves your custody now and enters theirs when they press «Received ✓».
 The amount must be up to
+The analysis computer does not answer — go back to «Normal»
 The analysis computer in the factory is not answering. Check that it is on and connected.
 The annual balance opens
 The answer arrives here and as a notice
@@ -6651,6 +6654,7 @@ The computer did not recognise him that day.
 The computer has not recognised anybody yet today.
 The computer is still sorting the pictures. Come back in ten minutes.
 The computer shows a QR code.
+The computer thinks it is:
 The computer watches these cameras too, but did not recognise him there that day.
 The connection dropped — press the mark to go on
 The connection to the server is down — retrying by itself
@@ -7130,6 +7134,7 @@ The picture is saved in the working files (out/gen) and Codex can use it. Uses t
 The picture is sent ✓ — it is being checked and the result will reach you
 The picture is still loading — open the task and attach it there
 The picture says the transfer did not go through
+The picture stopped — trying again
 The picture you shared to
 The pictures are kept on the camera recorder and on the system's server, and they pass through the camera company's service.
 The place (if not the factory)
@@ -7270,6 +7275,7 @@ The request was paid or closed meanwhile — not edited
 The request was sent to the owner ✓
 The request went to
 The request went to your department head
+The request will not be accepted. Lateness counts as usual.
 The rest arrived — update my receipt
 The rest of home
 The rest of the AI
@@ -7300,6 +7306,7 @@ The same library model was updated ✓
 The same name exists:
 The same paper is recorded with other numbers
 The same people are elsewhere that day
+The same permission is already there for that day. To change it, cancel it first.
 The same place more than once in a day
 The same quality, a little slower, uses less
 The same view Midar has on its portal — quantities only, no prices. «Status» shows to Midar and in the PDF.
@@ -8534,6 +8541,7 @@ When off: no usage log, no adaptive screens, no suggestions, no rules and no mor
 When purchasing or accounts record a return to a supplier, you get a notice and a task.
 When purchasing sends a request back, you get it with its lines.
 When someone calls you about a request, purchase or trip,
+When the balance is used up, a request is not accepted until next month.
 When the client approves, apply it to work order
 When the client's materials reach the store you are told, and you find them on the project page in the card “Client materials”.
 When the department head confirms it is finished, you are told to write the value; then the approvals and the transfer.
@@ -8566,6 +8574,7 @@ When you approve, the store is told to let it out. When you refuse, whoever reco
 When you are done at
 When you arrive you may get «Wait where you are» or «Finish and come back» at the top of your home page and the trip page.
 When you arrive, finish the trip steps and take the delivery photo.
+When you ask for a permission you see how much is used and how much is left. It is on «My page» too.
 When you choose a factory that comes to us, the order is set to “at our factory” by itself.
 When you decide to pay, tap «Send for payment» and pick the date.
 When you delete your account:
@@ -8869,6 +8878,7 @@ Yes — horizontal bar M953 at
 Yes — the work comes back to us
 Yes — the work is at our factory
 Yes, check on me
+Yes, it is him
 Yes, it is me
 Yes, it reached the factory
 Yes, send it to the management
@@ -8933,6 +8943,7 @@ You get a notice for information only, no approval needed.
 You get a notification at 9:35 every working day; the details appear here.
 You get one notice with all the rounds that were sent.
 You have 4 hours a month, split or together.
+You have 4 paid permission hours a month. Split them as you like between coming late and leaving early.
 You have a missed punch-out on
 You have a trip running (
 You have a trip running — finish it first
@@ -9011,6 +9022,7 @@ Your payslip is protected
 Your payslip now shows everything
 Your payslip — the breakdown and your attendance
 Your permission balance for this month is used up (
+Your permission balance is written now
 Your phone couldn't get your location — the punch was accepted because you were inside
 Your phone is not registered for the work-hours place yet.
 Your phone location is read only at the moment of the scan, to confirm you are next to the vehicle.
@@ -9148,6 +9160,7 @@ back to the app, mic silent
 back to work? The account is unfrozen and he can sign in again.
 background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/12px 12px
 background:repeating-linear-gradient(45deg,var(--surface-2) 0 4px,var(--line) 4px 8px)
+balance before this one:
 banner good small arv-done
 banner good small p24-sole
 banner info full nfcap-hint
@@ -9831,6 +9844,7 @@ of the last 8 days
 of them at exactly the same spot (most likely a fixed thing, not a person)
 of them recorded by hand
 of them shown above
+of them still waiting
 of which: Bahaa returned
 of which: Bahaa returns
 on hold — tap the right state for each project.
@@ -10463,6 +10477,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 ✓ Your current place is saved (at the supplier)
 ✓ — send it to the supplier
 ✓ — the computer will know him by his look for the rest of the day
+✓ — the computer will know him by his looks today
 ✗ Connection failed — check the keys and the bucket name
 👋 I'm the assistant. Ask me anything about the system — where to go, how to do something, or find a project or supplier — or tell me if something at work is bothering you or you have an idea, and I'll pass it to the management if you want.
 👋 I'm the assistant. If something at work is bothering you or you have an idea, tell me — I'll listen and we'll find a way together.
