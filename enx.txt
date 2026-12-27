@@ -935,6 +935,7 @@ After you buy, come back and fill this form with the invoice.
 After you close someone's day as «Was here (forgot to punch)», they can still send an attendance correction for that day.
 After you it goes to the factory manager.
 After you pay, press “Paid in cash — record” and photograph the receipt; the amount comes off your custody.
+After you press it, the review moves on by itself and nothing else is needed from you.
 Agree to the credit
 Agree with the supplier and ask fleet for a return trip. The value came off the PO — accounts choose credit or refund if it was paid.
 Agree — I pay the difference
@@ -1610,6 +1611,7 @@ Check the accounts transfer —
 Check the amount you entered
 Check the colour and choose
 Check the colour that arrived and choose
+Check the days and press the button at the end of the card: department head → factory manager → HR.
 Check the details. If you received your salary from
 Check the driver's photos at each supplier.
 Check the employee is at the office
@@ -7279,6 +7281,7 @@ The return was refused —
 The return went to the factory manager for approval
 The review deadline passed (Saturday 11 PM) — the week is locked.
 The review found problems to fix before manufacturing
+The review is finished from the button at the end of the days card
 The reviewer cannot answer right now — try again in a while.
 The reviewer is for management and the accounts & HR manager only.
 The reviewer reached today's limit — try tomorrow.
@@ -7538,6 +7541,7 @@ The voiceprint files did not load — back to «Hands-free»
 The waiting trips are fine — nothing better to combine or reorder ✓
 The warehouse is suggested; never more than what is left in the contract.
 The week is open for 24 hours
+The weekly overtime review reaches the end
 The wheel at the pen tip
 The wheel at the tip
 The whole attendance page
@@ -7579,6 +7583,7 @@ The «Dimension» tool writes the length at this scale.
 The «Dimension» tool writes the length at this scale. Hold still at the end of a line and it straightens.
 The «Incoming calls» channel must make a sound and pop on screen
 The «Receive site purchases» task lists the items and counts.
+The “Done” button is gone from the overtime review. It was closing it before it reached the next person.
 The45 /9.5 pattern is stated in the retrieved Julius Blum GmbH product data for79T8500 /06466533, dated09 December2019. The actual PDF has been visually reviewed. Its date is retained: it does not confirm the latest physical revision or pilot diameter/depth. These crosses remain review marks; no pilot operation or manufacturing release is generated.
 Their contract / PO no. (optional)
 Their dates are estimates until counted.
@@ -10227,6 +10232,7 @@ with no free spot nearby — change the height
 with no movement for 14 days
 with no task anywhere. */
 with the advance batch
+with the department head
 with the factory manager
 with the one before
 with the same items and prices in the other company's name — a new number, and its prices can change on their own. The quotations are tied as one tender.
