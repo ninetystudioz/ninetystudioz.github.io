@@ -237,6 +237,7 @@
 . If they stay there, lower the numbers above so the dates are real.
 . If this is another one, press again.
 . In the store — ask for them on the project page, card “Client materials”.
+. It usually takes 5 to 10 minutes; you will get a notice.
 . Keep the cabinets, their layout, sizes, door divisions, handles and finishes exactly as they are; change only what is asked. Photorealistic, no text, no watermark.
 . Leave what you are not sure of blank: blank means unknown, not zero. “And before” marks every earlier stage as done; you can edit before saving.
 . Never mix these regional editions. A55 mm frame of T21.2 is outside the India envelope despite satisfying the face width.
@@ -272,6 +273,7 @@
 .', 'No design link yet — import a design from the system first.'))
 .', 'Sections, drawers and doors are edited in the full designer — then “Update from last file”.') + '
 .', 'Select an elmen unit in the model to edit it here.') + '
+.','For every finding in REVIEW.json add:
 .acmenu + .acdots,html #side.side.nfsm.nfsm-open
 .acts button, .nfap-acts button
 .ahn-x, .ahs, .ahn, body
@@ -288,6 +290,7 @@
 .ngh,html.apple .side .nav .ngrp.fly
 .omf-cats, .nftb-wrap, .omf-tb, .omf-hint, .list
 .omf-tb tbody tr .k0 .badge
+.pds-studio .badge.crit,.pds-studio .badge.warn,.pds-studio .badge.good
 .pocallbar, .p24-sole, .nfpp, .ndc-bar
 .tb-actions, #ah-tasks, .nfch, .nftc, .tkchips
 .topbar h1, .topbar .title, #pageTitle, header h1
@@ -1753,12 +1756,14 @@ Codes confirmed in official catalogue; matching section, complete set and machin
 Codes to activate accounts and change passwords for the employees. Send the code to the employee; they enter it themselves.
 Codex / Claude on the product files
 Codex Business proposal — not approved for manufacture
+Codex checks sizes, drawings, cutting files and materials before anything is cut.
 Codex is preparing the cut list and route…
 Codex is preparing the cut list and route… you will get a notice
 Codex is preparing the machine files in the
 Codex is preparing the proposal…
 Codex is preparing them…
 Codex is reviewing before manufacturing…
+Codex is reviewing now
 Codex is reviewing the kitchen… you will get a notice when done; findings show on the product's pre-manufacturing review card
 Codex is reviewing… you will get a notice when done
 Codex key — shown once
@@ -1777,6 +1782,7 @@ Collected a payment? Tap «Record a payment»: amount, date, method and the rece
 Collected from the client
 Collection approved — go collect
 Colour / code matches the approved sample
+Colour and finish are not chosen yet
 Colour, system and glass
 Colours and materials wanted:
 Colours and swatches from the Al Dawlia 21 website — the real colour may differ slightly from the screen.
@@ -2511,6 +2517,7 @@ Everyone who sees the task can write; once he writes he gets the new messages.
 Everyone who took part
 Everything counted in your net salary has its own line.
 Everything from that day is already here
+Everything is checked and fine.
 Everything is on the board ✓
 Everything is on time.
 Everything is where it was — only the look changed. If something is unclear, tell support.
@@ -3471,6 +3478,7 @@ Length mm (along grain)
 Less than the last count — a running count never goes down. Correct the first one if it was wrong
 Less waste by mixing lengths:
 Let Codex fix them
+Let Codex prepare what is missing
 Let it go, invoice later
 Let the receiver sign with a finger in the box.
 Let the technical office use the workbench on its drafts
@@ -4180,6 +4188,7 @@ No saved parts for this product yet — enter them once and save (counts per one
 No scratches or dust in the face
 No service factory is owed money or has open orders.
 No sheet parts in the nesting
+No shop drawing with the size of every part
 No shop drawings (PDF or images) in the selected items
 No site sizes yet.
 No site surveys yet
@@ -4623,6 +4632,7 @@ One round instead of
 One routed panel with rear rebate — proposed
 One second — reading the picture
 One second, the microphone is opening…
+One size needs confirming
 One stage's remaining time follows the template, not an estimate.
 One transfer for several payments
 One transfer goes to one factory — pick payments of the same factory
@@ -4927,6 +4937,7 @@ Panel blank; verify shaped/profiled operations separately.
 Paper angle — turn with two fingers or Alt + wheel
 Paper in the system
 Paper texture in the line
+Part and material counts are not worked out yet
 Part number, name or U3
 Part of a split request:
 Part of it is in the head’s custody — collect it first.
@@ -5375,6 +5386,7 @@ Quality: problem in supply
 Quantities are current design proposals. Included screws must not be purchased twice. Entries without exact articles remain specification requests.
 Quantities, condition, any difference…
 Quantity and paper are needed
+Quantity or store needs confirming
 Questions about the system (where to go, how to do something) are answered from the system and do not reach the management. When you talk about work or a problem, a summary reaches the management each week with your name, so they can help. The full conversation is sent only with your OK; your head and HR never see it, and it is never used to evaluate you. A safety risk is reported to the management right away.
 Queued — it starts by itself when another product finishes
 Quicker answers, uses more of the plan
@@ -5785,6 +5797,7 @@ Saved — the owner was told
 Saved — type a new one only to change it
 Saved — type a new one to replace it
 Saved — waiting for his confirmation
+Saved ✓ It goes to Codex with the rest
 Saved ✓ It is on top beside the views
 Saved ✓ the department will answer
 Saved ✓ you will be in time
@@ -6777,6 +6790,8 @@ The custody is missing
 The custody is not settled with the traffic receipts yet — you can still do it from this task after closing.
 The custody request is closed
 The cut and the part already done
+The cutting files are not made yet
+The cutting files need a check
 The date is in the future
 The date must be today or earlier
 The date was moved
@@ -6817,6 +6832,7 @@ The door program on the office server is not running — call IT
 The door station did not answer — try again
 The door station refused the command — call IT
 The draft is ready — review it
+The drawing misses joint and hole details
 The driver cannot start the pickup trip before collecting the sample.
 The driver collects the sample from purchasing
 The driver confirmed the products ✓
@@ -7030,6 +7046,7 @@ The map uses the driver's phone
 The material form is not available
 The material is on us: buy it and send it to
 The material is on us: it must be bought and reach
+The material needs confirming
 The material requests you sent: where each one is and who holds it — mark it urgent or call about it
 The materials list is on the product
 The materials request was deleted by the head
@@ -7276,6 +7293,7 @@ The price was already sent
 The price was approved
 The print is numbers kept on this phone only — your voice is not recorded and not sent anywhere.
 The problems one by one — you say the fix, the bot writes the reply and sends it
+The product changed after this check. Check it again.
 The product changed after this review — review again before manufacturing
 The product details and drawings are still a «draft» — visible to the technical office and management until approved
 The product is approved — open a new version first, then ask for the fix
@@ -7331,6 +7349,7 @@ The quality gate is not on yet — steps close as before.
 The quality officer goes to the supplier, checks the material and photographs it before it is loaded.
 The quality officer has not received these materials yet. Continue anyway?
 The quality officer records his remarks on each product with a photo or a video, and the place is marked.
+The quantity is not clear
 The quantity must be a whole number
 The quantity receipt is recorded by the storekeeper
 The quantity stays, because the counts depend on it. If the contract changed, make a new lot or try it first.
@@ -7405,6 +7424,7 @@ The return went to the factory manager for approval
 The review deadline passed (Saturday 11 PM) — the week is locked.
 The review found problems to fix before manufacturing
 The review is finished from the button at the end of the days card
+The review is late
 The reviewer cannot answer right now — try again in a while.
 The reviewer is for management and the accounts & HR manager only.
 The reviewer reached today's limit — try tomorrow.
@@ -7470,6 +7490,7 @@ The side menu is tidier
 The sign-in did not complete
 The signed certificate or delivery note
 The sizes are LOF's usual ones — change them and pick the materials; the parts estimate is below.
+The sizes do not match in the files
 The sketchbook — your drawings and your projects' drawings
 The slip photo is needed
 The solution is applied after the factory manager approves.
@@ -8923,6 +8944,7 @@ Write the colour code — with no code, write «as the sample»
 Write the colour code, then the profiles: from the store or from your department, with the system and the profile.
 Write the count that left
 Write the count you took
+Write the decision first
 Write the fact first
 Write the first comment
 Write the invoice amount
@@ -8994,6 +9016,7 @@ Write what the sample is
 Write what the trip is for
 Write what was solved
 Write what you bought
+Write what you want and Codex follows it
 Write when each item was last done: at how many km, or the date. Without it the alert counts from zero and comes out wrong.
 Write who handed them over
 Write who took them
@@ -10402,10 +10425,12 @@ will be marked done at:
 will not wait for a transfer before delivery.
 will see the reason
 window, filled with the asked time. On «Approve» a changed time is saved on the request (the asked time kept in
+with 2 to 4 short choices. Do not ask about what you can do yourself.')
 with a negative net (deductions and advances bigger than the salary):
 with an unknown plate (check the vehicle plates)
 with attendance notes — send as is?
 with its lines and your note. Once fixed it comes straight back to you.
+with no answer. Ask again.
 with no date worked out
 with no free spot nearby — change the height
 with no movement for 14 days
