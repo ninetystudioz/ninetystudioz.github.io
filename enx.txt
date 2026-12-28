@@ -194,6 +194,7 @@
 , unapproved two days each (total
 , unapproved: 1st one day
 , whatever clock the phone is on
+,html.nfcalm .modal .form .field
 ,z)for(const C of v.rows)ie(C.article,C.qty,C.unit,
 - Datasheets in English with the brand logo
 - Default finish: powder coat RAL 7016
@@ -571,6 +572,7 @@
 : the supply arrived without it
 : which camera in which department (owner) ---- */
 : zone heights exceed the space
+:focus,html.nfcalm .modal .form .field
 ; // Hikvision's own web player (
 ; // iPhone (no full screen / no lock) → rotate the view ourselves
 ; // next sits at the reading end of the picture
@@ -628,6 +630,12 @@ A day not recorded / I came but the punch is wrong
 A day not recorded, overtime not counted, a wrong penalty… tell us here.
 A day with no punch and no request counts as absence.
 A delete request is already waiting
+A delivery does not leave without a note
+A delivery does not leave without a note: press “Ask for the note” and it comes to you.
+A delivery needs a note from the factory manager. Choose the place and press “Ask for the note”; the trip comes to you with the note ready.
+A delivery note is made only from what came in to you.
+A delivery trip now carries a note
+A delivery trip with no note does not start; the request goes to the factory manager by itself.
 A department + days; the dates are worked out
 A department head's own punch comes straight to you.
 A department's work goes outside
@@ -638,6 +646,7 @@ A draft changes no dates and no running work. Each lot stays on the version it s
 A draft is open and this replaces what is in it. Continue?
 A draft with the brand code — finish it in the workbench
 A drawing, a photo of the sizes or a PDF — you can pick several files.
+A driver going to deliver without a note: his request comes to you here.
 A driver is going to a supplier that has another order waiting for your transfer? You are reminded.
 A fact for the assistant to keep
 A fact it keeps while checking — like “someone is travelling until Thursday”.
@@ -666,6 +675,7 @@ A new item already exists — use it or choose «a different item»
 A new item goes to the owner and is not counted until he approves.
 A new machine is approved first
 A new machine waits for your approval
+A new place? Record it while you are there
 A new plan, not accepted yet
 A new product that is not on the list
 A new product — not in the catalogue or the factory until the owner approves it.
@@ -682,9 +692,11 @@ A new version of the system is ready — it updates itself as soon as you finish
 A new version of the system is ready — it updates itself when you leave or reopen the app, or press «Update now»
 A newer punch came after it — nothing cancelled
 A newer request exists for the same company — may be a repeat
+A note for another project
 A note for management (optional)
 A note for the assistant: how to help? (never shown to the person)
 A note for the owner (optional)
+A note for which project?
 A note to the person (optional)
 A notice opens the place it is about
 A notice when someone sends to your custody
@@ -713,6 +725,7 @@ A photo of the finished work is needed
 A photo of the material is needed
 A pin has no note
 A place not on the list
+A place with no location is recorded by the driver when he arrives, and you are told its name.
 A problem in the system?
 A product hangs under a project
 A product that is not listed
@@ -918,6 +931,7 @@ Additional screw required for wide-angle/zero-protrusion hinges.
 Additional support screw for wide-angle main plate
 Additional support screw minimum length 20 mm
 Additional155 plate screw: article/template still pending.
+Address or landmark (optional)
 Adjust height and test both closing/opening directions
 Adjust heights; test drawers and both end stops
 Adjust spring to measured load
@@ -1087,6 +1101,7 @@ An estimate for design — the final materials list comes from the model.
 An injury day is fully paid and not taken from the balance. It counts after HR approves.
 An instant alert with your current position, vehicle and trip goes to the owner, the fleet manager and the managers. Use it for accidents, breakdowns or any danger.
 An item management can change
+An item not on the list
 An opening has no price — set its manual rate first
 An outside-work order needs a project
 An update for you
@@ -1101,6 +1116,7 @@ Another bank (type it in English)
 Another cheque (not recorded)
 Another colour for this line
 Another item (type it)…
+Another item: write its name
 Another line (another item on the same receipt)
 Another paper, I will write it
 Another product is done or waits for you
@@ -1246,6 +1262,7 @@ Ask for the brief
 Ask for the car now
 Ask for the custody and settle it with the invoice from here.
 Ask for the file
+Ask for the note
 Ask for the transfer
 Ask from «My page» at least 24 hours before the day. The leave must be approved before the day starts.
 Ask it about the office and construction too, and about amounts — for you only.
@@ -1256,6 +1273,7 @@ Ask me about any project, PO or person
 Ask me about this product
 Ask me about this project
 Ask me anything about the factory
+Ask the factory manager for the note
 Ask the head to confirm the item
 Ask the “Digital twin”
 Ask to delete the materials request
@@ -1703,11 +1721,16 @@ Choose the key file (.json)
 Choose the key file (.p8) first
 Choose the kind of problem
 Choose the picture or write the number
+Choose the project above
+Choose the project and the item, write the number that is right and photograph it. What has a remark goes back to the department.
 Choose the project first
 Choose the project first. For sharpening or tool repairs choose «The factory's tools»
 Choose the project, then the product, and press “New remark”.
+Choose the vehicle and the driver together, or leave both to transport
 Choose today or a later day
 Choose two different departments
+Choose where to, or write a new place
+Choose where you are going
 Choose white, grey, any listed finish or a new code. Screen colours are approximate; use the supplier sample. Each unit can have its own finish inside the design.
 Choose who fixes it
 Choose who fixes it. When the department fixes it and sends a photo, it comes back to you to close.
@@ -1903,6 +1926,7 @@ Could not download — try from a computer
 Could not export the drawing
 Could not fetch the list right now.
 Could not fetch what it learned right now — try again shortly.
+Could not find your place
 Could not generate the picture
 Could not get the location — allow it
 Could not get the location — turn location on, allow the app and try again
@@ -1911,6 +1935,7 @@ Could not get the place — stations are not sorted by distance
 Could not get traffic
 Could not get your location now — try again in a moment
 Could not get your location — turn on GPS
+Could not get your location — turn on GPS, step outside and press again.
 Could not get your place — turn on GPS
 Could not join — try again
 Could not let him in — try again
@@ -2010,10 +2035,12 @@ Could not write it out — type it
 Could not write the recording — try again or use the keyboard microphone
 Couldn't send the answer — try again
 Couldn't send the file
+Count it and press “They are in”. If there are fewer, write why.
 Count it as a paid day
 Count the products while they are loaded. If they match the list, press OK.
 Count the stage and record it with its paper
 Count them and press “Received”.
+Count them: how many came in?
 Count to hand over
 Count, take a photo, press “Record it” and hand it to transport. Store items leave the stock by themselves.
 Counted — approved by the management
@@ -2102,12 +2129,16 @@ Deleted — you can restore it from the recycle bin
 Deleting is not available — money was sent or something was received
 Deliver the design — pick what goes on the product
 Delivered and hidden from staff. It stays with accounts until the money is closed.
+Delivered to the client
 Delivered — photograph the signed note
 Delivered — the signed note
 Delivered ✓ — send the note to the company
+Deliveries that left without a note
+Delivering to a client: photograph the note and the goods
 Delivery is before the start
 Delivery period to be confirmed upon contract signing. Prices include supply only and exclude installation unless otherwise stated.
 Delivery to a service factory
+Delivery to clients on one page
 Delivery to the client
 Department (when the sheet has none)
 Department requests — where they are
@@ -2468,6 +2499,7 @@ Every capture shows here with its time. Tap “▶ Recording” to watch the vid
 Every code now shows the profile drawing.
 Every day with unapproved overtime for each leaver. Approve, reject or cut the hours; write an attendance note for a wrong day. Press «Done» to recalculate the dues and send them to the management.
 Every deducted day is now on the payslip
+Every delivery has the signed note, photos of the goods, the place and the time.
 Every department updates its percent daily and says when it will finish and what it needs.
 Every department’s tasks by stage, with photos
 Every face a camera captures shows here with its picture and time. Once people are named, the name shows under the picture.
@@ -2650,10 +2682,15 @@ Finish and come back to the factory
 Finish the trip if it happened, or cancel it if it did not.
 Finished minus edging and glue gives substrate; add pre-milling removal for the cutting blank. Dimensions follow inputs; joints and hardware require their own review.
 Finished outside long edges; AL STB11/12 reference
+Finished some work? Call quality
+Finished work comes into the store by count
+Finished work is received with a photo
+Finished — quality comes to receive
 Finished — value of the work
 Finished — write the value
 Finished, confirmed by the head ✓
 Finished, waiting for the quality check
+Finished, waiting for you
 Finished-panel reference. Tool radius / tolerance:
 Finishes (fronts, carcass, back)
 Finishing and quality of the assembled work
@@ -3069,8 +3106,10 @@ Häfele: top thickness 16 or 19 mm
 I already stock this — link it
 I am at the site now — pin it
 I am driving this vehicle
+I am here — record it
 I am sure he left
 I am sure the people in red are here — my confirmation is saved with my name and shows to the owner
+I am there now — record it
 I arrived — log the place
 I brought it with me
 I cannot tell your voice here — listening the usual way for this talk
@@ -3081,6 +3120,7 @@ I could not form a clear answer this time — ask me again in a few clearer word
 I did not catch that — say it again
 I did not catch that. Say it again
 I did not get a code
+I did not go there
 I do not know yet
 I got the sample from purchasing
 I got the sample from the head
@@ -3124,6 +3164,7 @@ If a head asks for another date, it shows in “Dates” with who gets delayed a
 If a materials request has a sample, collect it and tap «I got the sample».
 If a night was funded for fewer people than its list, meals go to the people still on the list first, then to the removed ones.
 If a picture does not show yet, tap any tile once with the location on and the rest will appear.
+If a place has no location, press «Arrived» when you get there and it is recorded by itself.
 If a string is only a brand/model name that should stay as is, return it unchanged.
 If a trip is still open for that order you get a task and a note on the trip.
 If a window is hard or unclear, tell the office — this is collected to simplify it.
@@ -3132,6 +3173,7 @@ If another supplier has it, you are told which one.
 If anything has to go back to the supplier (defect, wrong item, extra) make a «Return to supplier».
 If anything in the system gets in your way — a button that does nothing, a wrong number, a page you don't get — send it from here and it reaches the management right away. Here is how, in half a minute.
 If approved: sign-in is closed and your personal data is deleted two months later.
+If he forgot, open the trip and choose where he stopped yourself.
 If it goes in, this happens
 If it holds less than the amount due, its cash is used and you see the rest.
 If it is a different item (another size / thickness / colour) write it in «Size / spec».
@@ -3144,6 +3186,7 @@ If one of them is not him, press it to leave it out.
 If passed: close the stage now
 If someone in your department did not come and has no leave or request, HR may open a chat about it — you get a notification and an «attendance follow-up» task.
 If something goes back to the client, press “Return to the client” in the same place.
+If something has a remark it comes back to you with the reason.
 If something is left, quality sends it back there with a comment and a photo.
 If something is wrong with your attendance, overtime, a penalty or your pay, tell us here — every step is reviewed and you get the answer.
 If the answer is not in the system (a material price, a supplier) it searches the web and names the source.
@@ -3197,6 +3240,7 @@ If you tap something, it answers at once as before.
 If you transfer now he brings it in the same trip — if not, the driver goes with what is ready.
 If you transfer now he brings it in the same trip. If not, he goes with what is ready.
 If you worked past midnight choose «Next day» and write the check-out time.
+If your face is not registered, a window lets you take 3 shots, once only.
 If your fingerprint, face or place is not confirmed, the punch is saved at its time with a «to confirm» mark.
 If «Your location during work hours» isn't being sent, a card shows at the top of Home.
 Implemented gap table is bounded to20–24 mm; other thicknesses require separate review.
@@ -3226,6 +3270,8 @@ In the menu you will find “Tonight’s overtime”. Tick who is staying, choos
 In the permission request tick «Emergency permission».
 In the side menu «CNC machine»: the cutting queue and the machine right now.
 In the side menu «Face review»: camera pictures of your days.
+In the store now
+In the store ✓ — the factory manager knows
 In the store ✓ — the heads were told
 In the system, not counted here yet
 In the transfer card pick «Ahmed Abdel Zaher's custody».
@@ -3237,6 +3283,7 @@ In «Materials request» tick the sample box and write what it is.
 In «Measures» try overtime, extra people or outside work; the dates recalculate at once.
 In «New sale» pick an old buyer and the name and phone fill themselves.
 In «Planning board» there is now «All projects on one board»: every open project together, as a Gantt, a table or a canvas.
+In “Delivery to clients”: choose the project and the item, write the number that is right and photograph it.
 In “External work” open “Your service suppliers”: the phone, the place and the last order of each one.
 In “New service factory” choose “It comes and works at our factory”; no location is asked for.
 In “Quality remarks”, under every remark: “Talk about this remark”. Quality, the head of the department, the manager, planning and management all see it.
@@ -3428,6 +3475,7 @@ Keep the exact layout, cabinet sizes, door divisions, handles and finishes. Do n
 Keep the key in an environment variable (NINETY_CNC_KEY), never in a file or a commit.
 Kept as a credit with the supplier
 Kept for the company and shown on every transfer after this.
+Kept on the phone ✓ it goes when the network is back
 Kept on this device — it will be sent when the network is back
 Kept on this device — it will go when the network is back
 Kerf is nesting spacing, never an extra deduction from the part.
@@ -3570,6 +3618,7 @@ Live at top quality · about 40 MB a minute of the factory SIM — switch back t
 Live closed the page last time, so this once the cameras open the backup (slower) way. Next time it is back to normal.
 Live is coming — the first picture takes up to 20 seconds (
 Live paused after 10 minutes without a touch — tap to continue
+Live picture of delivery
 Live stopped — tap the camera again
 Live through the Hikvision cloud — owner only
 Live would not start
@@ -3689,6 +3738,8 @@ Make the cut list and nesting with the ninety-cutlist skill (out/CUT.json + DXFs
 Make the key on GitHub
 Make the machine files (DXF + PNG per sheet) for the whole project per the ninety-cutlist skill §4b, under out/final/cut/project/
 Make the machine files with the ninety-gcode skill: profile
+Make the note and send it to transport
+Make the note — the driver goes
 Make the revised offer
 Make these elmen defaults
 Make this draft the production plan of
@@ -3735,6 +3786,7 @@ Material shortage from the project nesting
 Material specified from the supplier's catalogue
 Materials and the work order are ready
 Materials for the project
+Materials or tools for the site
 Materials or work from place to place
 Materials that run out before the supply arrives:
 Materials with no price anywhere:
@@ -3832,6 +3884,7 @@ Moved, but one advance needs a check — open «advance batches» before any tra
 Movement outside working hours / days off / holidays without a trip
 Moves to the main library with the same identity and author credit. Only the owner can edit or delete it after approval. Existing project copies stay unchanged. This is library approval, not manufacturing approval.
 Moving between pages is lighter on simple phones.
+Moving materials, tools or workers needs no note.
 Moving outside working hours
 Moving the copy into your version…
 Moving the next departments, the order ends
@@ -3903,6 +3956,8 @@ New page: Face review
 New page: project collections
 New page: “Quality remarks”
 New picture (leave empty to keep the old one)
+New place — record the location
+New places are recorded by the driver
 New places from the drivers
 New price offer from the supplier
 New product — all the data
@@ -4098,6 +4153,7 @@ No movement on this supplier account yet
 No movement recorded on this day
 No movement recorded on this day. Movement is recorded once the analysis computer is running on the cameras.
 No names in the department
+No need to record it
 No network to check right now — nothing is waiting to be sent
 No new items to add
 No new suggestions now — the system brings them out when the number is clear (never from a single case).
@@ -4364,6 +4420,7 @@ Not counted before it:
 Not counted — no check-out
 Not counted — no task for this day
 Not decided — ask the client
+Not delivering work to a client? Say what for:
 Not done — try again
 Not due yet — each shows under «Advances» the day before it is due.
 Not enabled (no key on the server)
@@ -4401,6 +4458,7 @@ Not on any overtime night
 Not on credit — I will transfer
 Not on credit — back to a transfer before delivery
 Not on the cameras
+Not open to your account
 Not opened — the PC did not answer
 Not paid out to the people yet
 Not paired — try again
@@ -4413,6 +4471,7 @@ Not punched in yet
 Not ready to manufacture
 Not recorded as paid yet.
 Not recorded — try again
+Not recorded — try again.
 Not recording — choose the screen and allow it
 Not released for production yet
 Not removed. No connection, try again
@@ -4421,6 +4480,7 @@ Not saved for the factory yet
 Not saved on the system — check the internet and try again
 Not saved — check the connection and try again
 Not saved — no connection, try again
+Not saved — no network, try again.
 Not saved — press Save again
 Not saved — press “Save”
 Not saved — try again
@@ -4466,10 +4526,12 @@ Note for the developer:
 Note for the operator
 Note for the store and purchasing (optional)
 Note on an urgent site purchase receipt
+Note on the paper
 Note on this change (optional)
 Note with photos / voice — open the chat
 Noted — it goes into the skills review
 Notes are for you only — the assistant adapts to them; the person never sees them and they are never used for evaluation. Conversations are not shown here; what a person agrees to send reaches you in Support.
+Notes not delivered yet
 Notes: pipes, tiles, dropped ceiling, narrow access for the van…
 Nothing approved in the last 30 days.
 Nothing booked — counts are missing
@@ -4478,10 +4540,12 @@ Nothing changes in attendance or dues until you press «Done». Attendance notes
 Nothing for this day
 Nothing found in what your account can open.
 Nothing here you can see.
+Nothing in the store for this project. Quality receives and the store counts in first.
 Nothing in this department
 Nothing in this filter.
 Nothing in this section yet.
 Nothing is blocking this project now ✓
+Nothing is coming from quality now
 Nothing is due now
 Nothing is due on this order
 Nothing is ready to enter now
@@ -4505,6 +4569,7 @@ Nothing on the way
 Nothing open from the management right now.
 Nothing open yet — open any product in the workbench and it becomes a tab here.
 Nothing open. Tap “Say it” and say what you want, on which project and by when.
+Nothing ready in the store
 Nothing received is left to return
 Nothing received on this request
 Nothing recorded as gone yet.
@@ -4787,6 +4852,7 @@ Open the page and approve, then reload
 Open the pay batch
 Open the project and you will find «Contacts»: the name, the role and the number.
 Open the project on the desk (
+Open the project, press “Work is finished — call quality” and write the number.
 Open the purchase order
 Open the purchase order and press «I received the cash» — the task closes by itself
 Open the purchase order, press “The supplier agreed to credit” and choose how many days after the receipt it is paid. It is for this order only.
@@ -4813,6 +4879,7 @@ Open them all together (
 Open this file to the departments? Heads and staff will see it on the orders.
 Open unit sheet to review and save
 Open work and its dates
+Open your account on his phone and press «Check in»; the punch is by your own face.
 Open your payslip with your PIN
 Open your payslip with your face
 Open your payslip with your password
@@ -4824,6 +4891,7 @@ Open «Requests» and approve or reject. With no answer in a day they go up to t
 Open «Set the vehicles' maintenance» in the fleet page.
 Open «Tools & equipment» — you will find your department's machines.
 Open — waiting for the goods
+Open “Delivery to clients” and press “Make a delivery note”. The number cannot pass what is in the store or what is left for the client.
 Open “Quality remarks” and press “Talk about this remark” under any remark: text, photos, video and voice.
 OpenAI did not confirm the key — try again.
 OpenAI key (starts with sk-)
@@ -5046,6 +5114,7 @@ PetroApp: no custody — the bill comes from PetroApp once the production link i
 PetroApp: the bill will be pulled from PetroApp once the production link is on (still on Staging).
 PetroApp: the quantity and amount come from the bill by themselves — nothing to type.
 Phase pace 45% · no movement 20% · waiting for the client 20% · Project Owner load 15%
+Phone broken? Punch from a colleague's phone
 Phone entered / left the factory
 Phone fingerprint / Face ID
 Phone not registered for location
@@ -5072,6 +5141,7 @@ Photo of the signed note
 Photo of the supplier's agreement
 Photo of the supplier's offer
 Photo of the transfer
+Photo of the work
 Photo of the work + condition + a short report — then the department head confirms
 Photo of the work leaving
 Photograph / upload the cheque
@@ -5083,10 +5153,16 @@ Photograph the invoice first
 Photograph the invoice or receipt
 Photograph the new licence
 Photograph the note after the receiver signs it — or let him sign here on the phone. The confirmation goes to the client on WhatsApp by itself.
+Photograph the note once it is signed
 Photograph the quote or the item
+Photograph the signed note
+Photograph the signed note and the goods first
 Photograph the signed note first
 Photograph the signed note or let the receiver sign
+Photograph the signed note, then the goods. The place and time are written by themselves.
 Photograph the traffic receipt (one per amount).
+Photograph the work first
+Photograph what was delivered
 Photorealistic interior photograph of this
 Photos (optional — up to 4)
 Photos and video from quality
@@ -5414,6 +5490,7 @@ QR for all machines
 Quality changed the remark
 Quality check at the supplier
 Quality check — receipt from a service factory
+Quality checks and photographs it; what is right goes to the store.
 Quality compares before and after and closes it. The remarks also show on the project page.
 Quality defects on my work
 Quality gate (a stage cannot close without a check):
@@ -5509,10 +5586,12 @@ Received in the store — last 30 days
 Received into the store
 Received outside the app
 Received — into the store
+Received — send to the store
 Received — waiting for owner approval
 Received — waiting for the technical receipt
 Received ✓ — the amount is in your custody
 Received, add to the store
+Received, waiting for the store
 Recessed (in the front)
 Recheck mass after front dimensions, material or handle change
 Reconfirmed in Hettich December catalogue, printed p.14 / PDF p.16
@@ -5528,6 +5607,7 @@ Record the check (photo + accepted and rejected)
 Record the count first
 Record the first count
 Record the owner's transfer
+Record the place first
 Record the price after the edit
 Record the quality receipt
 Record the refund when it arrives
@@ -5537,6 +5617,7 @@ Record the spend with the receipt
 Record the supplier payment on the PO
 Record the tax details
 Record the transfer anyway?
+Record these places first
 Record what goes back, the storekeeper confirms it left, then you take the cash.
 Record what went back and the amount; it goes into your custody.
 Record with the screenshot
@@ -5557,6 +5638,7 @@ Recorded ✓ — sent to the head with the problem
 Recorded ✓ — taken off your custody
 Recorded ✓ — the cash is in your custody
 Recorded ✓ — waiting for the head
+Recorded ✓ — with the store now
 Recorded, but the stock did not change — tell support
 Recording cancelled — the screen changed
 Recording is not supported here — use the keyboard microphone
@@ -5592,6 +5674,7 @@ Register overtime any time · the meal is for whoever stays until
 Register the machine and its responsible person
 Register the supplier's transfer number first
 Register your face first
+Register your face now from «My portal» so you are never held up.
 Registered as full overtime with the meal — paid on
 Registered as full overtime with the meal — the addition went to the owner (
 Reject the errand punch? If it was his check-in it is removed from the day.
@@ -5914,6 +5997,7 @@ Search by name or role…
 Search by name or work order…
 Search by name, code or brand…
 Search by name, code or supplier
+Search by place or supplier
 Search by product name or code
 Search by project code or client…
 Search by task name…
@@ -5930,6 +6014,7 @@ Section through the model
 Section widths do not close inside the carcass
 Sections add up to
 See manufacturer drawing: runner A versus B
+See what is ready in the store, what is on the road and what was delivered.
 Seen in the studio by you and
 Seen on TR-26-341 / RFQ-26-062 (carpentry head Osama Hassan, 2 Nov 10:09).
 Sees it by job
@@ -6033,6 +6118,7 @@ Sent to the company
 Sent to the factory manager
 Sent to the factory manager for approval
 Sent to the factory manager ✓
+Sent to the factory manager ✓ the trip comes to you with the note
 Sent to the factory manager, then the owner
 Sent to the fleet manager
 Sent to the head of department
@@ -6262,10 +6348,12 @@ Something at work is bothering me
 Something bothering you at work, or an idea? The assistant listens.
 Something else? Write it (optional)
 Something failing on several people's screens:
+Something here did not pass quality and the store
 Something is missing / wrong
 Something is still missing — see the steps
 Something jumps on the page
 Something new and serious? You get an alert with the message ready, and you press «Send». What you sent or postponed stops coming back in the brain or the morning message.
+Something not in the store yet (marked on the note)
 Something urgent? Once a month each: an emergency leave, a same-day sick leave in the morning, and an emergency permission. All three are approved by themselves.
 Something went back for cash?
 Something went wrong in the calculation
@@ -6500,6 +6588,7 @@ Take out the return for the supplier
 Take photos of the receipts
 Take the install team to the site
 Take the photo first
+Take the printed copy, have the client sign it, and press “Delivered” on the trip.
 Take the proof photo
 Taken from the credit
 Taken from the supplier credit
@@ -6626,6 +6715,7 @@ That custody is not yours
 That day has passed
 That day is not a working day
 That does not look like a GitHub key — copy it again in full
+That is more than the project needs (
 That is not a Google Drive folder link
 That is not a key file
 That is not a vehicle code — point the camera at the code inside the vehicle
@@ -6633,6 +6723,8 @@ That is the same company — choose another one
 That is very large — sure it is in cm (not mm)?
 That is why calls get missed. Choose «unrestricted» for the battery — one tap, then come back here.
 That need is not on the day's list, or is already on a round
+That picture is old. Take one now with the camera
+That point is outside Egypt — try again.
 That request is not waiting for you now
 That request was taken already
 That trip is no longer available
@@ -6860,6 +6952,9 @@ The delete request was refused
 The delivery date changed ✓
 The delivery date goes to the management.
 The delivery dates and the order of work are worked out from these numbers.
+The delivery is kept on the phone and goes when the network is back
+The delivery note, from what is in the store
+The delivery that was waiting went out ✓
 The department before us
 The department head confirms first, then you — rejecting cancels the punch.
 The department head confirms that the work is finished
@@ -6896,10 +6991,13 @@ The driver going to the supplier collects the sample from purchasing before star
 The driver has a trip that day
 The driver has another task:
 The driver has not confirmed the products yet
+The driver has not recorded the location yet.
 The driver has not seen it yet
 The driver has the goods
 The driver is buying urgent site items (
 The driver is not there
+The driver must record the location when he arrives; after that the place stays with us.
+The driver records the location when he arrives.
 The driver saw it
 The driver sees it in place of «back to the factory» and starts it from where he is.
 The driver sees your word and taps «Got it», and you see that he did.
@@ -6948,6 +7046,8 @@ The factory manager approves first, then the storekeeper confirms the goods left
 The factory manager approves the price.
 The factory manager approves, then the store lets it out. The supplier takes nothing before that.
 The factory manager finished — review and press «Apply».
+The factory manager makes the note
+The factory manager makes the note, and you take a printed copy for the client to sign.
 The factory manager picks the offer
 The factory manager rejected new item request
 The factory manager rejected this overtime
@@ -6977,6 +7077,7 @@ The files were exported or removed from the workbench
 The files were shared to the project
 The finish is before the start
 The first box — linked to the work order
+The first delivery made this way appears here with its photos and place
 The first order you make with one of them puts it on your list.
 The first part stays in this request; the rest becomes a second request waiting for the transfer.
 The first report is written on Sunday morning.
@@ -7324,8 +7425,11 @@ The picture you shared to
 The pictures are kept on the camera recorder and on the system's server, and they pass through the camera company's service.
 The place (if not the factory)
 The place is marked on the photo. Confirm whose work it was within 24 hours.
+The place is not on the list? Write it
+The place is then on the «Places» page and in every request.
 The place of the work cannot be changed now
 The place of the work cannot be changed now — the order is received or waiting for the receipt
+The place, the time, the date and your name are written on the pictures by themselves.
 The plan changed since it was approved. The heads follow the old one.
 The plan changed ✓ the delivery date went to the management
 The plan counts a department once all its people are checked.
@@ -7379,6 +7483,7 @@ The project is on hold
 The project is open for overtime
 The project is ready or supply started
 The project page shows it too: “Where are we?” and “What is missing?”.
+The project page shows what was delivered from it.
 The project still waits for the management's go-ahead
 The project team can edit
 The project team can edit it (not only see it)
@@ -7466,6 +7571,7 @@ The request was not sent. We will update the system in a few seconds and open th
 The request was paid or closed meanwhile — not edited
 The request was sent to the owner ✓
 The request went to
+The request went to the factory manager. When the note is made you get a notice; take the printed copy and go.
 The request went to your department head
 The request will not be accepted. Lateness counts as usual.
 The rest arrived — update my receipt
@@ -7698,8 +7804,12 @@ The transfer picture was downloaded — drag it into the supplier's chat
 The transfer request to
 The transfer waits for the invoice photo. Open the task and press “Add the invoice photo”.
 The trial stops by itself after 30 days; then you see whether the number improved.
+The trip does not close before the place is recorded.
+The trip ended with no photo
 The trip goes to the driver once the balance transfer is recorded.
 The trip is not in your name
+The trip is over and the place is not recorded yet. Choose where you stopped.
+The trip is over, the place is not recorded — needed before the next trip
 The trip opens for the driver right away and he gets a notice.
 The trip opens in your name right away; the fleet manager and the factory manager get a notice.
 The trip stayed open with no return recorded, so the system closed it
@@ -7990,6 +8100,7 @@ This number is not registered — contact HR
 This number was assumed because the file left it open. Saving confirms it.
 This one came out different from the ones before — read it again somewhere quieter, in your normal voice.
 This one needs a look — finish it in the window
+This one was cancelled or finished. Refresh the page
 This order becomes “work done at our factory”: no store receipt and no trip. The department head confirms the work is finished with a photo, and that closes the order.
 This order can't take a payment request now
 This order goes back to “work that comes back to us”: the storekeeper receives it and writes what came in, and the department head confirms.
@@ -8028,6 +8139,7 @@ This page is for the store and management only.
 This page is not available for your account
 This page is not available to you
 This page is not for you
+This page is not for your account
 This page is not open for you
 This page is view-only for you
 This page lists your material requests.
@@ -8051,6 +8163,8 @@ This phone stops Ninety in the background
 This photo is a supplier's invoice / receipt from Egypt (Arabic, maybe handwritten). Read EVERY bought line.
 This photo is reviewed: it must show
 This picture is not supported — try a screenshot of the transfer
+This place has no location yet. You record it when you arrive — the trip does not close without it.
+This place has no location yet; it is needed before you go on.
 This plan is old. Press “Work it out now” first
 This problem is not yours.
 This problem was not found.
@@ -8132,6 +8246,7 @@ This trip is already closed
 This trip is over
 This trip is over.
 This trip is too old — talk to the fleet manager
+This trip needs a delivery note. The request went to the factory manager
 This trip was already confirmed by another driver
 This trip was made by itself after the supplier was paid
 This unit’s finishes are now the design default
@@ -8311,6 +8426,7 @@ Turn off «Manage automatically» and turn on all three: auto-launch · secondar
 Turn on Face ID for punching in Ninety
 Turn on Face ID or a passcode in the iPhone settings first
 Turn on GPS (location) and allow the app to use it, step into an open spot, wait a moment and try again.
+Turn on GPS and step outside
 Turn on notifications on this device
 Turn the camera on first
 Turn the client's request (Egyptian Arabic or English) and/or the attached photo/sketch into a layout that uses ONLY these parametric blocks:
@@ -8343,6 +8459,7 @@ Type the colour like #1c1c1e
 Type the company name
 Type the count received of each line. When the head confirms, each line becomes a store item (external work), issued to installations with «Issue».
 Type the customer’s name or mobile
+Type the first letters of the place
 Type the hours — like 2 or 1.5
 Type the item name (line
 Type the item name (machine repair…)
@@ -8531,6 +8648,7 @@ Wait for the workbench to finish first
 Wait for this request to finish
 Wait where you are — we will call you
 Waiting for Said to confirm the cheque data
+Waiting for a note to leave
 Waiting for accounts to decide the payment
 Waiting for approval (outside the shift)
 Waiting for management to upload and send the cheque photos
@@ -8589,6 +8707,7 @@ Waiting for your transfer
 Waiting for your transfer:
 Waiting to be fetched — one trip per area
 Waiting to be prepared
+Waiting to come into the store
 Waiting trips with no known place yet:
 Waits for the factory manager
 Waits for the head of transport on the board
@@ -8617,6 +8736,7 @@ Was this trip made?
 Watched automatically: automatic jobs that fail · any error showing on 3+ people's screens · the cameras' link · the Android update · support tickets waiting for a reply. If a line shows here, send a picture of it to support.
 Watching the video and writing the summary…
 Water and power points
+We already have — do you mean:
 We also owe (not marked on credit)
 We are putting the app on Google Play and need to test it with you first. Type the Google (Gmail) address on your phone and you will get a link to install it.
 We are working on it
@@ -8635,6 +8755,7 @@ We, the undersigned, confirm receipt of the items and quantities listed above.
 We, the undersigned, confirm receiving the items above in good condition.
 Weak connection — trying again every half minute
 Weak connection. Trying again…
+Weak signal — step outside and press again.
 Weekly digest of repeated trips
 Weekly pay & punching (owner and HR manager only)
 Weekly planning & quality report
@@ -8685,6 +8806,7 @@ What is next — current status
 What is stuck, most important first
 What is the problem?
 What is the product?
+What is the remark?
 What is the strongest evidence for him and against him?
 What is the trip for?
 What is this collection?
@@ -8702,6 +8824,7 @@ What needs updating in the system?
 What needs you, orders that may be late, department load and the weekly report
 What needs you, the delay chance of each project, team load, the client file and the weekly report — for the two of you only
 What percentage was supplied?
+What quality received appears in “Delivery to clients”.
 What should I do first to cut the delay?
 What should be done? Type or talk — I will write the reply to him.
 What should change here? e.g. make this leg 5 cm longer
@@ -8731,11 +8854,13 @@ What was paid from the wallet, split by kind
 What was sent to Codex
 What was solved? (required)
 What was wrong? (optional — helps improve it)
+What will be delivered?
 What will we make?
 What you approved runs by itself on the server every 15 minutes, even when nobody has the system open
 What you decided and its effect
 What you leave empty counts from today.
 What you left for the end is still here when you come back.
+What you received goes straight to the store.
 What you tick on “
 WhatsApp could not send the code right now — ask HR
 WhatsApp number for the confirmation
@@ -8755,6 +8880,7 @@ When goods are marked arrived
 When he approves you get a notice: hand the goods over and press “Confirm it left”.
 When it comes back: write the count and check the colour. It enters the store with its name and colour.
 When it is back and confirmed, press “Handed over” and it leaves the stock by itself.
+When it is delivered you get the company, the number, the place and the time, with photos.
 When it is finished: press “Finished — write the value”. Credit goes on the account; the rest goes to the approvals and the transfer.
 When it is marked as arrived
 When it reaches you tap «Received» — then it enters your custody.
@@ -8767,6 +8893,7 @@ When the balance is used up, a request is not accepted until next month.
 When the client approves, apply it to work order
 When the client's materials reach the store you are told, and you find them on the project page in the card “Client materials”.
 When the department head confirms it is finished, you are told to write the value; then the approvals and the transfer.
+When the factory manager makes the note, you choose the vehicle and the driver.
 When the factory manager stays, you get «Approve the factory manager's overtime».
 When the goods arrive (even if the supplier brought them) press «Supply arrived».
 When the goods arrive with a sample, take it and tap «It came back».
@@ -8794,9 +8921,12 @@ When will it finish?
 When you add the supplier, in “How do the goods arrive?” choose “The supplier brings them to the factory”; no location is asked for.
 When you approve, the store is told to let it out. When you refuse, whoever recorded it gets your reason.
 When you are done at
+When you arrive press the button while you are there. The trip does not close without it.
 When you arrive you may get «Wait where you are» or «Finish and come back» at the top of your home page and the trip page.
 When you arrive, finish the trip steps and take the delivery photo.
+When you arrive, record the location while you are there
 When you ask for a permission you see how much is used and how much is left. It is on «My page» too.
+When you ask for a vehicle, choose «New place» and write its name and a landmark.
 When you choose a factory that comes to us, the order is set to “at our factory” by itself.
 When you decide to pay, tap «Send for payment» and pick the date.
 When you delete your account:
@@ -8819,6 +8949,7 @@ Where are my tasks?
 Where does it work?
 Where does this come from?
 Where each person's phone last was today — in the factory, at a site, or outside.
+Where have you arrived?
 Where is it done?
 Where is the work done?
 Where is this date from?
@@ -8835,6 +8966,7 @@ Which drawing or approval?
 Which part exactly? (e.g. 20/11 only)
 Which piece? (if only one)
 Which project finishes first?
+Which project is it?
 Which project is this order for?
 Which project should I start with today, and why?
 Which project worries you most?
@@ -8908,12 +9040,14 @@ With HR (final approval)
 With a Friday task, every hour from in to out counts.
 With a finger in the box.
 With a meal — after the factory manager approves
+With a remark (goes back)
 With am / pm the hour goes from 1 to 12
 With people talking nearby: «Hold to talk» hears only you.
 With purchasing — collecting offers
 With purchasing — getting quotes
 With the accounts manager
 With the department head
+With the driver, not left yet
 With the factory manager
 With the head / factory manager
 With the head of transport
@@ -8946,6 +9080,7 @@ Work handed over with a problem
 Work in our factory
 Work injury recorded — waiting for HR
 Work injury waiting for you —
+Work is finished — call quality
 Work it out before you promise
 Work it out now
 Work mode is off
@@ -8960,6 +9095,7 @@ Work that is ready outside and not collected shows too.
 Work the store handed to you
 Worked on a day off
 Worked out now with the same rules — the number in the note is from the morning.
+Workers or an installation team
 Working files inside the workbench (
 Working hours from (optional)
 Working out the numbers from the system…
@@ -9008,6 +9144,7 @@ Write the check-out time
 Write the cheque no., bank and due date
 Write the colour code — with no code, write «as the sample»
 Write the colour code, then the profiles: from the store or from your department, with the system and the profile.
+Write the company name
 Write the count that left
 Write the count you took
 Write the decision first
@@ -9026,11 +9163,14 @@ Write the minutes at each stop so the times come out right
 Write the name and the mobile
 Write the name in English letters — exactly as the bank has it
 Write the name of the job
+Write the name of the place
 Write the new amount — was → now is kept and the management is told.
 Write the new size in «Size / spec» — or use an existing size.
 Write the note for this number
 Write the note or add a photo / voice
+Write the number of at least one item
 Write the phone or username
+Write the place — e.g. the lamp shop in Obour
 Write the price of each line
 Write the problem first
 Write the problem you ran into in the system — what happened and on which page. You can add a picture, a voice note or a screen video. It reaches the management right away.
@@ -9069,6 +9209,7 @@ Write what actually arrived per line — only that enters the store or custody; 
 Write what bothers you or your idea…
 Write what happened in your own words
 Write what happened to the difference
+Write what has a remark and send it back; the department is told by itself.
 Write what is carried
 Write what is left
 Write what is missing in the note
@@ -9081,6 +9222,7 @@ Write what needs to change…
 Write what stops it
 Write what the client wants (room size, window, sink, fridge…) or upload a photo/sketch — the designer drafts a layout from our own units and you refine it.
 Write what the maintenance is in the details
+Write what the remark is
 Write what the sample is
 Write what the trip is for
 Write what was solved
@@ -9088,10 +9230,12 @@ Write what you bought
 Write what you want and Codex follows it
 Write when each item was last done: at how many km, or the date. Without it the alert counts from zero and comes out wrong.
 Write who handed them over
+Write who received it
 Write who took them
 Write why it goes back
 Write why it is rejected
 Write why it is urgent
+Write why there are fewer
 Write your proposal for management…
 Write your proposal, or the part you agree with, first.
 Write your question first.
@@ -9116,6 +9260,7 @@ Yes — horizontal bar (transom) M953,
 Yes — horizontal bar M953 at
 Yes — the work comes back to us
 Yes — the work is at our factory
+Yes, I did not go
 Yes, check on me
 Yes, it is him
 Yes, it is me
@@ -9144,6 +9289,8 @@ You are not invited to this meeting
 You are on overtime tonight
 You are on site overtime at
 You are on your account from someone else's phone — your requests and punches are marked «from the phone of» its owner.
+You are still at the factory — a place is recorded while you are there.
+You are still at the factory.
 You are still on last night's work — this punch checks you out of yesterday's shift.
 You are the Employee of the Month for
 You are the deputy head of «
@@ -9177,6 +9324,7 @@ You cannot edit this voucher
 You carry delivery note
 You checked in a minute ago (
 You confirm first, then the factory manager.
+You did not go to “
 You did not punch out on
 You disconnected. Press «Connect» to see and control it.
 You do not approve them yourself.
@@ -9198,6 +9346,7 @@ You may not mark this request urgent
 You need material, an approval or people? Choose it and it reaches the factory manager. Update every day at the end of work.
 You need to be signed in
 You now have your list of service suppliers
+You pressed “arrived” here
 You reached this hour’s message limit — try again a bit later
 You read a client's BOQ / tender specification for a manufacturer of outdoor & site furniture, aluminium and wood works (Ninety Fabrication).
 You said not received — if the money arrives, tap «Received».
@@ -9272,6 +9421,7 @@ Your phone stopped «Your location during work hours» to save battery.
 Your phone's clock is
 Your picks show to the technical office as the brand skills — with none picked, all are available.
 Your place from the phone
+Your place is not known yet. Turn on GPS and press again
 Your private ChatGPT page inside the system works with an OpenAI API key. The key is stored on the server only and never shown again to anyone — you can change or remove it here.
 Your punch is saved even when a check fails
 Your punch request time was changed
@@ -9306,6 +9456,7 @@ Zoom: turn the wheel
 a fault on its side
 a finishing step is gone
 a meal was paid for him
+a note can be made for something that did not pass quality and the store, and it is marked. After that it cannot.
 a quiet selection instead of a white pill, no «open in a new tab» icon on phones, the page dims behind it ---------- */
 a visit during the day
 a) THE INTERACTIVE PAGE — ONE self-contained .html file (model viewer, dimensions, drawings, BOM). Inline every CSS/JS/image/model (data: URIs; JS libraries only from cdn.jsdelivr.net or cdnjs.cloudflare.com). It must NOT contain download buttons/links for CAD or source files and must NOT link to chatgpt.site or any other page. The factory sees this page inside the system only. It MUST work on phones and tablets (360–1100 px): viewport meta, fluid layout, no fixed widths wider than the screen, long titles wrap, tabs in one horizontally-scrolling row.
@@ -9440,6 +9591,7 @@ brings the material, but the order has no work files.
 brings the material: add the work files.
 btn ghost sm arv-ok
 btn ghost sm nfst-replay
+btn ghost sm plt-s
 btn sm ghost aclog
 btn sm ghost full actoggle
 btn sm ghost ltr
@@ -9580,6 +9732,7 @@ department through accessDepts / headDepts come after. poHead (head receipt, tec
 deposit it and upload the slip from any of the orders (it applies to all).
 design by elmen (Egyptian furniture brand).
 detected from his phone — he did not record a trip
+did not go to “
 different layouts. Every cut runs edge to edge.
 differs from the PO / receipt and the difference is not approved — transfer anyway?
 display width height min-height max-width margin padding gap color background border border-radius box-shadow font-size font-weight line-height flex align-items justify-content flex-wrap flex-direction text-align position top z-index opacity
@@ -9759,6 +9912,7 @@ front face of back / underside of top
 full banner info nfnd-bar
 full banner info small
 full banner warn small
+full dlv5-i dlv5-k dlv6-h
 full full full full full
 full full full full full full full
 full small muted notr
@@ -9859,6 +10013,7 @@ in stock — receive it from production first
 in the browser (owner chose H.265, 13/11 09:31)
 in the menu — and you can replay this guide from there
 in the monthly overtime review */
+in the store. Quality receives and the store counts in first.
 in the supplier's chat
 in total, the oldest from
 inset-inline-start:calc(var(--lw) + 6px + (100% - var(--lw) - 6px) *
@@ -9924,6 +10079,7 @@ kg kg kg kg kg
 kinds of suggestion you refused 3 times — they will not come back unless the number doubles.
 km (if the load and times allow).
 km away. Go there straight without going back to the factory? Approve or not on the trip page.
+km from the site
 km from the station
 km from the supplier
 km from this round
@@ -9935,6 +10091,7 @@ learned from a PetroApp bill
 leave under 24 hours refused
 leave, advances or punches
 leaving with no trip in working hours → alert · back → the driver is reminded to close the trip
+left for the client
 left in the contract
 left on all contracts
 left the next day
@@ -9953,6 +10110,7 @@ location (GPS) is off
 logged by the vehicle tracker
 long press to change this place
 longer than the time left
+m) — step outside and press again.
 m) — step outside and try again
 m) — step somewhere open and try again
 maintenance request(s) waiting for you
@@ -10334,6 +10492,7 @@ the accounts & HR manager
 the accounts approval goes to Saeed
 the actual weight was approved
 the actual weight was refused
+the and for company shop store street wood steel glass
 the approval goes to the management
 the artist and the project lead
 the box size is read once per gesture (no re-layout while the fingers move), the edges are soft and spring back,
@@ -10641,6 +10800,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 — required if you were away from the factory or there are overtime hours
 — required if you were away from the factory or worked after your shift
 — scan the code next to it
+— send to the store
 — sent back by the owner. Adjust and ask again from the supplier page if needed.
 — settle with the receipts after you spend
 — so he left on
@@ -10689,13 +10849,16 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 “Try” shows the dates if a supplier is late or someone is absent, without recording anything. The other planning pages open from the three dots.
 “same crew” names a missing step
 ” alone would save the projects
+” does not need recording?
 ” from the library? Existing project copies stay unchanged.
 ” is applied to the other units (
+” is kept on the phone ✓ — it goes when the network is back.
 ” runs past the wall
 ”: accepted + rejected is more than ordered
 ”: no department and no person
 ”: the arrows make a loop
 ”: the door is hinged against the side wall — add a 50 mm filler or flip the door so it opens fully
+”? The head of transport is told.
 ”? You can bring it back from Versions.
 ← Video and Image Encryption).
 ← not in the warehouse — needs buying
