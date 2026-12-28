@@ -648,6 +648,7 @@ A first count is needed
 A first plan was made — adjust each product
 A fixed monthly allowance paid with the salary. Approve or refuse in «Requests» — refusing cancels it for good.
 A fixed review revision was saved in the product; not released for manufacture
+A job of another department
 A job order is repeated
 A late one shows «Late — points deducted», so answer as soon as you check.
 A leave must be asked 24 hours before and approved before the day. The nearest day you can ask for:
@@ -909,6 +910,7 @@ Added to the order — the ones that need a design show under «Needs design»
 Added to the project's products ✓ and the technical office was told
 Added — now link the contractor contracts
 Added — put the prices
+Added ✓ Mark who can do it
 Additional fixing centre / datum / entry direction
 Additional fixing for wide-angle / zero-protrusion use; minimum length 20 mm
 Additional screw required for wide-angle/zero-protrusion hinges.
@@ -2683,7 +2685,6 @@ Fit to my hand
 Fit top track J, supports D at carcass sides, then bottom track H. Verify the selected edition and supplied kit before marking.
 Fit what is selected
 Fitting needs a pen (Apple Pencil / S Pen)
-Fitting to the drawing
 Fix the crew or lift the condition
 Fix the items in the card and try again
 Fix the piece in place and screw it to the next unit (4×30)
@@ -3318,6 +3319,7 @@ It did not open. Try again
 It did not work. Try again
 It extracts the items and matches them to the catalog — no prices. Big files can take a minute or two.
 It goes before every project
+It goes from everybody in the department. Write it again and it comes back as it was.
 It goes from your own WhatsApp — each supplier gets the sheet with his name and a short message. On the phone WhatsApp opens with the picture ready; press «Send», then the next one.
 It goes into your custody until you hand it in.
 It goes straight to accounts; after you spend, settle with the receipts.
@@ -3435,6 +3437,7 @@ Kindly send your best offer for the items below as specified — unit price, del
 Kinds (pick the closest code):
 Kit/track selection is provisional until all door masses and profile compatibility are resolved. Wooden and aluminium variants are separate.
 Know somebody in a picture? Press it and say who it is.
+Knows a job of another department
 Kuwait Finance House – Egypt (KFH)
 L corner: bottom/top are two pieces with a joint — check it on the drawing
 L fill is bigger than the tank (
@@ -3707,6 +3710,7 @@ Mark the defect on the photo — tap it to drop a circle
 Mark the page and write the change you want
 Mark the weight lines
 Mark this stage as done?
+Mark what each one can do and choose the percent. What is not marked he cannot do. It saves by itself, and only you see it.
 Mark — one quote is enough
 Marked on credit ✓ — waiting for management
 Marked paid, then cancelled
@@ -4142,6 +4146,7 @@ No payer is set in the settings (the advances payer).
 No payment is fully collected yet
 No payments recorded on this project.
 No people are registered in this department — press “All departments”
+No people in the workshops
 No phone has sent its place today yet. Places are sent from 8:45 AM to 9 PM (later for people on overtime or installation), from phones that updated the app and allowed location «Always».
 No phone registered for notifications
 No photos in this period
@@ -4325,6 +4330,7 @@ Not a panel cut item. Do not use these bounds as profile/glass cutting sizes.
 Not a part or box QR
 Not activated yet? Activate with the code
 Not added — try again
+Not added. No connection, try again
 Not all saved — see what is left and try again
 Not allowed for you
 Not allowed for your account
@@ -4402,6 +4408,7 @@ Not recorded as paid yet.
 Not recorded — try again
 Not recording — choose the screen and allow it
 Not released for production yet
+Not removed. No connection, try again
 Not reviewed before manufacturing yet
 Not saved for the factory yet
 Not saved on the system — check the internet and try again
@@ -5610,6 +5617,7 @@ Remove the mark? It will need 3 quotes from 3 suppliers again.
 Remove the meetings server key? Meetings go back to device to device.
 Remove the next trip
 Remove this computer? You will need to pair it again.
+Remove this job from the department
 Remove this remark? It leaves the department's list too.
 Removed from the list
 Removed from the list?
@@ -6237,7 +6245,6 @@ Someone wants to sign in to your account
 Someone who punched out after 6 pm (an hour after the shift) without approved overtime and completed his hours: only the shift hours count until his department head approves. Leaving before that gives no extra hours. Approved, it becomes overtime and goes on to the overtime approval (factory manager → accounts manager).
 Something at work is bothering me
 Something bothering you at work, or an idea? The assistant listens.
-Something else? Write it
 Something else? Write it (optional)
 Something failing on several people's screens:
 Something is missing / wrong
@@ -7720,6 +7727,7 @@ The weekly overtime review reaches the end
 The wheel at the pen tip
 The wheel at the tip
 The whole attendance page
+The whole department is right, save it
 The whole order, once
 The work did not load. Check the connection and try again.
 The work goes to the factory now with no price, and the trip goes to the head of transport. When it is finished you write the value; it needs the approvals before any transfer.
@@ -7875,7 +7883,6 @@ This day has no punch at all — a whole day can't be an attendance edit. Ask fo
 This department has no head — it goes to the owner; once approved the request leaves the list.
 This department has no leaves
 This department in landscape
-This department is right, save it
 This design is read-only — the product is approved
 This device cannot record a voice here — type the problem
 This device cannot record the screen
@@ -8616,7 +8623,6 @@ Went out this month
 What (e.g. bags for the rubble)
 What I leave empty: count from today
 What are we designing?
-What can each one do?
 What changed in the files
 What changed vs approved v
 What comes right after it? (optional)
@@ -8633,6 +8639,7 @@ What do you need?
 What do you want to add?
 What does the supplier do with the difference?
 What does the supplier give back?
+What else can he do?
 What exactly happened, and what did you expect?
 What exactly is wrong?
 What follows is an assumption on your device only. Nothing was recorded.
@@ -8643,12 +8650,12 @@ What is asked (one per line)
 What is blocking the project
 What is cut shows green; the orange dot is where the bit is now.
 What is in stock is issued and the rest goes on a purchase order — like a new voucher. The change goes through at once; the store and purchasing are told. What is already received is locked.
+What is it called? Everybody in the department gets it
 What is it for?
 What is it waiting for?
 What is it? e.g. a veneer piece, the paint colour, a fabric swatch
 What is late in this project?
 What is late today?
-What is marked he does. Press anything to add or remove it; it saves by itself. Only you see this list.
 What is next — current status
 What is stuck, most important first
 What is the problem?
@@ -8994,6 +9001,7 @@ Write the message first
 Write the minutes at each stop so the times come out right
 Write the name and the mobile
 Write the name in English letters — exactly as the bank has it
+Write the name of the job
 Write the new amount — was → now is kept and the management is told.
 Write the new size in «Size / spec» — or use an existing size.
 Write the note for this number
