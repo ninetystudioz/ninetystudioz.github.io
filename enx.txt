@@ -1252,9 +1252,11 @@ Ask it or let it arrange
 Ask me about any project, PO or person
 Ask me about this product
 Ask me about this project
+Ask me anything about the factory
 Ask the head to confirm the item
 Ask the “Digital twin”
 Ask to delete the materials request
+Ask, or say “keep an eye on…”
 Ask, or tell us…
 Asked by the management
 Asked by the management on this project
@@ -1522,6 +1524,7 @@ Camera pictures of your days. Pick the right name from the staff list and the ca
 Camera reference pictures not working:
 Cameras are opening the backup (slower) way.
 Cameras the guard ignores
+Can wait for tomorrow
 Can't tell / not staff
 Cancel the award? Every company goes back to where it was.
 Cancel the batch — the items go back one by one
@@ -1938,6 +1941,7 @@ Could not move it to Concept Drawing
 Could not open that version
 Could not open the PDF
 Could not open the account — try again
+Could not open the assistant. Check the connection and try again.
 Could not open the drawing
 Could not open the drawings — try again
 Could not open the file
@@ -3068,8 +3072,10 @@ I brought it with me
 I cannot tell your voice here — listening the usual way for this talk
 I changed my mind, I will transfer
 I checked the cheque data against the photo (number, bank, amount, date)
+I could not answer now.
 I could not form a clear answer this time — ask me again in a few clearer words.
 I did not catch that — say it again
+I did not catch that. Say it again
 I did not get a code
 I do not know yet
 I got the sample from purchasing
@@ -3083,10 +3089,13 @@ I opened it and approved
 I read the system data with your rights. Any change is written for you first and runs only when you press «Do it». Money and transfers stay on the normal screens.
 I read the system, then give you a summary and reminders you can send in one tap.
 I reviewed dimensions, layout and assumptions
+I stopped telling you about:
 I suggest we start with
 I want to know where the work orders are, and the purchases that have not arrived yet.
 I was asking about the system — look it up
+I will ask you first
 I will remind you tomorrow morning
+I will send it at that time ✓
 I wrote this request for you:
 I'll check on you in two days 👍
 I'll read the answers aloud 🔊
@@ -3118,6 +3127,7 @@ If another supplier has it, you are told which one.
 If anything has to go back to the supplier (defect, wrong item, extra) make a «Return to supplier».
 If anything in the system gets in your way — a button that does nothing, a wrong number, a page you don't get — send it from here and it reaches the management right away. Here is how, in half a minute.
 If approved: sign-in is closed and your personal data is deleted two months later.
+If carpentry works two more hours, what finishes earlier?
 If it goes in, this happens
 If it holds less than the amount due, its cash is used and you see the rest.
 If it is a different item (another size / thickness / colour) write it in «Size / spec».
@@ -3305,6 +3315,7 @@ It delays no project worked out.
 It delays nobody after it.
 It did not arrive — try again
 It did not open. Try again
+It did not work. Try again
 It extracts the items and matches them to the catalog — no prices. Big files can take a minute or two.
 It goes before every project
 It goes from your own WhatsApp — each supplier gets the sheet with his name and a short message. On the phone WhatsApp opens with the picture ready; press «Send», then the next one.
@@ -3401,6 +3412,7 @@ Joints and corners true — no gaps
 Joints and finishing trims clean
 Just talk — cut in whenever you like
 Just the chat in a corner
+Keep an eye on
 Keep as a credit with the supplier
 Keep every cabinet exactly as it is; style the scene like an interior-design magazine photo with props and styling.
 Keep every cabinet exactly as it is; you may add tasteful light decor (plants, books, small objects) on counters and shelves.
@@ -4289,6 +4301,7 @@ Nobody in the picture now
 Nobody in this department — tick «all departments»
 Nobody in this filter
 Nobody in this period
+Nobody is registered in this department
 Nobody on this order can be called
 Nobody on this purchase can be called
 Nobody on this request can be called
@@ -4521,6 +4534,7 @@ OK — it will not come back unless the number doubles
 OK — the driver goes with what is ready
 OK — the driver goes with what is ready ✓
 OK — you are still checked in
+OK, I will not tell you about
 ONE-PIECE BOTTOM / TOP · NO DIAGONAL SEAM
 ORIENTED DOOR / INSIDE FACE
 Odometer from the tracker:
@@ -4641,6 +4655,7 @@ One second — reading the picture
 One second, the microphone is opening…
 One size needs confirming
 One stage's remaining time follows the template, not an estimate.
+One thing needs you.
 One transfer for several payments
 One transfer goes to one factory — pick payments of the same factory
 One transfer must go to one person — pick lines for the same employee or the same supplier
@@ -5925,6 +5940,7 @@ Send each person his message with the button. The link opens the system with the
 Send every finished .tap file to our factory system with this request (one file per request):
 Send finished product designs to the Ninety factory system. Everything waits for the owner approval.
 Send for the transfer
+Send it at that time
 Send it for review
 Send it from your WhatsApp
 Send it to another box
@@ -6683,6 +6699,7 @@ The assistant did not accept your account this time — close the system, open i
 The assistant extracts and matches the items…
 The assistant is checking attendance and requests…
 The assistant is going through the data…
+The assistant is off now.
 The assistant is rewording it from the details…
 The assistant is wording the messages from each item's details… you can send now.
 The assistant is writing…
@@ -6704,6 +6721,7 @@ The board was not found
 The board was not made — try again
 The board was not saved — try again
 The brain learned from
+The brief comes every day at 8:30, except Friday.
 The browser blocked the window — allow pop-ups
 The browser cannot reach its push service
 The build started — you will get a notification when it is done (about 10–15 minutes)
@@ -7801,6 +7819,7 @@ They carry «From Codex», and any warning or a missing order shows under them.
 They count as paid and received, with no extra transfer.
 They get a copy of where you are now (model, drawings, product record). Your version stays as it is; when they finish it comes back to you to compare and accept.
 They get a notice for every new comment here. Only people who can already open purchases are listed.
+They get it from management. Change it if you like
 They get the plan's numbers by codes only, no names and no money, and choose from the options above.
 They have open tasks. If you are standing at the site now, tap the button — whoever has a task there can then punch from it.
 They have the material
@@ -7928,6 +7947,7 @@ This month was booked automatically and locked
 This month — attendance, overtime & advances
 This month's cost (approx.)
 This month's permission balance (4 h) is used up
+This month’s 10 dollars are used. The brief and the alerts go on, talking comes back next month.
 This month’s payroll is not locked yet — lock it in «Payroll» first
 This note carries no prices.
 This notice is about it — open it and carry on there
@@ -8637,6 +8657,7 @@ What is the strongest evidence for him and against him?
 What is the trip for?
 What is this collection?
 What is waiting for me
+What is waiting for my decision?
 What is wrong at number
 What is wrong in the picture?
 What is wrong with the delivery?
@@ -8785,6 +8806,7 @@ Which piece? (if only one)
 Which project finishes first?
 Which project is this order for?
 Which project should I start with today, and why?
+Which project worries you most?
 Which projects are late, and who should follow up?
 Which projects is this product on?
 Which stage is it for?
@@ -8968,6 +8990,7 @@ Write the kind, quantity, price and the buyer.
 Write the leaving time
 Write the material and its unit
 Write the material name
+Write the message first
 Write the minutes at each stop so the times come out right
 Write the name and the mobile
 Write the name in English letters — exactly as the bank has it
@@ -10458,6 +10481,7 @@ with the same items and prices in the other company's name — a new number, and
 with the week's meals
 with the week's meals — each person on his own wallet. Whoever leaves before 9 pm gets no meal tonight.
 without an overtime task —
+work back from outside
 work stayed ready outside before pick-up (
 workbench… you will get a notice
 worked out by estimate. Every percent a head writes brings them closer to the truth.
