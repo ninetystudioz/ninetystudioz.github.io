@@ -3215,6 +3215,7 @@ In console.cloud.google.com: create a project (or use one) and enable the «Goog
 In days unless stated. They drive the Smart desk, the reports and the rules.
 In full screen the side bar is hidden and the menu is a copy of it under the NINETY logo (#nffsnav). The group
 In production — any change here alerts the aluminium head and the technical office; the pack updates itself.
+In some minutes it counts
 In stock — being prepared for issue
 In the Gantt and the table, tap any line to edit it right there (name, department, people, days, dates) without going back to the board. «Open on the board» is there when you want it.
 In the call, say «what is late?», «follow up with Bahaa» or «tell Khaled that…» and it prepares it. Every day at 6:13 pm you get the end-of-day report.
@@ -5581,9 +5582,11 @@ Refused — the price stays as it was
 Refused — the request goes on ✓
 Refused ✓ — the computer is signed out. Change your password.
 Refused; whoever recorded it was told
+Register my face now
 Register overtime any time · the meal is for whoever stays until
 Register the machine and its responsible person
 Register the supplier's transfer number first
+Register your face first
 Registered as full overtime with the meal — paid on
 Registered as full overtime with the meal — the addition went to the owner (
 Reject the errand punch? If it was his check-in it is removed from the day.
@@ -6462,6 +6465,7 @@ T51.7601 / 606P only; no 763 runner geometry
 TIP-ON for the door (push to open)
 TIP-ON push opener for the angled door
 Tables now fit the phone
+Take 3 shots, once only. As soon as you save, the punch goes on by itself.
 Take a photo after the fix
 Take a photo of the defect first — a snag needs a photo
 Take a photo of the finished work
@@ -6749,6 +6753,7 @@ The call was about
 The call was answered on another device
 The camera did not open here. Opening the phone's camera
 The camera is not available on this device or permission was denied — pick a picture instead.
+The camera is not available to the app on this phone. Allow it in the phone settings and try again, or send a «Missed punch» request.
 The camera is not available — a punch from someone else's phone is by face only
 The camera is not available — pick the vehicle you are in:
 The camera is not available — type the part number below
@@ -7317,6 +7322,8 @@ The place of the work cannot be changed now
 The place of the work cannot be changed now — the order is received or waiting for the receipt
 The plan changed since it was approved. The heads follow the old one.
 The plan changed ✓ the delivery date went to the management
+The plan counts a department once all its people are checked.
+The plan counts the skills of:
 The plan has changed since it was approved. The department heads still follow the old one.
 The plan has not been sent to the department heads.
 The plan in the new order
@@ -7928,6 +7935,7 @@ This is not an automatic trip
 This is not the email on your account — use the same one or ask the owner to change it
 This is not your phone (
 This is not your phone — its fingerprint belongs to its owner, so open your payslip with your face or your PIN.
+This is not your phone, so you punch from it with your own face. Your face is not registered yet.
 This is only a count. No points or deductions come from it.
 This is the first stage — move the plan start from «Start & delivery»
 This is the last invoice — custody settled
@@ -10672,6 +10680,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 “Today”: what is stuck, who has it and what can start. “Work & dates”: the open projects with their quantities and dates.
 “Try” shows the dates if a supplier is late or someone is absent, without recording anything. The other planning pages open from the three dots.
 “same crew” names a missing step
+” alone would save the projects
 ” from the library? Existing project copies stay unchanged.
 ” is applied to the other units (
 ” runs past the wall
