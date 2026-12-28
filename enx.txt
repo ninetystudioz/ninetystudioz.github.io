@@ -226,6 +226,7 @@
 --wall:radial-gradient(560px 520px at 108% -8%,rgba(172,204,182,.95),transparent 68%),radial-gradient(560px 560px at -12% 106%,rgba(240,212,172,.95),transparent 68%),linear-gradient(170deg,#d9e8dd 0%,#f3f1ea 48%,#f4e4cb 100%);
 . After your approval it goes to the next approver.
 . Any change here alerts the factory.
+. Ask him when he left.
 . Attendance, payroll and advances stay.
 . Check the matches before you rely on them.
 . Check them against the contract and save.
@@ -6933,6 +6934,7 @@ The check-out is after the check-in on the same day — choose «Same day».
 The check-out is before the check-in. For work past midnight choose «Next day».
 The check-out is before the check-in. If the work went past midnight pick «The next day», or fix the time.
 The check-out is before the check-in. If you worked past midnight choose «Next day».
+The check-out is recorded ✓
 The check-out must be after the check-in
 The check-out must be at the project site — a punch anywhere else will not count.
 The cheque front photo is required
@@ -8294,6 +8296,7 @@ This system does not make this type — pick another
 This system is not in the library yet — add it in «Systems library»
 This task closes by itself after the approval — waiting for:
 This task closes by itself once you decide
+This task closes by itself.
 This task closes by recording the receipt itself — record it here
 This task is closed
 This task is for the accounts officer — it closes when he records the cash
@@ -9196,6 +9199,7 @@ Write each item's count and photograph the work.
 Write each space of the project (an office, a room, a floor) and put in it the quantity of each product. One product can be split over several spaces.
 Write exactly what you need
 Write how far your work is
+Write it for him now
 Write it in two words
 Write its name (optional)
 Write its name and go on
@@ -9303,6 +9307,7 @@ Write what was solved
 Write what you bought
 Write what you want and Codex follows it
 Write when each item was last done: at how many km, or the date. Without it the alert counts from zero and comes out wrong.
+Write when you left
 Write who handed them over
 Write who received it
 Write who took them
@@ -9325,6 +9330,7 @@ Written by the assistant from the details — you can change it.
 Written in English automatically — check it
 Written in English automatically — if the bank has it differently, fix it on the supplier page
 Written on Sunday morning — numbers only, no ranking of people.
+Written ✓ and waiting for approval
 Wrong or old code — open the program again
 Wrong product? Press the pencil → “Change it”; the photos and the chat move with it.
 X recorded the receipt — waiting for yours
