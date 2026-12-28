@@ -721,9 +721,11 @@ A photo is needed when done
 A photo is needed when done — open and upload it
 A photo is required — then tap the place of the defect
 A photo is saved — add a new one to replace it.
+A photo is saved ✓ Add another one to replace it.
 A photo of the finished work + its condition + a short report — this closes the order (no store receipt).
 A photo of the finished work is needed
 A photo of the material is needed
+A photo of the offer or the message, or a PDF. Whoever reviews sees it beside the price.
 A pin has no note
 A place not on the list
 A place with no location is recorded by the driver when he arrives, and you are told its name.
@@ -905,6 +907,7 @@ Add the items with prices
 Add the next trip
 Add the parts so the system knows how many complete sets are ready and never opens an incomplete lot.
 Add the people we talk to. Only Mahmoud El-Behiry and Haitham see the numbers.
+Add the photo of the offer, or write why there is none
 Add the picture and number
 Add the project box first
 Add the project products first.
@@ -3226,6 +3229,7 @@ If the work is aluminium, write it in the description and the material becomes o
 If the work is fine press «Accept». If not, photograph the defect, mark its place and pick whose work it was — it goes to the head of the department and the stage waits until it is fixed and you re-check it.
 If there is a big difference, write it in the receipt.
 If there is no invoice yet, leave it empty. You add it after the payment.
+If there is no photo, the reason is written in its place.
 If there is really no picture it tries again by itself every 20 seconds and says why: the factory's internet, or only this camera.
 If they send an attendance fix later, it goes to the head, the factory manager, then you.
 If this part repeats or has a mirrored twin, apply the same change to them.
@@ -4221,6 +4225,8 @@ No people are registered in this department — press “All departments”
 No people in the workshops
 No phone has sent its place today yet. Places are sent from 8:45 AM to 9 PM (later for people on overtime or installation), from phones that updated the app and allowed location «Always».
 No phone registered for notifications
+No photo? Press “No photo? Write the reason” and choose one, such as “Price by phone”.
+No photo? Write the reason
 No photos in this period
 No physical/sample/site release inferred from catalogue or passed software tests
 No picture from this camera; trying every 20 s
@@ -4654,6 +4660,7 @@ Old app — needs an update
 Old site snag after (days)
 Old site snags, waiting inspections, still tasks and the weekly report
 Old tasks have their own place
+Older orders ask for the photo only once, when you send them for approval.
 Older project — made from the pricing sizes
 Older table — ask again if you need it
 On (speed / after hours / offline / idling / route)
@@ -4867,6 +4874,7 @@ Open the project, press “Work is finished — call quality” and write the nu
 Open the purchase order
 Open the purchase order and press «I received the cash» — the task closes by itself
 Open the purchase order, press “The supplier agreed to credit” and choose how many days after the receipt it is paid. It is for this order only.
+Open the purchase order: in the suppliers' offers you find “Photo of the offer” under the supplier's name.
 Open the purchase order: you see what goes back and why, then press “Approve” or “Refuse”.
 Open the purchase request that has something wrong.
 Open the purchase to read the comments
@@ -5144,6 +5152,7 @@ Photo of the invoice
 Photo of the material at the supplier
 Photo of the materials
 Photo of the new licence
+Photo of the offer
 Photo of the page (optional)
 Photo of the quote or the item
 Photo of the received work
@@ -5358,6 +5367,7 @@ Price per kg for the weight lines
 Price rejected — send another one
 Price sent — waiting for approval
 Price set on the product (owner only)
+Price told at the shop
 Prices come from the suppliers' websites and refresh every morning
 Prices cover supply, fabrication and installation, including fly screens where listed. A 14% VAT is added only if a tax invoice is requested.
 Pricing is unavailable right now
@@ -5889,6 +5899,7 @@ Sash offset from frame edge (a)
 Sash overlap on frame/bar (each side)
 Save & finish the task
 Save a fixed review revision
+Save and go on sending
 Save and send for transfer
 Save and tell the department
 Save and tell the driver
@@ -7408,6 +7419,7 @@ The phone punch did not work
 The phone refused — allow the microphone for the system in Settings
 The phone will ring in a few seconds. When you see the call screen come back here (or tap «Answer»).
 The photo arrives sooner and uses less of your data plan.
+The photo did not open, try again
 The photo did not upload — try again
 The photo does not match
 The photo is black — photograph the item itself in good light.
@@ -7416,7 +7428,9 @@ The photo is not on this device
 The photo is right — send with a reason
 The photo is still loading — try in a second
 The photo is up and the custody is cleared.
+The photo of the offer is needed now
 The photo was not saved — try again
+The photo was not uploaded, try again
 The photo was not uploaded. Try again
 The photo was refused — retake it or write why it is right
 The photos and files you shared from the phone
@@ -7734,9 +7748,12 @@ The supplier usually opens at
 The supplier was kept — it has an account; linked to the service factory
 The supplier was paid ✓ —
 The supplier was paid. Write the change you need (quantities, a new item, spec) — the factory manager then the owner approve, then purchasing agrees the difference with the supplier.
+The supplier will send it later
 The supplier's actual weight
 The supplier's actual weight must be recorded and approved first
+The supplier's last price
 The supplier's message or paper.
+The supplier's offer beside the price
 The supplier's statement (optional)
 The supplier's transfer number (InstaPay / wallet / account)
 The supplier's transfer number is carried over.
@@ -8965,6 +8982,7 @@ When you open it, the system waits for all the data.
 When you open the app, your last screen stays still until everything has arrived, then the page appears complete.
 When you receive aluminium you see the bars and the expected weight.
 When you receive it you get a confirmation.
+When you record a supplier's offer: take a photo of the offer or the message, or add a PDF.
 When you save the order, the store and accounts are told by themselves.
 When you see “Played ✓”, it was heard in the factory.
 When you use the system most:
