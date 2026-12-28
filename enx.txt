@@ -2459,6 +2459,7 @@ Estimated time for the department ≈
 Even coverage — no runs or bubbles
 Even tension — no wrinkles
 Every 15 minutes, one pass over the whole system: the brain reads it, and the assistant turns each problem into a ready message to whoever is in charge (materials to purchasing, punches to HR, production stages to planning).
+Every Thursday at 4 pm send me the week in short
 Every advance moved to another batch
 Every ask shows where it stands: on the board → how many people on it → done. You can also type it from «Type an ask».
 Every call is written in the iPhone's Recents with the person and the subject. Tap it there: it calls him and opens the same subject.
@@ -2716,6 +2717,7 @@ Flush opening — non-projecting handles
 Foam and density as specified
 Folding cup at opposite edge: see dedicated79T8500 sheet.
 Follow it in My portal
+Follow it: remind them once a day until they answer
 Follow the factory's offer and payment from the order page.
 Follow up with the supplier.
 Follow your problems and the replies from
@@ -3111,6 +3113,7 @@ Identify the supplied runner from its shape, not from the left/right door positi
 Idling more than (minutes)
 Idling with the engine on (fuel waste)
 If I approve, what exactly is counted for him?
+If I get 20 benches today, when are they ready?
 If a VPN, security program or ad blocker is on, turn it off and try again
 If a camera is often wrong, press it and the guard leaves it out.
 If a client wants 10 benches, what date can I promise?
@@ -3128,7 +3131,6 @@ If another supplier has it, you are told which one.
 If anything has to go back to the supplier (defect, wrong item, extra) make a «Return to supplier».
 If anything in the system gets in your way — a button that does nothing, a wrong number, a page you don't get — send it from here and it reaches the management right away. Here is how, in half a minute.
 If approved: sign-in is closed and your personal data is deleted two months later.
-If carpentry works two more hours, what finishes earlier?
 If it goes in, this happens
 If it holds less than the amount due, its cash is used and you see the rest.
 If it is a different item (another size / thickness / colour) write it in «Size / spec».
@@ -3710,7 +3712,7 @@ Mark the defect on the photo — tap it to drop a circle
 Mark the page and write the change you want
 Mark the weight lines
 Mark this stage as done?
-Mark what each one can do and choose the percent. What is not marked he cannot do. It saves by itself, and only you see it.
+Mark what each one can do and choose the percent. What is not marked he cannot do; under 80% somebody must be with him. It saves by itself, and only you see it.
 Mark — one quote is enough
 Marked on credit ✓ — waiting for management
 Marked paid, then cancelled
@@ -3862,6 +3864,7 @@ Need a vehicle for the team?
 Need to change something before the transfer?
 Needs fuel soon: about
 Needs pricing by management
+Needs somebody who knows it
 Needs the internet — try again
 Needs the server connection
 Needs your yes: cash payment
@@ -4542,6 +4545,7 @@ OK — the driver goes with what is ready
 OK — the driver goes with what is ready ✓
 OK — you are still checked in
 OK, I will not tell you about
+OK, take it away
 ONE-PIECE BOTTOM / TOP · NO DIAGONAL SEAM
 ORIENTED DOOR / INSIDE FACE
 Odometer from the tracker:
@@ -4651,6 +4655,7 @@ One minute in the phone settings — so a call shows even when the app is closed
 One moment — getting the voiceprint ready…
 One moment — this request is being saved
 One moment, working out the week…
+One number could not be checked. Look at it before you rely on it.
 One of the project's products, with its stages
 One or more words separated by commas, so the open projects are recognised
 One per department — once you announce, everyone sees the celebration when they open the app.
@@ -5701,6 +5706,7 @@ Review the actual article and datum; do not relocate automatically
 Review the dimensions and materials and tell me what is missing
 Review the dimensions, materials and finish, tell me what is missing or contradictory before manufacturing, and write the bill of materials to out/BOM.json
 Review the emergency cash settlement
+Review the purchases that stand still and tell me where to start
 Review the work before manufacturing
 Review thickness/overlay; bounded to flat20–23 mm leaves and Blum155+60
 Review this product before manufacturing with the ninety-premfg-review skill and write out/REVIEW.json — and if the cut list or the route are missing or older than the product, make out/CUT.json and out/ROUTE.json too.
@@ -6045,6 +6051,7 @@ Sent while it was working
 Sent — late, so the factory manager approves it first
 Sent — the factory manager approves it first
 Sent — the owner gets it on
+Sent ✓ I remind them every day until they answer
 Sent ✓ planning decides the date
 Sent ✓ — check the inbox (and spam)
 Sent ✓ — it opens in Mach3 in a few seconds; the operator starts it
@@ -6331,6 +6338,7 @@ Start with «Missing data»: enter the contract value and the payment percentage
 Start without the earlier talk
 Started — he finishes it; the accounts approval goes to Saeed
 Started ✓ — the department head confirms when it is finished
+Started, I tell you when it is done
 Starting dimensions can be edited. Your choices apply automatically to new units from the library.
 Starts at the factory
 Starts early at (if before the shift)
@@ -8628,6 +8636,7 @@ What changed vs approved v
 What comes right after it? (optional)
 What delays delivery the most?
 What did you do? (optional)
+What did you find last night, all of it?
 What did you notice? Write it or say it
 What did you pay?
 What do the cameras and the punches say on these days?
@@ -8664,7 +8673,6 @@ What is the strongest evidence for him and against him?
 What is the trip for?
 What is this collection?
 What is waiting for me
-What is waiting for my decision?
 What is wrong at number
 What is wrong in the picture?
 What is wrong with the delivery?
