@@ -3216,6 +3216,7 @@ If the supplier delivers now and is paid later, mark it on credit.
 If the supplier has a WhatsApp group, it goes there.
 If the supply reached the factory without a trip and the storekeeper recorded it, the task closes by itself.
 If the window closes before «Save» (back button, another app…), open it again and press «Bring it back» — every line and quantity comes back.
+If the work came back before you wrote its value, the button to write it now appears too.
 If the work is aluminium, write it in the description and the material becomes ours.
 If the work is fine press «Accept». If not, photograph the defect, mark its place and pick whose work it was — it goes to the head of the department and the stage waits until it is fixed and you re-check it.
 If there is a big difference, write it in the receipt.
@@ -3749,6 +3750,8 @@ Making sure everything is saved…
 Making the summary… this takes a minute
 Management accounts are not added to someone else's phone — workers only
 Management agreed — pay it in cash
+Management agreed — pay it in cash and record the receipt
+Management agrees to each payment on its own; then you pay and add the receipt from “Paid in cash — record”.
 Management agrees, then you get a notice to order without waiting for a transfer.
 Management confirms the price
 Management did not agree
@@ -5076,6 +5079,7 @@ Pay how many days after the receipt?
 Pay in cash — ask for approval
 Pay it from «Transfers waiting» — once the transfer is recorded the order joins the trip by itself ✓
 Pay it in cash, take a receipt, then record it here.
+Pay service factories in cash from your custody
 Pay the running cost
 Pay the service company requests on their own
 Pay the supplier by
@@ -6162,6 +6166,7 @@ Server program not connected
 Server program not installed yet
 Service factories that come and work here
 Service factories that work at our place
+Service factories — to be paid
 Service factories — what we owe
 Service factories — your turn
 Service factories: on-time record
@@ -8653,6 +8658,7 @@ Waiting for accounts to decide the payment
 Waiting for approval (outside the shift)
 Waiting for management to upload and send the cheque photos
 Waiting for management to upload the cheque photos
+Waiting for management's transfer
 Waiting for people to leave
 Waiting for the PC screen…
 Waiting for the accounts manager
@@ -8792,6 +8798,7 @@ What follows is an assumption on your device only. Nothing was recorded.
 What happened to the difference?
 What holds the date
 What if a new project comes in?
+What is approved and waits for a transfer appears in “Transfers” and on the order's page, with “Pay in cash”.
 What is asked (one per line)
 What is blocking the project
 What is cut shows green; the orange dot is where the bit is now.
