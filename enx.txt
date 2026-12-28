@@ -565,6 +565,7 @@
 : number (EGP, without fees),
 : pick the project site or a department
 : simple table or drawn bars */
+: somebody else changed it while you had no network. Open it and check
 : the design is not delivered yet — the workbench files won't show in the review. Deliver it first?
 : the fixed light is too narrow for the fan opening
 : the leaving time is before the arrival. If you left after midnight tick «I left the next day», or fix the time.
@@ -1545,6 +1546,7 @@ Camera pictures of your days. Pick the right name from the staff list and the ca
 Camera reference pictures not working:
 Cameras are opening the backup (slower) way.
 Cameras the guard ignores
+Cameras: no more wrong “offline”
 Can wait for tomorrow
 Can't tell / not staff
 Cancel the award? Every company goes back to where it was.
@@ -2902,6 +2904,7 @@ Gluing the inner veneer
 Go and receive at the supplier
 Go back to the system and do the steps where the problem happens.
 Go on with the rest (
+Go on, release to play it
 Go there straight from where he is, without going back to the factory?
 Go to the site, write the real size of every opening (to the mm) and photograph each. The openings are copied from
 Go with your order
@@ -3058,6 +3061,7 @@ Hob unit with drawers
 Hold at the end of a line
 Hold still at the end of a line and it straightens
 Hold the button and speak
+Hold the button and wait a second until it says “Speak now, they hear you”, then speak. The loudspeakers play your voice while you talk.
 Hold the button while you speak; as soon as you release it, it plays on the loudspeakers.
 Hold the mark while you talk — let go when you are done
 Hold the mic to record
@@ -3198,6 +3202,7 @@ If the driver made the trip from his phone, press “Done” and pick the trip.
 If the driver won't go back to the factory after this trip — add the next one and he starts it from where he is.
 If the factory manager refused someone's Friday overtime, his day counts to 5:00.
 If the free day of the month was cancelled, the reason is written below.
+If the internet is weak it records you as before and plays it when you let go, so no word is lost.
 If the invoice is less, choose a credit with the supplier, or cash back into your custody.
 If the invoice is not what was transferred, open the purchase order, go to the end of the page and press “The price changed”. More money goes to management to approve.
 If the material is defined by this supplier's catalogue or colour card, mark it here and one quote is enough.
@@ -3221,6 +3226,7 @@ If the work is aluminium, write it in the description and the material becomes o
 If the work is fine press «Accept». If not, photograph the defect, mark its place and pick whose work it was — it goes to the head of the department and the stage waits until it is fixed and you re-check it.
 If there is a big difference, write it in the receipt.
 If there is no invoice yet, leave it empty. You add it after the payment.
+If there is really no picture it tries again by itself every 20 seconds and says why: the factory's internet, or only this camera.
 If they send an attendance fix later, it goes to the head, the factory manager, then you.
 If this part repeats or has a mirrored twin, apply the same change to them.
 If this worker carries a card (like your personal card) that you send the custody money to, write the bank. His custody requests will say «transfer to …'s card» straight away. Leave it empty to go back to the transfers number.
@@ -4217,6 +4223,7 @@ No phone has sent its place today yet. Places are sent from 8:45 AM to 9 PM (lat
 No phone registered for notifications
 No photos in this period
 No physical/sample/site release inferred from catalogue or passed software tests
+No picture from this camera; trying every 20 s
 No picture saved for this proof
 No pictures in this project's files
 No pictures in this project's files — pick the project below.
@@ -4736,6 +4743,7 @@ One quote is enough
 One round instead of
 One routed panel with rear rebate — proposed
 One second — reading the picture
+One second, the loudspeakers are opening…
 One second, the microphone is opening…
 One size needs confirming
 One stage's remaining time follows the template, not an estimate.
@@ -5721,6 +5729,7 @@ Remove this job from the department
 Remove this remark? It leaves the department's list too.
 Removed from the list
 Removed from the list?
+Removed ✓, and the name with it
 Reopen the week for 24 hours? The unfinished reviews go back to their holders, and it locks again by itself after 24 hours.
 Reopened after the hold
 Reorder quantity (each time)
@@ -6389,6 +6398,7 @@ Sources: Hettich914390002_0114 pp.8–11 and official rear-set9206507 page. Thes
 Space name — e.g. Tarek's office
 Spacing between parts · mm
 Speak close to the phone, in a quiet place.
+Speak now, they hear you
 Speak to the whole factory
 Speak… and press the mark when you finish
 Speak… it sends when you stop
@@ -7060,7 +7070,9 @@ The factory manager's overtime
 The factory manager's overtime goes straight to the accounts manager.
 The factory manager's overtime goes to accounts
 The factory manager's own request — approved automatically
+The factory microphone is live
 The factory microphone is not open for you
+The factory's internet is down; we keep trying
 The factory's quote, price and deposit are with accounts
 The factory's tools (sharpening, repairs)
 The file did not download — try again
@@ -7172,6 +7184,7 @@ The lot changed on another device — open it again
 The lot has not started at all — every stage is zero by this paper
 The lot keeps a fixed copy of the pipeline as it is now. Later edits do not change it.
 The lot quantity is wrong
+The loudspeakers are busy, one second…
 The machine PC is not paired
 The machine PC is not paired yet
 The machine PC is offline
@@ -7748,6 +7761,7 @@ The system makes a big photo lighter by itself, and the text and details stay cl
 The system moved to a new address and the old phone fingerprint does not work here. Set it up again on this phone (just once) and punch with it?
 The system opened this trip by itself when the vehicle drove off with no trip recorded.
 The system opens faster
+The system opens the camera at once, even when Hikvision's list still says it is off.
 The system read the picture: amount and number match.
 The system reads the picture, checks the recipient is the supplier's number and the amount matches, posts it to the supplier account and tells accounts.
 The system reads the work and the use every night at 4 am. «My use» is seen by you only. Usage data is only for easier screens — never to rate anyone, and nothing runs by itself without approval.
@@ -8054,6 +8068,7 @@ This is its whole account: the old statement, payments and credit. Its job order
 This is more than
 This is more than what is left (
 This is my voice, and the assistant will listen and answer to me only.
+This is not a person
 This is not an automatic trip
 This is not the email on your account — use the same one or ask the owner to change it
 This is not your phone (
@@ -8852,6 +8867,7 @@ What the technical office made or changed — in the app or in ChatGPT — waiti
 What this reply changed (
 What this rule did
 What time did you come in?
+What waited for the network was sent ✓
 What waits for the owner is not counted, and this person cannot be paid until the answer.
 What was agreed with the supplier?
 What was done? (optional)
@@ -8940,6 +8956,7 @@ When you delete your account:
 When you finish: «Deliver the design», then it goes to review and approval
 When you get the message asking you to approve their overtime, open it and the names are already ticked.
 When you get the money, open the purchase and tap «I received the cash».
+When you let go it closes at once and says “Played live ✓”.
 When you make a new order, choose the project from the list. Without it the order is not saved.
 When you make the order, pick: the work comes back to us, or the service factory works at our place.
 When you open it you see your last screen right away.
