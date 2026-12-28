@@ -140,6 +140,7 @@
 ). If it is right, press again.
 ). It will be flagged as «arrived without it» and the transport manager closes it.
 ). This lot stays on
+). Write when you left and why, to go on. The request goes to
 ). Your department head, then the factory manager, will confirm it — if it is rejected it is cancelled and you get a notice.
 ).appendChild(v); mark(id); if (p.started) setMsg(id,
 ).replace(/Photo of the quote or the item/,
@@ -586,6 +587,7 @@
 ; proposed quantity / not released
 ; the new job goes to the end of the queue. Rest days and holidays are not working days. Nothing is saved.
 ; the technical office writes the real size of each and takes photos.
+? If it is right press again, if not change the time.
 ? It is in the store
 ? Its files become the work and the other attempts are archived.
 ? Its quotation goes on as usual; the other companies (
@@ -1233,6 +1235,7 @@ Architectural section diagram, clean lines, muted colours
 Are these the right items to the specification?
 Are you driving it?
 Are you sure you are leaving now? You checked in only
+Are you sure you left at
 Arrange for me (AI)
 Arrange the trip from «Fleet» and close this task.
 Arrange today's rounds on the dispatch board.
@@ -1428,6 +1431,7 @@ Before moving the project
 Before the client deadline by
 Before the delivery date by
 Before the last change
+Before the punch: 4 pictures of your face
 Before you call, check who holds it.
 Before you move the vehicle
 Before: the order was whatever list(
@@ -1761,6 +1765,7 @@ Clip front on both arms
 Clip the metal plinth profile on and fit the end caps
 Clip the plinth onto the legs
 Clock command sent to the tracker
+Close any other app that uses the camera, then press «Try again».
 Close every snag first
 Close here and start
 Close it — not paid for now
@@ -2785,6 +2790,7 @@ For which job or stage?
 For which project (work order)
 For you to fix
 For your information — no approval needed.
+Forgot to check out?
 Fork from here (a new conversation from this point)
 Four doors: set documented; synchronised track layout needs installation drawing
 Four pictures at most
@@ -2906,6 +2912,7 @@ Glue line allowance per edge · mm
 Gluing the inner veneer
 Go and receive at the supplier
 Go back to the system and do the steps where the problem happens.
+Go on to the punch
 Go on with the rest (
 Go on, release to play it
 Go there straight from where he is, without going back to the factory?
@@ -3119,6 +3126,7 @@ I am sure the people in red are here — my confirmation is saved with my name a
 I am there now — record it
 I arrived — log the place
 I brought it with me
+I cannot see your face — bring the phone closer
 I cannot tell your voice here — listening the usual way for this talk
 I changed my mind, I will transfer
 I checked the cheque data against the photo (number, bank, amount, date)
@@ -3403,6 +3411,7 @@ It is added to the stores as a new coded item, linked to the supplier and its we
 It is already urgent
 It is approved by itself with no approval, and comes out of your available annual balance.
 It is cancelled for good — turn it back on from the employee page if needed.
+It is dark — stand in the light
 It is deleted forever
 It is in the amount box — check it and approve.
 It is inside a pay batch
@@ -3484,6 +3493,7 @@ Keep every cabinet exactly as it is; you may add tasteful light decor (plants, b
 Keep holding the button while you speak
 Keep the exact layout, cabinet sizes, door divisions, handles and finishes. Do not add or remove any cabinet. Only improve materials, lighting and realism.
 Keep the key in an environment variable (NINETY_CNC_KEY), never in a file or a commit.
+Keep your face inside the circle and press «Take it»
 Kept as a credit with the supplier
 Kept for the company and shown on every transfer after this.
 Kept on the phone ✓ it goes when the network is back
@@ -3675,6 +3685,8 @@ Loose concept sketch, ink and marker, white paper
 Low sash profile (side stile)
 Low-quality stream — stops by itself after 5 minutes
 Lower applies at once. Higher than approved goes to the owner and is not counted until he approves.
+Lower your chin a little and keep your eyes on the phone
+Lower your face a little
 M106 50c-21.5 0-39 17.5-39 39s17.5 39 39 39 39-17.5 39-39-17.5-39-39-39zm0 92c-38 0-76 19-76 47v23h152v-23c0-28-38-47-76-47z
 M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6.3-3.6a.9.9 0 0 0-1.8 0 4.5 4.5 0 0 1-9 0 .9.9 0 1 0-1.8 0 6.3 6.3 0 0 0 5.4 6.2V20H8.7a.9.9 0 1 0 0 1.8h6.6a.9.9 0 1 0 0-1.8h-2.4v-2.4a6.3 6.3 0 0 0 5.4-6.2Z
 M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm1 17.9V20h-2v-1.1A4 4 0 0 1 8 15h2a2 2 0 1 0 2-2 4 4 0 0 1-1-7.9V4h2v1.1A4 4 0 0 1 16 9h-2a2 2 0 1 0-2 2 4 4 0 0 1 1 7.9z
@@ -4720,6 +4732,8 @@ On — calls will reach you right away
 Once PetroApp offers its centre list in the integration it will be pulled automatically.
 Once its price is approved, a purchase order goes on with no transfer before delivery; the dues start on the day the head and the storekeeper receive.
 Once on this phone — so a call shows on the screen even when the app is closed.
+Once only, and only the management sees the pictures. Not needed from who punches at the door terminal.
+Once only, half a minute, and you will not be asked again.
 Once orders have a «baseline» and finish, planning accuracy shows here.
 Once per server. You get a code to enter on the ChatGPT page.
 Once projects have a «baseline» and close phases, planning accuracy shows here.
@@ -4779,6 +4793,7 @@ Only the author or owner can delete; main models are owner-only
 Only the management changes it afterwards.
 Only the management sees it.
 Only the management sees the picture.
+Only the management sees the pictures.
 Only the management sees who appeared on the cameras.
 Only the orders that need the store receipt: count what the supplier delivered and record it. If the rest arrives later, open the order and press «The rest arrived — update my receipt».
 Only the owner and the technical office see them. When you are done, deliver the design and the product gets one link with everything.
@@ -5285,6 +5300,7 @@ Picture of the cheque / transfer / receipt (front and back for a cheque)
 Picture of the supplier's new offer (required)
 Picture of the view
 Picture or file (PDF, AutoCAD, sheet…)
+Pictures of your face
 Pictures that do not match the amount
 Pictures, PDF, AutoCAD, sheets… for this request
 Pillar drill —12.5 centre setup
@@ -6353,6 +6369,7 @@ Solve it and press Resume
 Solved — bring it back
 Some parts are bigger than the stock:
 Some people are in red — confirm they are here
+Some pictures were not sent — we will ask for them next time
 Some process inputs or shaped-part details remain unresolved; nominal substrate sizes are not approved cutting blanks.
 Some products are missing checklist items — they will be sent anyway.
 Some snags are not fixed yet
@@ -6438,6 +6455,7 @@ Stainless screws for the slats
 Stainless-steel rails, M14600 rollers, central seal
 Stainless-steel rails, rollers, central seal, lock & handle
 Stand in a bright place
+Stand in the light with no cap or mask. The picture is taken by itself, and it takes half a minute.
 Standard paper or custom background colour?
 Standing documents (tax card / register)
 Starred positions depend on fitting; ** mounting aid/activator for Silent System Flexible50
@@ -6824,6 +6842,7 @@ The answer is JSON: ok:true + id + warnings, or ok:false + errors (fix the file 
 The answer is taking long — it will be in the chat when it arrives
 The answer took too long — try a simpler question or the fast model.
 The app details IT hands over (part 4 of the IT page). The secret is kept on the server only and never shown again.
+The app needs permission for the camera. Open the phone settings, choose the app, allow the camera, then press «Try again».
 The app on your phone is old and does not send your work-hours place.
 The app tells you if your place isn't sent
 The approval was not saved — try again
@@ -6874,7 +6893,9 @@ The call did not connect — call again
 The call has ended — call back
 The call was about
 The call was answered on another device
+The camera did not open
 The camera did not open here. Opening the phone's camera
+The camera does not work — go on to the punch
 The camera is not available on this device or permission was denied — pick a picture instead.
 The camera is not available to the app on this phone. Allow it in the phone settings and try again, or send a «Missed punch» request.
 The camera is not available — a punch from someone else's phone is by face only
@@ -7109,6 +7130,7 @@ The first delivery made this way appears here with its photos and place
 The first order you make with one of them puts it on your list.
 The first part stays in this request; the rest becomes a second request waiting for the transfer.
 The first report is written on Sunday morning.
+The first time you punch from your phone we ask for 4 pictures: front, right, left and down.
 The fixed light is too narrow for this fan opening — make it wider or pick a smaller fan.
 The fixed part must be less than the
 The fixing is set (anchors / free standing)
@@ -7295,6 +7317,7 @@ The new version is still arriving — it updates in a moment
 The new version is still arriving — try again in a minute
 The new version of
 The new-item request is not available here
+The next day you must write when you left before you start, even if you checked in at the terminal by the door.
 The next purchase orders of this supplier
 The next working day
 The note is attached.
@@ -7451,6 +7474,7 @@ The picture is ready
 The picture is saved in the working files (out/gen) and Codex can use it. Uses the system OpenAI account.
 The picture is sent ✓ — it is being checked and the result will reach you
 The picture is still loading — open the task and attach it there
+The picture is taken by itself when your face is in place
 The picture says the transfer did not go through
 The picture stopped — trying again
 The picture you shared to
@@ -7526,6 +7550,7 @@ The project's canvas and Gantt
 The project's idea board
 The punch card and urgent alerts still show at once.
 The punch comes first, and under it the buttons you use in your work every day.
+The punch is not recorded yet — the pictures come first
 The punch is waiting for the network
 The punch itself stays — only the hours follow this time after the final approval. After 9 PM it counts to 9 PM only.
 The punch outside the shift was rejected
@@ -7576,6 +7601,7 @@ The reply was sent
 The report did not load. Check the connection and try again.
 The report is written on the server.
 The request closes, leaves «Money waiting for you», and its requester gets a notification.
+The request goes for approval, and you will get the answer.
 The request goes straight back to purchasing.
 The request goes straight to Accounts — no waiting for the head or the factory manager.
 The request goes to
@@ -8058,6 +8084,7 @@ This device cannot record the screen
 This device does not support speech here — use the keyboard microphone
 This device is offline — it reconnects by itself when the internet is back
 This does not look like a G-code file
+This does not look like your registered face — take your own face
 This drawing is not there or not shared with you
 This drawing is view only.
 This drilling was checked against the maker's drawing
@@ -8469,6 +8496,8 @@ Turn the camera on first
 Turn the client's request (Egyptian Arabic or English) and/or the attached photo/sketch into a layout that uses ONLY these parametric blocks:
 Turn the microphone on
 Turn the paper with two fingers (starts after 8° and rests on 0° and 90°). On a computer: Alt + mouse wheel.
+Turn your face a little to the left
+Turn your face a little to the right
 Twin EXPANDO plate: additional wood screw recommended; validate screw and location on actual plate
 Two 606P screws per catch; verify pilot depth on the sample; no 763 mounting geometry used for 760H.
 Two connector centres per member; eight per frame. Member-local coordinates are measured from its outside long edge, not the glass opening or short mitre tip. Opposite members mirror only on assembly. Ø and depth remain unspecified: these are centre marks, not drilling operations. Connector9303247 supplies4 corners +8 screws per frame.
@@ -8783,6 +8812,7 @@ We bring the material, but no supplier step comes before:
 We buy from him on credit
 We hold the cheque, not cleared yet
 We hope you are well. We shared
+We need 4 pictures of your face
 We need one clear picture of your face so that the factory cameras recognise you correctly.
 We need your location — allow it and try again
 We owe credit suppliers
@@ -9223,12 +9253,14 @@ Write the quantity to return per item (not more than received). The storekeeper 
 Write the quantity you need
 Write the real size of each opening to the mm and photograph each.
 Write the reason (at least 5 characters)
+Write the reason clearly, such as «I forgot to punch when leaving»
 Write the reason for rejecting
 Write the reason for the emergency leave
 Write the reason for the exception
 Write the remark first
 Write the reply first
 Write the returned quantity of at least one item
+Write the right time and a clear reason; the system tells you if it is morning or night.
 Write the rule in your words…
 Write the sizes or a specification on the product first
 Write the status there (did they call? sick? leave?) before 12 noon. Once the day is closed only the management can change it — no end-of-week fixing.
@@ -9365,6 +9397,7 @@ You cannot add other people's accounts
 You cannot edit this voucher
 You carry delivery note
 You checked in a minute ago (
+You checked in at the terminal today, and there is no check-out for
 You confirm first, then the factory manager.
 You did not go to “
 You did not punch out on
@@ -9406,6 +9439,7 @@ You were added here
 You were removed from the meeting
 You were taken off the trip
 You will be notified when long work finishes
+You will not be asked again.
 You'll get a reply within
 Your account buttons are back in the menu
 Your account has no access role — ask HR
@@ -9892,6 +9926,7 @@ finished an errand without a vehicle
 finished front edge of cabinet for overlay drawer
 finished panel; preserve grain and handed ID
 finished the copy of
+finished the face pictures
 finished the site survey. Check the difference from the pricing sizes and approve — then the cutting list and purchases open.
 first abu dhabi bank
 first abu dhabi bank misr
@@ -10314,6 +10349,7 @@ once he punches in; after 24 hours it goes to the owner.
 one and a half hours
 one annual day — approved by itself
 one code from the list
+one does not look like him
 one left + one right runner per set
 one of the 2 paid days
 one short line in Egyptian Arabic
@@ -10388,6 +10424,7 @@ pick the system and the profile
 pick them together and transfer once.
 picked for you (the survey's maker) — change it if you like
 picture(s) saved ✓ — the camera is learning him
+pictures from the gate terminal ✓
 pictures, 3D, datasheet. No prices.
 pieces (larger than a board) — joints behind dividers
 pieces are longer than the bar — need a joint or a longer bar
@@ -10726,6 +10763,7 @@ wrong number of people
 wrote these notes on the presentation link. Apply every number and save the new versions in out/final/ (the attached pictures carry the numbered pins):
 yesterday not checked out
 yesterday's shift ending after midnight
+your head of department
 zGo(s, b.el.offsetWidth / 2, b.el.offsetHeight / 2, 220, b);
 zero-weight default size, so a missing size can never blow an icon up again (every real size rule still wins). */
 «Blocking»: buying, transfers, vehicles, store — place lines as stages.
