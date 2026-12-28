@@ -293,6 +293,7 @@
 .pds-studio .badge.crit,.pds-studio .badge.warn,.pds-studio .badge.good
 .pocallbar, .p24-sole, .nfpp, .ndc-bar
 .tb-actions, #ah-tasks, .nfch, .nftc, .tkchips
+.tgal, .nfgrid, .tph-meta, .muted.small
 .topbar h1, .topbar .title, #pageTitle, header h1
 .xfh-row .xfh-a, .nfsd-r .nfsd-t
 / Business account not confirmed by workbench
@@ -3318,6 +3319,7 @@ It counts from your 4 hours.
 It delays no project worked out.
 It delays nobody after it.
 It did not arrive — try again
+It did not open here. Opening it on its own
 It did not open. Try again
 It did not work. Try again
 It extracts the items and matches them to the catalog — no prices. Big files can take a minute or two.
@@ -5074,6 +5076,7 @@ Photo of the work + condition + a short report — then the department head conf
 Photo of the work leaving
 Photograph / upload the cheque
 Photograph any item under «photos». Any ✗ is recorded on the product for the workbench.
+Photograph it after the fix
 Photograph the goods at every stop — the store confirms from the photos.
 Photograph the invoice and write its amount — accounts approve it.
 Photograph the invoice first
@@ -5086,6 +5089,7 @@ Photograph the signed note or let the receiver sign
 Photograph the traffic receipt (one per amount).
 Photorealistic interior photograph of this
 Photos (optional — up to 4)
+Photos and video from quality
 Photos now upload faster
 Photos of materials received at the factory, delivery and installation on site — per order
 Photos or PDF only
@@ -7297,6 +7301,7 @@ The photo was not saved — try again
 The photo was not uploaded. Try again
 The photo was refused — retake it or write why it is right
 The photos and files you shared from the phone
+The photos from quality
 The picture comes in as a locked layer under the drawing — hide it or change its opacity in «Layers».
 The picture did not open — take another
 The picture did not upload
@@ -7727,8 +7732,10 @@ The vehicle on this errand
 The vehicle's fuel is not set in its data
 The vehicle's place from its tracker
 The vehicles on the map, where they are now
+The video from quality
 The video is too big — keep it under two minutes
 The video is too big. Record it with the “Video” button here
+The videos from quality
 The viewer is not available
 The voice assistant got smarter
 The voice files did not download. Check the connection and try again.
