@@ -127,6 +127,7 @@
 ) — flat like the rest */
 ) — mark which lines here.
 ) — pay them from «Money waiting for you» so they close
+) — press a file to open it here
 ) — scripts, checks, _build, intermediate copies
 ) — scripts, checks, previews, older versions
 ) — tap one to add a line
@@ -175,6 +176,7 @@
 , approved leave one day each
 , be taken now and be clear. A photo that does not match costs a quarter-day deduction.
 , busy: false, at: 0, who:
+, but it does not say who received it or the reference — it will be recorded without a number.
 , call submitProduct with every field you know: code, name, brand (lof / elm / alu), project, client, revision, issueDate, stage, summary, dims (label/value/unit), materials, manufacturing (joints & processes), bom (partCode, name, material, qty, unit, process, notes), openItems (anything not yet approved), deliverables.
 , decors from ref/_library/materials.json as the product record says.
 , id: cam.id, serial: cam.serial, protocol: 2, quality: 2
@@ -788,6 +790,7 @@ A supplier who brings the goods to the factory
 A supplier who delivers himself
 A task hangs under a stage
 A task in the middle
+A task now opens the thing it is about
 A task stays under a stage — pull the point to another stage
 A technical problem with the app or the punch
 A transfer number another supplier has
@@ -1344,6 +1347,7 @@ Attendance follow-up: chat and closing the day
 Attendance loaded in the app starts at
 Attendance request: the time was edited
 Attendance requests still open
+Attendance tasks open on the right day, and an outside order opens from its task.
 Attendance, leave and permissions, and advances. It answers from the system's data and gives Excel / PDF tables.
 Auto in the product
 Auto-close a trip left open
@@ -4774,6 +4778,7 @@ One of the project's products, with its stages
 One or more words separated by commas, so the open projects are recognised
 One per department — once you announce, everyone sees the celebration when they open the app.
 One person can appear on two cameras, so this is an estimate.
+One press, no searching in the project.
 One quote is enough
 One round instead of
 One routed panel with rear rebate — proposed
@@ -8137,6 +8142,7 @@ This is not your phone (
 This is not your phone — its fingerprint belongs to its owner, so open your payslip with your face or your PIN.
 This is not your phone, so you punch from it with your own face. Your face is not registered yet.
 This is only a count. No points or deductions come from it.
+This is the bank's message
 This is the first stage — move the plan start from «Start & delivery»
 This is the last invoice — custody settled
 This is the plan. Start?
@@ -9613,11 +9619,13 @@ and did not come — set the deduction
 and go back to the factory.
 and handed upper pattern require full template.
 and it is being checked. Is there more at the factory that needs a car?
+and its amount is right
 and match it to our catalog.
 and put on the project's board ✓
 and send it for approval again
 and stay in the store stock
 and the owner will be alerted.
+and the recipient are
 and the transfer picture is here. Send it to the company (WhatsApp or email), then finish the task.
 and then go out to project
 animation:nfet-life var(--nfet-ms,8000ms) linear forwards
@@ -10350,6 +10358,7 @@ not seen for a while
 not sent (see the card)
 not sent, try again
 not the first time
+not visible in the picture — it will be recorded without a number.
 not waiting for a transfer right now — it may still be in approval, or already paid.
 nothing came back from outside
 notice refused by the server — the action goes on
@@ -10950,6 +10959,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 “At our factory”: no store receipt and no trip — the department head confirms the work is finished with a photo.
 “Daily attendance” is clearer
 “Department work”: how much is done?
+“New manufacturing files”: the files are inside the task. Press a file and it opens.
 “Progress”: how far every project is
 “Progress”: the heads' answers
 “Progress”: what the work needs
