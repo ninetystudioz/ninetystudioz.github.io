@@ -188,6 +188,7 @@
 , ok: false, timer: null, rm:
 , on the client's date
 , press this button in front of him:
+, so the order is closed. If it reached you, count it and add it to the stock.
 , the camera's full size in
 , the photos are still here
 , then back to the factory.
@@ -802,6 +803,7 @@ A trip for you or your team
 A trip opens in your name on this vehicle and its route is recorded from your phone until you press «I am back».
 A trip opens in your name on this vehicle from now; close it with «back» on the task or trip page.
 A trip waiting for you
+A trip with one order is as before.
 A try went seconds ago — wait a little and try again
 A vehicle already left for them — record what went
 A vehicle arrived? Act at once
@@ -925,6 +927,8 @@ Add this colour to the project colours
 Add to Home Screen
 Add to the board
 Add to the design
+Add to the stock
+Add to the store
 Add «periodic maintenance» from the machine's edit
 Added after the meal lock (no meal)
 Added as a service factory ✓ — the supplier stays
@@ -1116,6 +1120,7 @@ An instant alert with your current position, vehicle and trip goes to the owner,
 An item management can change
 An item not on the list
 An opening has no price — set its manual rate first
+An order whose buyer photographed the invoice closes by itself, so there was no receive button.
 An outside-work order needs a project
 An update for you
 An «important» or «urgent» task not opened by its assignee within this time is escalated: direct manager / department head → factory manager (the same time between steps). Money tasks and accounts tasks never go to the factory manager: an accounts task goes to the accounts manager, and if it stays unopened for 24 hours it goes to the owner.
@@ -1443,6 +1448,7 @@ Before the last change
 Before the punch: 4 pictures of your face
 Before you call, check who holds it.
 Before you move the vehicle
+Before “Collected” every order has its line: “Collected” or “No” with the reason.
 Before: the order was whatever list(
 Below is «Service factories — what we owe» with what is left per order.
 Below: the piece number, the percent and the time left, refreshed every 3 seconds.
@@ -2199,6 +2205,7 @@ Did not load — no connection, try again
 Did not load. No connection, try again
 Did that solve it?
 Did the call screen show and ring?
+Did these goods reach the store?
 Did we keep the dates?
 Did you receive the
 Did you receive these products from the store?
@@ -3016,6 +3023,7 @@ Hasn't opened the app in 3 days
 Hasn't opened the new version yet
 Have a picture or a sketch? Close this and add it in the chat first — the model comes out closer.
 Have time to spare:
+He does not have it
 He gave it back in cash — into my custody
 He hands it to
 He has no open rounds
@@ -3304,6 +3312,8 @@ In the permission request tick «Emergency permission».
 In the side menu «CNC machine»: the cutting queue and the machine right now.
 In the side menu «Face review»: camera pictures of your days.
 In the store now
+In the store — head
+In the store — quality
 In the store ✓ — the factory manager knows
 In the store ✓ — the heads were told
 In the system, not counted here yet
@@ -3402,6 +3412,7 @@ It did not arrive — try again
 It did not open here. Opening it on its own
 It did not open. Try again
 It did not work. Try again
+It does not fit in the car
 It extracts the items and matches them to the catalog — no prices. Big files can take a minute or two.
 It goes before every project
 It goes from everybody in the department. Write it again and it comes back as it was.
@@ -3471,6 +3482,7 @@ It uses every project that has numbers. Nothing changes in the system.
 It will be transferred to:
 It will not show again unless it grows
 Item coded + purchase order
+Item in the store
 Item name in a custody money request
 Items and delivery notes
 Items available at the supplier ✓
@@ -3690,6 +3702,7 @@ Login works, but the Team has no devices yet. Move the NVR and the attendance te
 Logs his own overtime without approval (counts in his salary directly)
 Long idle in the shift
 Long press a place of the ring
+Look at it before you ask for a car.
 Look at the attachment and tell me
 Look at the offer photos and mark each: matches the photo / after inspection / rejected
 Look straight at the phone
@@ -4648,6 +4661,7 @@ Noto Sans Arabic, Noto Sans, sans-serif
 November 2026 complaints + October dues
 Now draw 3 lines pressing hard
 Now the elmen default for new designs
+Now, if the goods reached you: open the order, press “Add to the store” and write the count.
 Now: on a tripconfirm request, the head of r.deptId is an actor of the
 Number holder (as shown on the transfer)
 Number of front colours
@@ -4767,6 +4781,7 @@ One design for all
 One item per opening with the profile codes and area × rate — cost and margin never appear in the offer.
 One job for a person or a department
 One line is enough — optional. It goes into the skills review every two weeks.
+One line on top of the order: not here yet, or in the store since a day and who is next.
 One line per unit (instead of one line for the whole design)
 One lot has a different quantity or version, so it is not like for like.
 One minute in the phone settings — so a call shows even when the app is closed.
@@ -5272,6 +5287,7 @@ Pick the driver and the vehicle
 Pick the driver who took it
 Pick the driver, vehicle and time
 Pick the file first
+Pick the item for “
 Pick the item they work on and the job (welding, paint, installation…).
 Pick the item(s) they will work on
 Pick the job order
@@ -5289,6 +5305,7 @@ Pick the project site or a department
 Pick the project — this day has work away from the factory or after the shift
 Pick the project, the day and the vehicle: pickup, microbus or any.
 Pick the real work order for each line — it saves by itself.
+Pick the reason for
 Pick the room (reception, kitchen…)
 Pick the supplier + approve the price
 Pick the supplier and approve the price
@@ -5640,6 +5657,8 @@ Receive together with the store and the head.
 Receive — confirm the technical receipt
 Receive — record the quantities
 Received and waiting for the head — but this order has no lines, so type what you received so it goes into the store.
+Received at the factory ✓
+Received but it did not match
 Received from the client
 Received in the store — last 30 days
 Received into the store
@@ -6013,6 +6032,7 @@ Saves the model on the product and asks the workbench for a Cycles render.
 Say an ask for planning
 Say bars or offcuts, the count and the length. The store takes them from you and hands them to transport.
 Say how much is left so the plan gets right
+Say if you collected
 Say or type the message
 Say what to change in the plan
 Say what you want and it lands on the board
@@ -6274,6 +6294,7 @@ Settle the maintenance custody —
 Settle with the invoice
 Settle with traffic receipts
 Settled — waiting for accounts to review
+Several orders on one trip? Answer for each
 Shaped work is not reduced to a generic rectangular drill pattern. Use the matching joint/glass section; unspecified tool radius or profile remains open.
 Shapes (rectangle / circle / arrow) are in the shapes tool on top.
 Share a file to a project
@@ -6340,6 +6361,7 @@ Site overtime: the people in red did not punch at the site. Only the factory man
 Site purchase refused — the driver goes back to his trips
 Site purchases must enter the store
 Site purchases on the supplier's account
+Site purchases: into the store with one press
 Site snag open for
 Site survey & fabrication sizes
 Six attachments at most
@@ -7231,6 +7253,7 @@ The link works on the hosted system only
 The list comes from the server.
 The list is empty — type the first work and it stays here
 The list is lighter and the phone faster.
+The list marks the work that is already in the store.
 The list was updated — some lines are no longer waiting for you
 The live stream is not reaching this device — pulling the latest messages from the server
 The log did not load.
@@ -7418,6 +7441,7 @@ The other layers fade
 The other pane is clear, same thickness
 The other ready orders of that supplier join by themselves.
 The outside factory's own — never taken from our store
+The outside order says if the store received it
 The outside order: what is done outside and where
 The overtime was rejected
 The owner account cannot be deleted here
@@ -7753,7 +7777,9 @@ The stops and their reasons (broken bit, dust, power…). A job is marked done b
 The store can record the arrival
 The store confirms the delivery from your photos.
 The store handed it to the driver
+The store has not received this work yet
 The store has not taken it yet
+The store has received this work —
 The store keeper records a sale and you are told.
 The store keeper records the sale: kind, quantity, price and buyer.
 The store keeper registers the machine and picks «Responsible».
@@ -7780,6 +7806,7 @@ The supplier brings them to the factory
 The supplier delivered or it came another way — it is recorded «arrived» and the receipt goes to the department head (technical) and the storekeeper (counts and items).
 The supplier delivered or it came without a trip? Record the arrival.
 The supplier gives cash back
+The supplier had not prepared it
 The supplier hands over to the department head and the storekeeper
 The supplier has no location
 The supplier has no phone number — the picture downloads and you send it.
@@ -8043,6 +8070,7 @@ They can only view it now
 They can still send a correction request from their attendance page after the day is closed, and it comes to you as usual.
 They carry «From Codex», and any warning or a missing order shows under them.
 They count as paid and received, with no extra transfer.
+They enter the stock right away.
 They get a copy of where you are now (model, drawings, product record). Your version stays as it is; when they finish it comes back to you to compare and accept.
 They get a notice for every new comment here. Only people who can already open purchases are listed.
 They get it from management. Change it if you like
@@ -8129,6 +8157,7 @@ This is a proposal for you — the final decision is with «Your decision» belo
 This is an estimate to quote from, not a promise by the system. It comes from every department's queue today and the usual durations in the production plans
 This is an indicator from the recorded quality defects, not a verdict — the decision is yours. Only you see this page.
 This is an open-edge cup, not a closed bore.
+This is an urgent site purchase:
 This is for accounts
 This is for the requester
 This is its whole account: the old statement, payments and credit. Its job orders are under «External work».
@@ -8331,6 +8360,7 @@ This topology or joint geometry needs a separate solver
 This transfer is done — here is its photo.
 This transfer is not there now
 This transfer request is not waiting any more — it may be paid or rejected already.
+This trip collects several orders. Answer for each one.
 This trip is already closed
 This trip is over
 This trip is over.
@@ -8865,6 +8895,7 @@ What changed in the files
 What changed vs approved v
 What comes right after it? (optional)
 What delays delivery the most?
+What did you collect? —
 What did you do? (optional)
 What did you find last night, all of it?
 What did you notice? Write it or say it
@@ -8953,6 +8984,7 @@ What will be delivered?
 What will we make?
 What you approved runs by itself on the server every 15 minutes, even when nobody has the system open
 What you decided and its effect
+What you did not get goes back to transport by itself for another trip.
 What you leave empty counts from today.
 What you left for the end is still here when you come back.
 What you received goes straight to the store.
@@ -9247,7 +9279,9 @@ Write the cheque no., bank and due date
 Write the colour code — with no code, write «as the sample»
 Write the colour code, then the profiles: from the store or from your department, with the system and the profile.
 Write the company name
+Write the count of at least one thing
 Write the count that left
+Write the count that really reached you. Zero for what did not.
 Write the count you took
 Write the decision first
 Write the fact first
@@ -10686,6 +10720,7 @@ to the revised offer
 today — department requests are with you now.
 too much is with the supplier.
 took it from the store
+took it from the supplier and photographed the invoice
 tr, .item, .card.mat, .matcard
 transfer now and he brings it, or let him go with what is ready.
 transfer picture(s) waiting for the network — will be sent by itself
@@ -10715,10 +10750,12 @@ waited (drivers / factory opener). The deduction is your decision: record it fro
 waiting for accounts: refund or credit
 waiting for his answer
 waiting for the client for
+waiting for the department head
 waiting for the factory manager
 waiting for the management's transfer
 waiting for the network
 waiting for the owner
+waiting for the quality check
 waiting for the storekeeper
 waiting for the technical approval
 waiting for the transfer
@@ -10974,6 +11011,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 ” is applied to the other units (
 ” is kept on the phone ✓ — it goes when the network is back.
 ” runs past the wall
+” — if it is not in the inventory add it first
 ”: accepted + rejected is more than ordered
 ”: no department and no person
 ”: the arrows make a loop
