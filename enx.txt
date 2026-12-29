@@ -2717,6 +2717,7 @@ Firebase key file (service account JSON) — for notifications
 Firebase key not uploaded
 First Abu Dhabi Bank Misr (FABMISR)
 First part (an amount, or a percent like 30%)
+First say: matching or not matching?
 First sheet of the file. Columns by name in the first row: name (required), unit, description, category, department, minimum, supplier. An item already in the store is not added twice. Stock and prices are not taken from the sheet.
 First time: a warning instead of the deduction
 First-wall drill TIP stop
@@ -6482,6 +6483,7 @@ Start a new drawing — blank paper, or on top of a photo, a PDF page or a proje
 Start another task on this product, in parallel
 Start it from another box
 Start it, value later
+Start of work sentence
 Start paying the factory salaries
 Start the fabrication sizes for
 Start the model from the template
@@ -9134,6 +9136,7 @@ With a finger in the box.
 With a meal — after the factory manager approves
 With a remark (goes back)
 With am / pm the hour goes from 1 to 12
+With its own tune
 With people talking nearby: «Hold to talk» hears only you.
 With purchasing — collecting offers
 With purchasing — getting quotes
@@ -9365,6 +9368,7 @@ Yes, it reached the factory
 Yes, send it to the management
 Yes, that is him
 Yes, the next day
+Yes, there is more
 Yesterday's punches that need a look:
 You agreed to a cash payment
 You agreed — record the transfer
@@ -9608,6 +9612,7 @@ and clients owe you
 and did not come — set the deduction
 and go back to the factory.
 and handed upper pattern require full template.
+and it is being checked. Is there more at the factory that needs a car?
 and match it to our catalog.
 and put on the project's board ✓
 and send it for approval again
