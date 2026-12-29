@@ -1013,6 +1013,8 @@ All suppliers and factories are complete ✓
 All taxable suppliers have their tax details ✓
 All that is left
 All the ink on this page is cleared
+All the other buttons are under “More”.
+All the overtime of this day has been reviewed.
 All these requests are in the cards above.
 All units installed — make the handover report from the order page
 All up to date — nothing changed
@@ -1096,6 +1098,7 @@ An arrow goes to a stage or a task
 An arrow joins two different boxes
 An assumption to try
 An attendance correction is waiting for you
+An attendance file from another program
 An attendance note on the advance request — check before approving or batching. Details on the request.
 An automatic opinion from the system's data — the decision is yours.
 An earlier advance is not paid yet — write the reason for the exception to register it anyway
@@ -1281,6 +1284,7 @@ Ask me about any project, PO or person
 Ask me about this product
 Ask me about this project
 Ask me anything about the factory
+Ask someone to work after hours
 Ask the factory manager for the note
 Ask the head to confirm the item
 Ask the “Digital twin”
@@ -2562,12 +2566,14 @@ Everybody in the meeting will see it is recorded. Start recording?
 Everybody sees «Recording» in red and a guest is told before joining. Each person's voice is recorded on his own device.
 Everyone confirmed — the payout is closed
 Everyone has seen it
+Everyone is one line. Press a name to open the details.
 Everyone on the task will see the picture — use «Hide» for anything private.
 Everyone registered here who stays until
 Everyone seen that day (
 Everyone who can open this purchase is already in
 Everyone who sees the task can write; once he writes he gets the new messages.
 Everyone who took part
+Everyone's hours last week
 Everything counted in your net salary has its own line.
 Everything from that day is already here
 Everything is checked and fine.
@@ -2794,6 +2800,7 @@ For your information — no approval needed.
 Forgot to check out?
 Fork from here (a new conversation from this point)
 Four doors: set documented; synchronised track layout needs installation drawing
+Four numbers on top: present, late, not yet and absent. Press one to see only its people.
 Four pictures at most
 Four-sided wooden drawer:2 screws per T51.7601 catch,4 total606P. Use handed T65.1000.02 template. Ø2.5 pilot from screw source, depth stop established on actual catch/substrate. Do not use the75-degree three-sided-front option.
 Frame cleats + bar connectors
@@ -3089,6 +3096,7 @@ Hours allowed for an approval
 Hours allowed for an urgent approval
 Hours are recorded at once and count towards your salary; the owner is notified of every entry.
 Hours change in attendance only after you press it.
+Hours of the present on running projects
 Hours on an internal manufacturing order count on its project.
 Hours somebody wrote on their project
 Housing and Development Bank (HDB)
@@ -3799,6 +3807,7 @@ Marked on credit ✓ — waiting for management
 Marked paid, then cancelled
 Marked ✓ — add another circle or an arrow, and write next to each number
 Marked ✓ — one quote is enough
+Marks everyone without a state as present
 Mass alone is insufficient: geometry, opening method or hanger space needs review before selecting the fitting.
 Mass checked against current front size, material and handle
 Mass reviewed after size, material or profile change
@@ -4225,6 +4234,7 @@ No other work is affected.
 No outside steps yet. Open a product, tap «🏭 Outside» on the step and write the order.
 No overtime hours recorded for this day yet (the day is not over, or no clock-out).
 No overtime is waiting
+No overtime is waiting for approval on
 No overtime nights this month
 No overtime registered today
 No overtime this week.
@@ -4393,6 +4403,7 @@ Nobody else in this department
 Nobody else yet — send the link or wait for the invited
 Nobody has open work.
 Nobody has seen it yet
+Nobody here on this day
 Nobody in front of any camera right now.
 Nobody in the picture now
 Nobody in this department — tick «all departments»
@@ -4636,6 +4647,7 @@ Now: on a tripconfirm request, the head of r.deptId is an actor of the
 Number holder (as shown on the transfer)
 Number of front colours
 Numbers come from the delivery notes on each work order; what you type by hand counts when it is bigger. Tap a project to edit it.
+Numbers of the day
 OK — I received the products
 OK — it will not be suggested again for this trip
 OK — it will not come back unless the number doubles
@@ -5128,6 +5140,7 @@ People and how to help them
 People are busy on
 People available for the plan
 People from all departments
+People of this day
 People outside the system open the link without an account, type their name and the PIN you set, and wait until you let them in.
 People outside the system open the link without an account, type their name and wait until you let them in.
 People riding (if any)
@@ -5458,6 +5471,7 @@ Punches are saved with the right time from the server. Fix it in the phone setti
 Punches at the studio
 Punches from anywhere — today
 Punches outside the shift
+Punches that were saved or not
 Punches waiting for you to confirm
 Punching has not started
 Purchase container (paints & liquids)
@@ -9063,7 +9077,9 @@ Who has not answered my reminders?
 Who holds the most open tasks
 Who in the department
 Who is absent today with no request?
+Who is here now?
 Who is here now? — short view
+Who is in the factory now
 Who is in today?
 Who is in, who is not and who was late today
 Who is on each vehicle
@@ -9076,6 +9092,7 @@ Who sees this request
 Who sees this task
 Who sees what I write?
 Who should I ask, and what, to be sure?
+Who stays tonight, and on what
 Who talks to you?
 Who usually brings the material?
 Who was paid a meal and stayed, who was paid and left, who stayed with no meal
@@ -9612,6 +9629,7 @@ approved will be skipped.
 approved — on credit, work started
 approved — open a version or start a new one
 arab african international bank
+are still with somebody else to review.
 arrived — waiting for dual receipt
 as if the uncounted part has not started.
 asks are not sent yet — you can change and send them here.
@@ -10925,6 +10943,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 — you could move some.
 — your reward comes with this month's salary.
 “At our factory”: no store receipt and no trip — the department head confirms the work is finished with a photo.
+“Daily attendance” is clearer
 “Department work”: how much is done?
 “Progress”: how far every project is
 “Progress”: the heads' answers
