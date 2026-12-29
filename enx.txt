@@ -1931,6 +1931,7 @@ Corner, glass and sliding · this unit
 Correct a forgotten punch out
 Correct the wrong record with its reason
 Cost and consumption per vehicle
+Cost and profit leave out
 Cost breakdown (per unit)
 Could not add the picture
 Could not answer now — try again
@@ -4465,6 +4466,7 @@ Not available on the website right now
 Not available — the product is still in design, not approved
 Not back at the factory today
 Not bought yet — I need a car to take me first
+Not calculated — the price is yours
 Not cancelled — try again
 Not checked in yet
 Not clear / not one of us
@@ -7847,6 +7849,7 @@ The system (payout time)
 The system checks its screens on people's devices as they work; look problems go to support by themselves
 The system found no difference to calculate from these days and times — decide the amount
 The system found this by itself in the work recorded over the last 90 days — no guessing: these are the numbers behind it.
+The system is not in the library yet: type the rate below, or add the system in «Systems library».
 The system is now white and grey and easy on the eyes. Colour stays only where it matters: late is red, done is green.
 The system is published to ninetystudioz.github.io. That needs a key from the organisation itself. The key is kept on the server only and is never shown again to anyone.
 The system looks at the store, production, purchasing, requests, transfers, trips and support every 30 minutes and lists here what needs action — most important first. You get a summary every morning.
@@ -8589,6 +8592,7 @@ Type the minutes with two digits — like 8:05 or 8:50
 Type the number as it is on the dashboard — from here on the server advances the odometer from the tracker on this base.
 Type the place name
 Type the quantity of at least one line
+Type the rate per m² first, then you can make the quotation.
 Type the reason in the note
 Type the reason in the reply box first
 Type the receiver name
@@ -10825,6 +10829,7 @@ with the one before
 with the same items and prices in the other company's name — a new number, and its prices can change on their own. The quotations are tied as one tender.
 with the week's meals
 with the week's meals — each person on his own wallet. Whoever leaves before 9 pm gets no meal tonight.
+without a price — not in the offer value.
 without an overtime task —
 work back from outside
 work stayed ready outside before pick-up (
