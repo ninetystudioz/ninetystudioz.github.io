@@ -2575,6 +2575,7 @@ Every widget you can have is already there
 Every window: drawing, design, size, quantity, system, glass and fly screen.
 Every working day at 8:30: your late tasks, the ones due today and the ones with no movement.
 Everybody in the meeting will see it is recorded. Start recording?
+Everybody seen that day checked in ✓
 Everybody sees «Recording» in red and a guest is told before joining. Each person's voice is recorded on his own device.
 Everyone confirmed — the payout is closed
 Everyone has seen it
@@ -6100,6 +6101,7 @@ See manufacturer drawing: runner A versus B
 See what is ready in the store, what is on the road and what was delivered.
 Seen in the studio by you and
 Seen on TR-26-341 / RFQ-26-062 (carpentry head Osama Hassan, 2 Nov 10:09).
+Seen, but not checked in
 Sees it by job
 Select a part, then drag a coloured handle
 Select actual basket article; Magic Corner and LeMans are different mechanisms
@@ -8430,6 +8432,7 @@ To scale — real profile widths, sizes in mm
 To send someone to collect a cheque or cash from the client, make the request here.
 To show calls on the screen even when it is locked, allow Ninety «full-screen notifications» in Settings.
 To the store — project not known (issued to projects later)
+Today and yesterday: everybody seen checked in ✓
 Today is not a working day for him
 Today is the weekly rest day — you have no assignment today. To work on a day off, your head of department or the factory manager must give you a task for today or add you to the overtime task.
 Today's brief — start with these
@@ -9474,6 +9477,7 @@ You did not go to “
 You did not punch out on
 You disconnected. Press «Connect» to see and control it.
 You do not approve them yourself.
+You gave this name — check the pictures
 You get a notice for information only, no approval needed.
 You get a notification at 9:35 every working day; the details appear here.
 You get one notice with all the rounds that were sent.
@@ -10592,6 +10596,8 @@ seconds, this computer is signed out.
 seconds: the capture happened about
 see it on the map
 seen by the cameras without punching in
+seen, not checked in
+seen, not checked in: pictures
 sees it in place of «back to the factory» as soon as he is done at
 send to the system
 sent back after the fix
