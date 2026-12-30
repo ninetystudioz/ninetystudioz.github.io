@@ -22,6 +22,7 @@
 #view table.a2-att tr:not(.attdh) td:nth-child(n+7)
 #view table.payfit tbody td:is(:nth-child(5),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(10),:nth-child(11)),
 #view table.payfit thead th:is(:nth-child(5),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(10),:nth-child(11)),
+#view table.paytbl tbody tr
 % after delivery & before installation ·
 % less than this time last month
 % more than this time last month
