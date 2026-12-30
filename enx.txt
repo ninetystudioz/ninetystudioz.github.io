@@ -186,6 +186,7 @@
 , idle: false, idleT: null, snapT: null
 , idle: false, idleT: null, snapT: null, mode:
 , max: false, auto: false, noAuto:
+, not in the salaries
 , noteT: null, lay: null, back: null, uiT: null, uiWas: true, arr: null, hintZ: false
 , ok: false, timer: null, rm:
 , on the client's date
@@ -276,6 +277,7 @@
 . Write the count that really left and take a photo.
 . Write when you left so the day counts.
 . You will get a notice when it is answered or solved.
+. Your decision here is final and is kept in your name.
 . Your head, the factory manager and HR get a notice. Write the reason.
 .', 'It lands as a group of numbered solid parts, with the Move tool ready.') + '
 .', 'No design link yet — import a design from the system first.'))
@@ -594,6 +596,7 @@
 ; the new job goes to the end of the queue. Rest days and holidays are not working days. Nothing is saved.
 ; the technical office writes the real size of each and takes photos.
 ? If it is right press again, if not change the time.
+? It costs him one point, and one more for every working day without an answer, up to 5.
 ? It is in the store
 ? Its files become the work and the other attempts are archived.
 ? Its quotation goes on as usual; the other companies (
@@ -672,6 +675,7 @@ A job of another department
 A job order is repeated
 A late one shows «Late — points deducted», so answer as soon as you check.
 A leave must be asked 24 hours before and approved before the day. The nearest day you can ask for:
+A locked week? «Send to the management» with a word of yours.
 A machine broke down? Open it and tap «Maintenance request» — it goes to the factory manager.
 A man's voice or a woman's — it introduces itself at once so you hear it.
 A mark has no note
@@ -1199,6 +1203,7 @@ Approve it and continue the transfer as usual.
 Approve it for cutting now (it joins the queue and goes to the machine PC)
 Approve it so the maintenance trip opens for the driver.
 Approve model for the main library
+Approve or refuse what waits for you right there. For the others tap «Remind».
 Approve or reject the request
 Approve or return with a swipe
 Approve returning this to the supplier:
@@ -1236,6 +1241,7 @@ Approved — the request is cancelled ✓
 Approved — waiting for the money
 Approved — waiting for the owner's transfer
 Approved — waiting for the transfer
+Approved ✓ and in the salary
 Approved ✓ — back to the accounts
 Approved ✓ — sent to accounts
 Approved ✓ — sent to the management to transfer
@@ -1814,6 +1820,7 @@ Closed automatically — the order already arrived
 Closed by itself after the decision
 Closed by itself — the action is done
 Closed by itself: the employee's number is the payer's own, so it was handed over
+Closed the task without confirming
 Closed — 10 minutes without a tap
 Closes only with a photo of the new licence + its expiry date.
 Closes with a photo of the new licence + its expiry date.
@@ -2229,6 +2236,7 @@ Did that solve it?
 Did the call screen show and ring?
 Did these goods reach the store?
 Did we keep the dates?
+Did you get the meal money?
 Did you receive the
 Did you receive these products from the store?
 Didn't go back to the factory — went on to trip
@@ -2860,6 +2868,7 @@ From punch-in to punch-out the app stays running in the background so calls alwa
 From the PO page ← «Payment difference»: choose a credit on the supplier wallet, or a refund.
 From the approved fabrication sizes
 From the brand's latest product (
+From the camera or the phone
 From the car tracker
 From the client BOQ (
 From the custody of
@@ -3435,6 +3444,7 @@ It counts from your 4 hours.
 It delays no project worked out.
 It delays nobody after it.
 It did not arrive — try again
+It did not get through. Try again or type your question
 It did not open here. Opening it on its own
 It did not open. Try again
 It did not work. Try again
@@ -3472,6 +3482,7 @@ It is on the project's board ✓ — add the department and people
 It is only recorded here, no notification
 It is open until 7 PM. After that, ask the factory manager to record it.
 It is the profile picture. Someone with no picture keeps the letters.
+It is written for you to read before sending
 It is written on the machine and goes by itself to management to be transferred.
 It lists the open projects. Open one to find its place and the people we talk to there.
 It makes no difference now.
@@ -3507,6 +3518,7 @@ It took too long. Ask again
 It understands you better, and remembers a word or name you correct.
 It updates by itself when you leave the app — or tap here
 It uses every project that has numbers. Nothing changes in the system.
+It waited for the
 It was two days after 10:30. From December any arrival after 10:00 costs one day.
 It will be done in our factory
 It will be transferred to:
@@ -3737,6 +3749,7 @@ Long press a place of the ring
 Look at it before you ask for a car.
 Look at the attachment and tell me
 Look at the offer photos and mark each: matches the photo / after inspection / rejected
+Look at the picture and tell me what is in it.
 Look straight at the phone
 Looking for nearby stations…
 Looks like a duplicate — the same supplier and amount is recorded today. If it really is a new purchase, tick the box and send.
@@ -4062,6 +4075,7 @@ New: the “HR assistant”
 New: the “planning assistant”
 Next to a request not yet paid tap «Edit the amount».
 Next to each name, the nights he stayed.
+Next to each: which nights, when it was sent, and why it still waits.
 Next you record receiving the cash: it goes into your custody and the management is notified.
 Night funded for fewer people
 Night meals in a table by department
@@ -4289,6 +4303,7 @@ No overtime nights this month
 No overtime registered today
 No overtime this week.
 No overtime tonight in
+No overtime waits for approval in
 No page was removed or added — the same pages, better arranged.
 No papers on this project
 No payer is set in the settings (the advances payer).
@@ -4777,6 +4792,7 @@ On the board — by
 On the boards page or inside any board tap «Say it» and say what you want, on which project and by when. Inside a project's board you need not name it.
 On the cameras now
 On the credit supplier account
+On the custody page tap «Awaiting confirmation» and the names open.
 On the home page, the «Assistant follow-ups» card: late tasks, orders, buying and requests, each with a ready follow-up message.
 On the iPhone try Portrait from Control Center → Video Effects
 On the machine PC
@@ -4861,6 +4877,7 @@ Only management and the accounts manager see these photos
 Only management and the accounts manager see this
 Only management can lift a compulsory check
 Only the author or owner can delete; main models are owner-only
+Only the management can approve it. Send it up with the reason.
 Only the management changes it afterwards.
 Only the management sees it.
 Only the management sees the picture.
@@ -4874,10 +4891,12 @@ Only the owner or model author can replace this library model
 Only the quality officer accepts.
 Only the quality officer accepts. Send it to him when the work is done, and fix the snags he records.
 Only then can a maintenance order be made on it.
+Only what was left to him
 Only you and Alaa see this page — quantities, no prices.
 Only you and Haitham El-Masry see the numbers. Everyone else sees the names without numbers.
 Only you and Mahmoud El-Behiry see the numbers. Please do not pass them on.
 Only you and Said see this
+Only you can approve or refuse it.
 Only you know the password — the system never shows it. Send it to Midar with the link.
 Only you see this
 Only you, Mahmoud El-Behiry and Haitham see the numbers. Everyone else sees the names.
@@ -5091,6 +5110,7 @@ Overtime approved — no meal: meals closed at 4 pm
 Overtime awaiting approval (not counted)
 Overtime cannot be negative — type 0 or more
 Overtime difference from the overtime review:
+Overtime in a locked week:
 Overtime is now by item and job
 Overtime is now by item and job — pick them in «Tonight's overtime».
 Overtime is registered on its day from «Tonight's overtime»
@@ -5099,8 +5119,10 @@ Overtime on normal days has its own line: the hours you worked, what they became
 Overtime on rest days and holidays has another line: its hours, what they became after × 2, and the money.
 Overtime on the payslip is clearer
 Overtime waiting for approval
+Overtime waiting for approval is now a list
 Overtime waiting for the accounts manager
 Overtime waiting for the factory manager
+Overtime waits for you:
 Overtime with no approval
 Overtime without an overtime task
 Overtime — rest days and holidays
@@ -5674,6 +5696,7 @@ Reason (goes back to accounts)
 Reason (goes to accounts)
 Reason (goes to purchasing)
 Reason (goes to the requester)
+Reason (needed to refuse or change)
 Reason (required — the employee sees it)
 Reason (the requester sees it)
 Reason for refusing (required)
@@ -6142,6 +6165,7 @@ Section widths do not close inside the carcass
 Sections add up to
 See manufacturer drawing: runner A versus B
 See what is ready in the store, what is on the road and what was delivered.
+See who has not confirmed the receipt
 Seen in the studio by you and
 Seen on TR-26-341 / RFQ-26-062 (carpentry head Osama Hassan, 2 Nov 10:09).
 Seen, but not checked in
@@ -6524,6 +6548,7 @@ Space name — e.g. Tarek's office
 Spacing between parts · mm
 Speak close to the phone, in a quiet place.
 Speak now, they hear you
+Speak or send a picture
 Speak to the whole factory
 Speak… and press the mark when you finish
 Speak… it sends when you stop
@@ -6957,6 +6982,7 @@ The assistant can't reply right now — try again in a bit.
 The assistant cannot answer right now — try again in a while.
 The assistant cannot write right now — the numbers below are right and come from the system. Try again in a while.
 The assistant changes nothing by itself: the buttons open the page, the decision is yours.
+The assistant could not read this picture. Try a clearer one.
 The assistant did not accept your account this time — close the system, open it again and retry. If it stays, tell the management.
 The assistant extracts and matches the items…
 The assistant is checking attendance and requests…
@@ -7364,6 +7390,7 @@ The materials list is on the product
 The materials request was deleted by the head
 The materials request was sent
 The materials requests, quotation requests and custody requests you raised — a materials request can be edited before the factory manager approves it, a quotation request before purchasing starts on it.
+The meal money was sent to them and they have not confirmed it. A name goes as soon as he taps «Received».
 The meal payer has no custody — add it on the money page
 The meals request goes to the owner once, as soon as every department answered, or at 3 pm at the latest.
 The meeting is being recorded now
@@ -7512,6 +7539,8 @@ The other ready orders of that supplier join by themselves.
 The outside factory's own — never taken from our store
 The outside order says if the store received it
 The outside order: what is done outside and where
+The overtime was approved
+The overtime was refused
 The overtime was rejected
 The owner account cannot be deleted here
 The owner approved the transfer of
@@ -8093,6 +8122,7 @@ The “Done” button is gone from the overtime review. It was closing it before
 The45 /9.5 pattern is stated in the retrieved Julius Blum GmbH product data for79T8500 /06466533, dated09 December2019. The actual PDF has been visually reviewed. Its date is retained: it does not confirm the latest physical revision or pilot diameter/depth. These crosses remain review marks; no pilot operation or manufacturing release is generated.
 Their contract / PO no. (optional)
 Their dates are estimates until counted.
+Their difference is paid with this month:
 Their order needs no trip: press “Start it, value later” and set the date.
 Their phone sends its place while they are punched in, like the drivers; when a vehicle moves the system sees who is moving with it
 Them — we only send the files
@@ -8183,6 +8213,7 @@ This box does not hang under another
 This browser can't play live
 This browser cannot attach the scan — use file upload
 This browser cannot play the iPhone format (M4A) — try an up-to-date Chrome or Edge
+This browser cannot record. Type your question
 This browser does not support meetings
 This camera records in H.265 — the browser can't show it at top quality
 This camera records in H.265 — the browser can't show it at top quality. For that its recording must switch to H.264 (the disk may hold fewer days).
@@ -8358,6 +8389,7 @@ This phone is not registered for calls yet — close and reopen the app, then tr
 This phone stops Ninety in the background
 This photo is a supplier's invoice / receipt from Egypt (Arabic, maybe handwritten). Read EVERY bought line.
 This photo is reviewed: it must show
+This picture did not open. Try another one
 This picture is not supported — try a screenshot of the transfer
 This place has no location yet. You record it when you arrive — the trip does not close without it.
 This place has no location yet; it is needed before you go on.
@@ -8918,6 +8950,7 @@ Waiting trips with no known place yet:
 Waits for the factory manager
 Waits for the head of transport on the board
 Waits for the manager
+Waits for you now
 Waits for your go-ahead
 Waits until the end
 Walk through it step by step
@@ -8990,6 +9023,8 @@ What do you need back
 What do you need back?
 What do you need to go on?
 What do you need?
+What do you think? Count it or not, and why
+What do you want from the picture?
 What do you want to add?
 What does the supplier do with the difference?
 What does the supplier give back?
@@ -9198,6 +9233,7 @@ Who did what and when — with a step-by-step walkthrough
 Who gets the week's meals
 Who handed them over?
 Who has not answered my reminders?
+Who has not confirmed yet
 Who holds the most open tasks
 Who in the department
 Who is absent today with no request?
@@ -9333,6 +9369,7 @@ Write a description or add a picture
 Write a description or upload a photo first
 Write a reply or a question…
 Write a valid tax number
+Write a word or two
 Write anything missing in the note.
 Write at how many km each item was last done.
 Write at least one item
@@ -9343,6 +9380,7 @@ Write each item's count and photograph the work.
 Write each space of the project (an office, a room, a floor) and put in it the quantity of each product. One product can be split over several spaces.
 Write exactly what is wrong — e.g. it says 1, 24 sides are needed
 Write exactly what you need
+Write hours from a quarter to
 Write how far your work is
 Write it for him now
 Write it in two words
@@ -10338,6 +10376,7 @@ learned from a PetroApp bill
 leave under 24 hours refused
 leave, advances or punches
 leaving with no trip in working hours → alert · back → the driver is reminded to close the trip
+left and were paid, so their days are not in the list
 left for the client
 left in the contract
 left on all contracts
@@ -10563,6 +10602,7 @@ outside their department area
 overtime days are not paid.
 overtime hours in one day is not possible — the limit is
 overtime hours this month
+overtime not approved yet
 overtime: not approved in the review
 ownerOnly — the server already hides ownerOnly requests from the manager), whichever window creates it.
 padding: 6px 10px 6px 6px;
@@ -10596,6 +10636,7 @@ pick them together and transfer once.
 picked for you (the survey's maker) — change it if you like
 picture(s) saved ✓ — the camera is learning him
 pictures from the gate terminal ✓
+pictures in one question
 pictures, 3D, datasheet. No prices.
 pieces (larger than a board) — joints behind dividers
 pieces are longer than the bar — need a joint or a longer bar
@@ -10658,6 +10699,7 @@ requests for the same company in one transfer — total
 requests pending. Plus the last working day
 requests waiting for you
 required; minimum20 mm length
+rest day(s), counted by the punches
 return to the supplier
 returned the copy of
 reviews were not finished in time —
@@ -10834,6 +10876,7 @@ trial — knows your voiceprint and ignores other voices
 trips closed by the system
 try it, add a recording, how strict, or remove it
 two visible cup fixings per79T8500; substrate/sample required
+under a quarter of an hour
 under the rail — short (shirts need 950)
 until it is brought back
 until you bring it back
@@ -10951,6 +10994,9 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 «Final handover» closes the project. In «Projects», tap any stage on a card to mark it done (or reopen it).
 «Later» was used today — update so calls reach you.
 «Parts and properties»: tap any part to see its size and ask for a change in one tap.
+«Picture»: photograph the paper or the chat; the assistant reads it and compares it with the system.
+«Remind» opens his task again and sends him a notice.
+«Speak»: your words are written, you read them, then send.
 «Transfer photos» lists every payment with its picture — tap to enlarge.
 «Your shortcuts» on top of the home page, from the pages you open most.
 · about 40 MB a minute of the factory SIM
