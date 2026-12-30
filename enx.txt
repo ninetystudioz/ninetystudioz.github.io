@@ -1111,6 +1111,8 @@ An automatic opinion from the system's data — the decision is yours.
 An earlier advance is not paid yet — write the reason for the exception to register it anyway
 An earlier advance is still unpaid
 An edit request is already waiting
+An emergency leave now shows by its name
+An emergency permission has its own name too.
 An emergency permission once a month
 An empty cell is estimated from the nearest thickness (with a warning in the calculation).
 An errand needs a person — pick the assignee
@@ -1347,6 +1349,7 @@ Attach the transfer picture
 Attached is purchase order
 Attached is request for quotation
 Attendance & overtime (owner only)
+Attendance and requests say “Emergency leave”, not just “Leave”.
 Attendance follow-up with HR
 Attendance follow-up: chat and closing the day
 Attendance loaded in the app starts at
@@ -7707,6 +7710,7 @@ The room is not square — diagonals differ by
 The round appears by itself on the board on each of these days, same driver, vehicle, time and stops. Haitham checks and sends it.
 The round is empty
 The route is being recorded from the driver phone…
+The rule is the same: once a month, at least an hour before work.
 The rule was not saved — try again
 The rules are counted every month
 The same crew is not free
