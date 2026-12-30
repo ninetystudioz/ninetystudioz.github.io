@@ -652,6 +652,7 @@ A dot before the pen touches
 A draft changes no dates and no running work. Each lot stays on the version it started with.
 A draft is open and this replaces what is in it. Continue?
 A draft with the brand code — finish it in the workbench
+A drawing or a file is missing
 A drawing, a photo of the sizes or a PDF — you can pick several files.
 A driver going to deliver without a note: his request comes to you here.
 A driver is going to a supplier that has another order waiting for your transfer? You are reminded.
@@ -672,6 +673,7 @@ A leave must be asked 24 hours before and approved before the day. The nearest d
 A machine broke down? Open it and tap «Maintenance request» — it goes to the factory manager.
 A man's voice or a woman's — it introduces itself at once so you hear it.
 A mark has no note
+A mistake in an outside order? Send it back
 A movement does not add up — check it
 A nearby station that is not contracted (emergency)
 A new Egyptian voice engine in the call (trial)
@@ -757,7 +759,9 @@ A request came back to you
 A request for this day is still waiting
 A request for this phone is already waiting
 A request is being raised
+A request is waiting for you — advance
 A request of a department with no head comes to you
+A request on this order is waiting for the management
 A request you were typing was not saved (
 A return waits for the factory manager
 A return waits for your approval
@@ -1110,6 +1114,7 @@ An attendance note on the advance request — check before approving or batching
 An automatic opinion from the system's data — the decision is yours.
 An earlier advance is not paid yet — write the reason for the exception to register it anyway
 An earlier advance is still unpaid
+An earlier request is waiting for the management
 An edit request is already waiting
 An emergency leave now shows by its name
 An emergency permission has its own name too.
@@ -1123,6 +1128,7 @@ An item management can change
 An item not on the list
 An opening has no price — set its manual rate first
 An order whose buyer photographed the invoice closes by itself, so there was no receive button.
+An outside order can come back to you to correct
 An outside-work order needs a project
 An update for you
 An «important» or «urgent» task not opened by its assignee within this time is escalated: direct manager / department head → factory manager (the same time between steps). Money tasks and accounts tasks never go to the factory manager: an accounts task goes to the accounts manager, and if it stays unopened for 24 hours it goes to the owner.
@@ -1228,6 +1234,7 @@ Approved — the request is cancelled ✓
 Approved — waiting for the money
 Approved — waiting for the owner's transfer
 Approved — waiting for the transfer
+Approved ✓ — back to the accounts
 Approved ✓ — sent to accounts
 Approved ✓ — sent to the management to transfer
 Approved ✓ — sent to the owner to transfer
@@ -1334,6 +1341,7 @@ At most 6 attachments per message
 At our factory — no store receipt
 At the factory — waiting for the technical receipt (item by item)
 At the project site today
+At the service factory
 At the service factory — it comes back to us (store receipt)
 At the supplier: open this task and tap «Send the price» — supplier and quote photo; the location is saved by itself.
 At the top a green box says «Approved fabrication measurements» with the survey number.
@@ -1449,6 +1457,7 @@ Before the client deadline by
 Before the delivery date by
 Before the last change
 Before the punch: 4 pictures of your face
+Before the work leaves: press “Send back” and write what is wrong. The maker corrects it.
 Before you call, check who holds it.
 Before you move the vehicle
 Before “Collected” every order has its line: “Collected” or “No” with the reason.
@@ -1574,6 +1583,7 @@ Cameras the guard ignores
 Cameras: no more wrong “offline”
 Can wait for tomorrow
 Can't tell / not staff
+Cancel asked — waiting for the management
 Cancel the award? Every company goes back to where it was.
 Cancel the batch — the items go back one by one
 Cancel the edit request?
@@ -1641,6 +1651,7 @@ Category (when the sheet has none)
 Centre closing damper / activator
 Centre rail support (from above)
 Change alert sent to the aluminium head and technical office (rev.
+Change asked — waiting for the management
 Change front type for this unit
 Change sent to the factory — rev.
 Change the check-out time
@@ -1649,6 +1660,8 @@ Change the item the head refused
 Change the linked stock item
 Change the model and effort
 Change the supplier weight
+Change to an outside order
+Change what is needed below. The order changes only after the management approves.
 Changed after the pack was sent — revision
 Changed the advance before approving:
 Changed ✓ — management has the new amount
@@ -1932,7 +1945,10 @@ Corner or alternative topology needs its own connection pattern
 Corner or split back needs a specific joint
 Corner, glass and sliding · this unit
 Correct a forgotten punch out
+Correct the order first, or write what you did
+Correct the outside order
 Correct the wrong record with its reason
+Corrected — waiting for the management
 Cost and consumption per vehicle
 Cost and profit leave out
 Cost breakdown (per unit)
@@ -3038,6 +3054,7 @@ He was notified a moment ago — give it a little time
 He will only get a notification — it will not ring like a phone (old or closed app)
 Head confirmed · no lines — type them and they go into the store
 Head of department: press “Fixed, take a photo” and the photo goes into the chat.
+Head of planning & paint
 Head of transport assigns the trip
 Head — the factory manager decides
 Headers: Content-Type: application/json ; x-intake-key:
@@ -3231,6 +3248,7 @@ If something goes back to the client, press “Return to the client” in the sa
 If something has a remark it comes back to you with the reason.
 If something is left, quality sends it back there with a comment and a photo.
 If something is wrong with your attendance, overtime, a penalty or your pay, tell us here — every step is reviewed and you get the answer.
+If the accounts find a mistake they send it back with the reason, and you get a task.
 If the answer is not in the system (a material price, a supplier) it searches the web and names the source.
 If the browser asks «Open NinetyPC?», allow it — the PC connects in a few seconds
 If the connection drops while you save, just press again. It will not be repeated.
@@ -3419,6 +3437,7 @@ It did not open. Try again
 It did not work. Try again
 It does not fit in the car
 It extracts the items and matches them to the catalog — no prices. Big files can take a minute or two.
+It goes back to
 It goes before every project
 It goes from everybody in the department. Write it again and it comes back as it was.
 It goes from your own WhatsApp — each supplier gets the sheet with his name and a short message. On the phone WhatsApp opens with the picture ready; press «Send», then the next one.
@@ -3426,6 +3445,7 @@ It goes into your custody until you hand it in.
 It goes straight to accounts; after you spend, settle with the receipts.
 It goes straight to the management to pay the supplier on his number; accounts, the factory manager and the store are told — the store receives the items.
 It goes the usual way: department head, factory manager, then you approve it.
+It goes to another factory
 It goes to the factory manager, then the management transfers.
 It goes to the factory manager, then the management transfers. The trip is asked for after the transfer.
 It goes to the head and the factory manager to approve.
@@ -3484,6 +3504,7 @@ It took too long. Ask again
 It understands you better, and remembers a word or name you correct.
 It updates by itself when you leave the app — or tap here
 It uses every project that has numbers. Nothing changes in the system.
+It will be done in our factory
 It will be transferred to:
 It will not show again unless it grows
 Item coded + purchase order
@@ -4563,6 +4584,7 @@ Not sent — try again
 Not sent — try from the dispatch board
 Not sent. No connection, try again
 Not sent. Weak connection? Press send again
+Not sent. Weak connection? Try again
 Not set — meetings run device to device (up to 6 cameras)
 Not set — the confirmation cannot go by itself
 Not specified by reviewed sources
@@ -4570,6 +4592,7 @@ Not started yet — goes back to Bahaa once he punches in
 Not stopped — try again
 Not that many rejected
 Not that much there:
+Not ticked in the overtime review
 Not waiting for a transfer
 Not what I meant — I want to talk about a problem or idea
 Not with «Done» — open it, mark the offers and decide; the task closes by itself.
@@ -4604,6 +4627,8 @@ Nothing changes in attendance or dues until you press «Done». Attendance notes
 Nothing for this day
 Nothing found in what your account can open.
 Nothing here you can see.
+Nothing in the order changed
+Nothing in the order itself changed.
 Nothing in the store for this project. Quality receives and the store counts in first.
 Nothing in this department
 Nothing in this filter.
@@ -4920,6 +4945,7 @@ Open the machine page
 Open the maintenance trip
 Open the note to see the photos and voice.
 Open the office door
+Open the order, press “Edit”, correct it, then “Send for approval”.
 Open the original task
 Open the page and approve, then reload
 Open the pay batch
@@ -5069,6 +5095,7 @@ Overtime on the payslip is clearer
 Overtime waiting for approval
 Overtime waiting for the accounts manager
 Overtime waiting for the factory manager
+Overtime with no approval
 Overtime without an overtime task
 Overtime — rest days and holidays
 Owed on credit (not sent for payment yet)
@@ -5096,6 +5123,7 @@ Paid in cash — record
 Paid into the custody of
 Paid supplier pick-ups, set installations and department requests — urgent first.
 Paid to the custody of
+Paid to the factory
 Paid to the supplier
 Paid to the supplier —
 Paid — attach the picture
@@ -5354,6 +5382,7 @@ Pin to the list
 Pinned by the manager
 Place as a stage with a date
 Place it on the board
+Place of the work
 Placed of each product (of the project's quantity):
 Places learned from where the vehicles stopped (GPS):
 Plan approved, tasks sent
@@ -5743,15 +5772,18 @@ Refuel — pick the vehicle
 Refuelling on this trip
 Refund from the supplier
 Refund from the supplier — cancelled request
+Refuse and send back
 Refuse the proposed solution
 Refuse the transfer picture
 Refused at receipt — with purchasing
+Refused by the factory manager
 Refused — back to accounts
 Refused — back to purchasing
 Refused — fix the quote and save it again from «External work»
 Refused — the price stays as it was
 Refused — the request goes on ✓
 Refused ✓ — the computer is signed out. Change your password.
+Refused ✓ — the order stays as it is
 Refused; whoever recorded it was told
 Register my face now
 Register overtime any time · the meal is for whoever stays until
@@ -5824,6 +5856,8 @@ Request for quotation — new uncoded material
 Request is too frequency
 Request lines not coded in the store yet (
 Request sent — the backup will show in the list within two minutes
+Request to cancel an outside order
+Request to change an outside order
 Requests are on another system
 Requests at last time's price now come straight from purchasing.
 Requests at the last price
@@ -6152,6 +6186,7 @@ Send the drawings to production
 Send the invoice photo —
 Send the link on WhatsApp
 Send the offers for the technical check
+Send the order back
 Send the price for approval
 Send the receipt photo after refuelling.
 Send the request for quotation
@@ -6164,6 +6199,7 @@ Send to Khaled Khamis
 Send to Mr Mohamed
 Send to manufacturing again
 Send to quality again
+Send to the accounts
 Send to the client
 Send to the company — WhatsApp
 Send to the factory manager
@@ -6188,6 +6224,8 @@ Sending back is not available for this request now
 Sending the voice note…
 Sensys and Intermat — Australia, historical catalogue
 Sent at the last price
+Sent back before by the accounts:
+Sent back to correct
 Sent back to fix
 Sent back to purchasing
 Sent back to the head of department
@@ -6213,6 +6251,7 @@ Sent to the head of department
 Sent to the head of transport ✓
 Sent to the management to pay you ✓ — the store will receive the items
 Sent to the management ✓ — due
+Sent to the management ✓ — the order stays as it is until the approval
 Sent to the manager and whoever has it ✓
 Sent to the owner
 Sent to the owner for review
@@ -6239,6 +6278,7 @@ Sent ✓ — check the inbox (and spam)
 Sent ✓ — it opens in Mach3 in a few seconds; the operator starts it
 Sent ✓ — to the factory manager
 Sent ✓ — you will be notified
+Sent, no price yet
 Separate from the Ø5 bore dimension
 Separate — not in the salary
 Sequence: mount mechanisms, fix front brackets, clip front, adjust force, then test motion. Mass selects the fitting; it does not release manufacture.
@@ -6685,6 +6725,7 @@ Take the install team to the site
 Take the photo first
 Take the printed copy, have the client sign it, and press “Delivered” on the trip.
 Take the proof photo
+Take the request back
 Taken from the credit
 Taken from the supplier credit
 Taken out of the tender
@@ -7206,6 +7247,7 @@ The head confirmed — but this order has no lines, so type what you received an
 The head edited the request before the payment — the transfer request is withdrawn until purchasing brings a new quote.
 The head fixes it and it comes straight back to you.
 The head gets the sample back
+The head of planning decides
 The head of the department approves it, then the factory manager.
 The head of the department closes the step
 The head of the department finds his in “Tasks”: fix it and press “Fixed, take a photo”.
@@ -7294,6 +7336,7 @@ The management paid the supplier on his number.
 The management paid the supplier — here is the transfer photo; send it to him.
 The management paid you for the site purchase.
 The management reopened the week for 24 hours
+The management sees what it was and what it is now; once approved it goes to the accounts.
 The management split the request:
 The management transferred the refunded deduction — check your number.
 The map did not load — check that the map key allows the system website.
@@ -7417,7 +7460,11 @@ The order goes back to purchasing as a draft with your reason and leaves «money
 The order goes back to «waiting for the transfer» with the management, who still decide the transfer. The management, purchasing and accounts are told who brought it back.
 The order has moved on — open it again
 The order has not been released to the factory yet — view only until it is.
+The order is a repeat
 The order is approved and ready. Open it → «Transferred — attach the picture».
+The order is at
+The order is back with
+The order is cancelled after the management approves. Until then no offer or payment is recorded on it.
 The order is cancelled and leaves this transfer and «money waiting» (restorable from the trash for 30 days). Purchasing and the requester get the reason.
 The order is cancelled and leaves «money waiting for you» (restorable from the bin for 30 days). Purchasing and the requester get the reason.
 The order is cancelled and leaves «money waiting» (restorable from the trash for 30 days). Purchasing and the requester get the reason.
@@ -7433,6 +7480,7 @@ The order is not released yet — check with the management
 The order is not waiting for a transfer
 The order is recorded as arrived; the technical receipt goes to the department head and the quantities receipt to you.
 The order is released to the departments after the owner's approval and recording the client's transfer
+The order is with somebody else now
 The order leaves «money waiting» and every transfer until you bring it back — find it under «On hold» and on its page. Purchasing is told.
 The order loops — check what must finish first
 The order moved on — not available now
@@ -7440,7 +7488,9 @@ The order of work alone changes nothing
 The order page has “The road of the work”: what is done and whose turn it is.
 The order page has “The road of the work”: where it is and whose turn it is.
 The order says the material is on
+The order stays as it is until the approval, and you get a notice with the answer.
 The order was already paid
+The order was already received or cancelled, so nothing changed
 The order was cancelled
 The order was opened
 The order was paid. Follow the tax invoice for the tax period with the supplier.
@@ -7558,8 +7608,10 @@ The planning manager or management create it.
 The player did not download — weak internet?
 The pre-manufacturing review found problems in
 The previous look — lighter on slow devices
+The price is approved
 The price is fixed by management. If the client needs a discount, request it from the quotation page.
 The price waits for accounts
+The price waits for approval
 The price was already sent
 The price was approved
 The print is numbers kept on this phone only — your voice is not recorded and not sent anywhere.
@@ -7622,6 +7674,7 @@ The quality gate is not on yet — steps close as before.
 The quality officer goes to the supplier, checks the material and photographs it before it is loaded.
 The quality officer has not received these materials yet. Continue anyway?
 The quality officer records his remarks on each product with a photo or a video, and the place is marked.
+The quantity is missing or wrong
 The quantity is not clear
 The quantity must be a whole number
 The quantity receipt is recorded by the storekeeper
@@ -7976,6 +8029,7 @@ The voice note did not upload — the complaint goes without it
 The voiceprint files did not load — back to «Hands-free»
 The waiting trips are fine — nothing better to combine or reorder ✓
 The warehouse is suggested; never more than what is left in the contract.
+The week closed with no final approval
 The week is open for 24 hours
 The weekly overtime review reaches the end
 The wheel at the pen tip
@@ -7986,12 +8040,14 @@ The whole order, once
 The work did not load. Check the connection and try again.
 The work goes to the factory now with no price, and the trip goes to the head of transport. When it is finished you write the value; it needs the approvals before any transfer.
 The work is at our factory
+The work is not described clearly
 The work order is awaiting the owner's approval and the client's transfer before it goes down to the departments.
 The work order is due today or tomorrow
 The work order is late
 The work order is not released to the departments yet.
 The work order people can edit
 The work starts at our factory with no price and no trip. When the department head confirms it is finished you write the value; it needs the factory manager, then the management, before any transfer.
+The work was dropped
 The work was received from the factory
 The workbench has the new data ✓
 The workbench is not available right now
@@ -8065,6 +8121,7 @@ These buttons were not showing on phones for a few days — fixed now.
 These changes were made by hand on the model on the screen. Apply them to the file itself with exactly these sizes:
 These choices belong to this unit. Drawings/cut sizes follow dimensions; sample and machining release are separate.
 These choices stay on this phone only. «My 4 most opened» is counted on your phone, sent to nobody, and adjusted once a day.
+These days are not in the salary until they are approved.
 These fabrication sizes are not approved yet — preview only; purchases open after approval.
 These hours are separate, not part of the
 These orders have no lines — type each line and its count so it goes into the store under «Work back from service factories».
@@ -8804,6 +8861,7 @@ Waiting for the head · no lines
 Waiting for the head's confirmation
 Waiting for the host to join…
 Waiting for the host to let you in…
+Waiting for the management
 Waiting for the management's transfer
 Waiting for the manager’s approval
 Waiting for the network — it is sent by itself as soon as the network is back, and counts only once it reaches the server.
@@ -9164,6 +9222,8 @@ Why ignore it? (it is recorded)
 Why is it going back? (defect, wrong item, extra…)
 Why is this photo right?
 Why move with something missing
+Why? (the accounts see it)
+Why? (the maker sees it)
 Wide-angle main mounting plates: additional wood screw
 Wide-angle main plate: extra wood screw still required
 Width exceeds reviewed track stock
@@ -9266,6 +9326,7 @@ Write at least one task
 Write at least two names
 Write each item's count and photograph the work.
 Write each space of the project (an office, a room, a floor) and put in it the quantity of each product. One product can be split over several spaces.
+Write exactly what is wrong — e.g. it says 1, 24 sides are needed
 Write exactly what you need
 Write how far your work is
 Write it for him now
@@ -9376,6 +9437,7 @@ Write what the sample is
 Write what the trip is for
 Write what was solved
 Write what you bought
+Write what you did (needed: nothing changed)
 Write what you want and Codex follows it
 Write when each item was last done: at how many km, or the date. Without it the alert counts from zero and comes out wrong.
 Write when you left
@@ -9386,6 +9448,8 @@ Write why it goes back
 Write why it is rejected
 Write why it is urgent
 Write why there are fewer
+Write why you want the change
+Write why, so that he can correct it
 Write your proposal for management…
 Write your proposal, or the part you agree with, first.
 Write your question first.
@@ -9417,6 +9481,7 @@ Yes, it is him
 Yes, it is me
 Yes, it reached the factory
 Yes, send it to the management
+Yes, something was paid
 Yes, that is him
 Yes, the next day
 Yes, there is more
@@ -9503,6 +9568,7 @@ You now have your list of service suppliers
 You pressed “arrived” here
 You reached this hour’s message limit — try again a bit later
 You read a client's BOQ / tender specification for a manufacturer of outdoor & site furniture, aluminium and wood works (Ninety Fabrication).
+You refused it before because
 You said not received — if the money arrives, tap «Received».
 You said: can't tell
 You said: this is
@@ -9601,6 +9667,7 @@ Your voiceprint is saved on this phone
 Your word on the reviewer's suggestions
 Your word to management
 Your work-hours place isn't being sent
+Your “Edit” and “Cancel” are now a request to the management. Write why and send it.
 Yours only — connected to the system with your rights
 Zone height, or zero to distribute
 Zone heights do not close /
@@ -9954,6 +10021,7 @@ e.g. the same chair without the backrest, 1600 long
 e.g. the shear is down
 e.g. the steel supplier — Obour
 e.g. the supplier changed the price
+e.g. the wrong project was written
 e.g. to review the allowances
 e.g. top Egger H1145, legs matt black
 e.g. two more welders are coming
@@ -10605,6 +10673,7 @@ seen, not checked in: pictures
 sees it in place of «back to the factory» as soon as he is done at
 send to the system
 sent back after the fix
+sent back by the accounts, now corrected
 sent from the punch page
 sent to the factory manager to approve first — then it goes to purchasing
 sent to the head of department
@@ -10724,6 +10793,7 @@ tiny muted nffan nffan-ok
 tk-b tk-bot nfat-s nfat-req
 tk-b tk-bot nfat-s nfat-req nfat-task
 to confirm he has the cheques
+to correct; then the management approves and it returns to you.
 to finish a day earlier
 to hand it over
 to manufacturing? The aluminium head and the factory manager get a task with the drawings and the cutting list (no prices).
