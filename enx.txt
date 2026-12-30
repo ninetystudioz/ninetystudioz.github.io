@@ -26,6 +26,7 @@
 % less than this time last month
 % more than this time last month
 % of the project was supplied, so the same share of this payment is due
+% over the usual. The management and the factory manager were told.
 % supplied — due when the rest is supplied
 %%i in ('where node') do (set
 %) or stuck in a department past the usual · purchases stuck
@@ -138,6 +139,7 @@
 ), so turning to the next one finds it already live ---- */
 ), then oldest first. Tell me who to start with — type or talk — or tap a name.
 ). Are you sure you are leaving?
+). Check it, or tick the box if the meter was replaced
 ). If it is right, press again.
 ). It will be flagged as «arrived without it» and the transport manager closes it.
 ). This lot stays on
@@ -3296,6 +3298,7 @@ If you are on overtime tonight, a card shows at the top of «My portal».
 If you are sure, tap «Yes, add it» and it is saved.
 If you can't find something, tell support.
 If you check out less than an hour after checking in,
+If you come late, the first 8 hours from your arrival are normal work and overtime starts after them. In at 11? Your overtime starts at 7 PM.
 If you have a message or a paper from the supplier, press “Add the agreement”.
 If you need money on the job (breakdown, fuel outside PetroApp, tolls, loading): tap «Emergency cash».
 If you still don't see them, close the app and open it again.
@@ -3504,6 +3507,7 @@ It took too long. Ask again
 It understands you better, and remembers a word or name you correct.
 It updates by itself when you leave the app — or tap here
 It uses every project that has numbers. Nothing changes in the system.
+It was two days after 10:30. From December any arrival after 10:00 costs one day.
 It will be done in our factory
 It will be transferred to:
 It will not show again unless it grows
@@ -3579,6 +3583,7 @@ Last place of each person that day:
 Last test did not ring
 Last update from the machine:
 Last update from the machine: just now
+Late after 10:00 is now one day only
 Late arrival or early leave
 Late for a Friday task? The factory manager decides.
 Late order, not routed:
@@ -3623,6 +3628,7 @@ Length and width at least 150 mm, thickness above zero
 Length in metres (if needed)
 Length mm (along grain)
 Less than the last count — a running count never goes down. Correct the first one if it was wrong
+Less than the last one (
 Less waste by mixing lengths:
 Let Codex fix them
 Let Codex prepare what is missing
@@ -6478,6 +6484,7 @@ Someone wants to sign in to your account
 Someone who punched out after 6 pm (an hour after the shift) without approved overtime and completed his hours: only the shift hours count until his department head approves. Leaving before that gives no extra hours. Approved, it becomes overtime and goes on to the overtime approval (factory manager → accounts manager).
 Something at work is bothering me
 Something bothering you at work, or an idea? The assistant listens.
+Something came up? Ask for a permission before the day starts. You have 4 paid hours a month.
 Something else? Write it (optional)
 Something failing on several people's screens:
 Something here did not pass quality and the store
@@ -6704,6 +6711,7 @@ Take a photo or a video, write or say your remark, and tap the photo to mark the
 Take a photo or choose a file
 Take a photo — the driver going to the supplier collects it from you first.
 Take a photo — the head gets a notice to collect it from you.
+Take a picture of the meter
 Take a picture of the supplier's receipt — it is kept on the order.
 Take a screenshot first, then pick it from your photos
 Take a screenshot on your phone first, then pick it from your photos
@@ -6723,6 +6731,7 @@ Take out the return for the supplier
 Take photos of the receipts
 Take the install team to the site
 Take the photo first
+Take the picture first
 Take the printed copy, have the client sign it, and press “Delivered” on the trip.
 Take the proof photo
 Take the request back
@@ -7197,6 +7206,7 @@ The factory manager's overtime goes to accounts
 The factory manager's own request — approved automatically
 The factory microphone is live
 The factory microphone is not open for you
+The factory's electricity meter
 The factory's internet is down; we keep trying
 The factory's quote, price and deposit are with accounts
 The factory's tools (sharpening, repairs)
@@ -7368,6 +7378,7 @@ The message is ready
 The message is ready — one tap sends it from your WhatsApp.
 The message is written in the supplier's chat by itself, and the picture is copied.
 The metal finish is set (powder / RAL / galvanised)
+The meter was replaced by a new one
 The microphone did not respond — try again
 The microphone does not work from here
 The microphone does not work on this device
@@ -7431,6 +7442,7 @@ The number is right — continue
 The number must be an 11-digit Egyptian mobile
 The number must be whole
 The number of complete sets is unknown until every part is counted.
+The number on the meter
 The number we measure
 The number you transferred to (saved for the factory)
 The numbers come from the delivery notes recorded on each work order. Tap a project to see its items.
@@ -7961,6 +7973,7 @@ The token goes to the server once and is never shown again — the server pulls 
 The token is not from the Codemagic account that has the Ninety app
 The token is saved on the server only and never shown again. Never send it in a chat or to anyone.
 The top one gets the people first. Move them, then work it out.
+The total use in kWh, the number that grows every day. Not the card balance.
 The tracker clock is
 The tracker is asleep — the command is queued and runs when it wakes (every 5 s)
 The tracker is connected but has no GPS fix (garage / tunnel / covered spot) — this is the last known place
@@ -8367,6 +8380,7 @@ This project is closed or not here
 This project is for its team only
 This project predates the cards.
 This project was delivered or cancelled and is no longer in current work.
+This reading was not written that day.
 This record comes from
 This recording is far from your print — not added. If it really is your voice, remove the print and record it again.
 This refuel is not available to you
@@ -8770,6 +8784,7 @@ Use my computer (rule 10d): run
 Use my current location
 Use my current location (while at the office)
 Use my current place
+Use of a working day
 Use of the screens — totals
 Use the Blum MOVENTO/TANDEM drilling template for handed locking devices. Verify fastener, pilot depth and clearances on actual 16 mm substrate. Do not infer CNC points from an illustration.
 Use the existing item:
@@ -9377,6 +9392,7 @@ Write the new size in «Size / spec» — or use an existing size.
 Write the note for this number
 Write the note or add a photo / voice
 Write the number of at least one item
+Write the number on the meter
 Write the phone or username
 Write the place — e.g. the lamp shop in Obour
 Write the price of each line
@@ -9387,6 +9403,7 @@ Write the quantity going back
 Write the quantity to return
 Write the quantity to return per item (not more than received). The storekeeper confirms the goods left — then the stock goes down and the return is recorded in our favour on the supplier account.
 Write the quantity you need
+Write the reading first
 Write the real size of each opening to the mm and photograph each.
 Write the reason (at least 5 characters)
 Write the reason clearly, such as «I forgot to punch when leaving»
@@ -9479,6 +9496,7 @@ Yes, I did not go
 Yes, check on me
 Yes, it is him
 Yes, it is me
+Yes, it is right
 Yes, it reached the factory
 Yes, send it to the management
 Yes, something was paid
@@ -10299,6 +10317,7 @@ items for one transfer
 items into one transfer —
 items short in store
 items to the order? Catalog items are linked to the product right away.
+kWh a day (the last 5 readings).
 kept as a credit with the supplier
 kept on the phone
 kg from the real cutting list × (1 + waste) × price/kg; glass at cutting sizes; transport shared by area; overheads as a share of direct cost.
