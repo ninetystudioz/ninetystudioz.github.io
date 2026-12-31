@@ -653,6 +653,7 @@ A delivery trip now carries a note
 A delivery trip with no note does not start; the request goes to the factory manager by itself.
 A department + days; the dates are worked out
 A department head's own punch comes straight to you.
+A department says «finished», quality receives them, then the store counts them in and the number shows here.
 A department's work goes outside
 A desktop app that opens the system in its own window — and if you design, the workbench uses your programs (SolidWorks, AutoCAD…).
 A divider splits the selected cell in two; sizes are axis to axis. Drag the blue lines or type the size.
@@ -1017,6 +1018,7 @@ All clear — nothing needs follow-up right now ✓
 All cutting/drilling/edgework before tempering when tempered glass is selected
 All dimensions in mm. A3 landscape. NTS; use dimensions, never measure this page.
 All good ✓ — nothing needs a retry
+All in the store
 All is moving — nothing waits for you
 All items are in the order
 All lines are received — you can only add lines.
@@ -1140,6 +1142,7 @@ An item management can change
 An item not on the list
 An opening has no price — set its manual rate first
 An order whose buyer photographed the invoice closes by itself, so there was no receive button.
+An order with no client. What is finished goes into the store, and later contracts are taken from it.
 An outside order can come back to you to correct
 An outside-work order needs a project
 An update for you
@@ -1765,7 +1768,9 @@ Choose a file or type the token
 Choose a product, overtime or an absence
 Choose a supported soft-close runner /
 Choose at least one advance
+Choose at least one department
 Choose from the actual fitting, not leaf hand. Pilot and screw engagement are not released.
+Choose the contract and write the number
 Choose the custody to send to
 Choose the cutting file
 Choose the department and write at least one task
@@ -1870,6 +1875,7 @@ Collected from the client
 Collection approved — go collect
 Colour / code matches the approved sample
 Colour and finish are not chosen yet
+Colour or model (optional)
 Colour, system and glass
 Colours and materials wanted:
 Colours and swatches from the Al Dawlia 21 website — the real colour may differ slightly from the screen.
@@ -3357,6 +3363,7 @@ In the menu you will find “Tonight’s overtime”. Tick who is staying, choos
 In the permission request tick «Emergency permission».
 In the side menu «CNC machine»: the cutting queue and the machine right now.
 In the side menu «Face review»: camera pictures of your days.
+In the store before
 In the store now
 In the store — head
 In the store — quality
@@ -4151,6 +4158,7 @@ No computer linked yet. Follow the steps above.
 No connection to the server
 No connection to the server — close the app and open it again
 No connection to the server — try again
+No connection, try again
 No contacts or place recorded for this project yet
 No continuous back: racking brace and connections required
 No contract value recorded, so due and left are not counted.
@@ -4287,6 +4295,7 @@ No older versions yet.
 No one by that name
 No one you can give points to
 No open aluminium orders — make a new one
+No open contract has this product now. When a new contract with it is released, it shows here.
 No open elmen quotation — create one first
 No open kitchen orders
 No open look problems.
@@ -4656,6 +4665,7 @@ Note on this change (optional)
 Note with photos / voice — open the chat
 Noted — it goes into the skills review
 Notes are for you only — the assistant adapts to them; the person never sees them and they are never used for evaluation. Conversations are not shown here; what a person agrees to send reaches you in Support.
+Notes for the departments (optional)
 Notes not delivered yet
 Notes: pipes, tiles, dropped ceiling, narrow access for the van…
 Nothing approved in the last 30 days.
@@ -4671,6 +4681,7 @@ Nothing in the store for this project. Quality receives and the store counts in 
 Nothing in this department
 Nothing in this filter.
 Nothing in this section yet.
+Nothing in this stock now
 Nothing is blocking this project now ✓
 Nothing is coming from quality now
 Nothing is due now
@@ -5643,6 +5654,7 @@ Put the items into the store from the task — «Done» works only after that.
 Put the paper on a dark surface and shoot from above in good light.
 Put the purchase order on hold
 Put the workbench files back as they were before this reply? What was made after it is removed from the workbench (older versions are kept).
+Put them back in stock? The contract will not find them in the store after that.
 Put them in departments
 Put them on the product as «Product file v
 Putting it on the board…
@@ -6253,6 +6265,7 @@ Send to quality again
 Send to the accounts
 Send to the client
 Send to the company — WhatsApp
+Send to the departments
 Send to the factory manager
 Send to the head
 Send to the management
@@ -6517,6 +6530,7 @@ Some products are missing checklist items — they will be sent anyway.
 Some snags are not fixed yet
 Some suppliers bring the goods to the factory with no trip; you get a notice with the supplier and the order number.
 Some tasks were not sent — try again
+Some work orders now have no client: they are made and put in the store, and later contracts are delivered from them. The word «Stock» is beside their number.
 Somebody in the factory
 Someone called you about a task and you answered? The task opens while you talk.
 Someone else saved a newer copy — refresh before you go on
@@ -6663,6 +6677,7 @@ Still waiting for the quality acceptance of
 Stitching straight and strong
 Stock / consumables (no project)
 Stock code (if kept)
+Stock orders for the store
 Stock perimeter trim per side · mm
 Stock reorder levels and trip order
 Stop and go back
@@ -6763,7 +6778,10 @@ Take a picture of the supplier's receipt — it is kept on the order.
 Take a screenshot first, then pick it from your photos
 Take a screenshot on your phone first, then pick it from your photos
 Take and upload photos as you always do; there is no new step.
+Take for this contract
+Take from general stock
 Take from the department
+Take from the stock for
 Take it at the same stop —
 Take it out of the plan
 Take it out of the tender
@@ -6903,6 +6921,10 @@ Thanks to whoever reported them through support.
 Thanks — recorded as received ✓
 That box is already linked to it
 That call was not found — here are your calls
+That contract does not have this product
+That contract has all of its pieces
+That contract is closed. Choose another
+That contract needs only
 That custody is not yours
 That day has passed
 That day is not a working day
@@ -6919,6 +6941,7 @@ That picture is old. Take one now with the camera
 That point is outside Egypt — try again.
 That request is not waiting for you now
 That request was taken already
+That stock is not there
 That trip is no longer available
 That trip is no longer waiting
 That was a long one — press the mark to start a new one
@@ -7559,6 +7582,7 @@ The order was already received or cancelled, so nothing changed
 The order was cancelled
 The order was opened
 The order was paid. Follow the tax invoice for the tax period with the supplier.
+The order's page says how many are in the store out of the number asked for, and how many are there now.
 The other layers fade
 The other pane is clear, same thickness
 The other ready orders of that supplier join by themselves.
@@ -8203,6 +8227,7 @@ These hours are separate, not part of the
 These orders have no lines — type each line and its count so it goes into the store under «Work back from service factories».
 These parts are saved on the product — counts are per one product.
 These payments are not waiting for a transfer now
+They are on a delivery note, so they cannot go back
 They are the same PDF files on the product, shown as their own tab.
 They are uploaded as working files inside the workbench (the product is not a draft, or no delivery permission).
 They are used for safety, to verify check-in and check-out, and to know who was where in the factory and when.
@@ -8221,6 +8246,7 @@ They have open tasks. If you are standing at the site now, tap the button — wh
 They have the material
 They land on the planning boards, to add the department and people.
 They open the link without an account, type their name (and the PIN if you set one) and wait until you let them in. The link works as soon as you press «Create the meeting».
+They will be ready in the store for that contract; then make the delivery note as usual.
 They will not show in the phone's log
 They write the reason and the order goes back to a draft.
 Think it through or remind someone about this
@@ -9377,6 +9403,7 @@ Work it out now
 Work mode is off
 Work mode is on
 Work mode on the Android app
+Work on them like any order: the department starts its stage and asks for materials, quality receives, and the store counts them in.
 Work order from the survey
 Work order not found
 Work records the company must keep by law (attendance, payroll, tasks) stay with the company only.
@@ -9572,6 +9599,7 @@ Yes, it is him
 Yes, it is me
 Yes, it is right
 Yes, it reached the factory
+Yes, put them back
 Yes, send it to the management
 Yes, something was paid
 Yes, that is him
@@ -10784,6 +10812,7 @@ send to the system
 sent back after the fix
 sent back by the accounts, now corrected
 sent from the punch page
+sent to the departments and the factory manager ✓
 sent to the factory manager to approve first — then it goes to purchasing
 sent to the head of department
 sent to the owner
