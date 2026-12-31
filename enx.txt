@@ -1042,8 +1042,10 @@ All up to date — nothing changed
 All vouchers from every work order
 All workbench skills are available — the owner has not picked brand skills yet
 All your departments answered
+Allow all the time
 Allow for this conversation
 Allow location for the app so the trip is recorded — Settings → Ninety → Location
+Allow only while using the app
 Allow the app to use the microphone
 Allow the app to use the microphone in the phone settings
 Allow the app to use the microphone in the phone/browser settings.
@@ -1874,6 +1876,7 @@ Colours and swatches from the Al Dawlia 21 website — the real colour may diffe
 Column pitch232; vertical row separation32
 Column widths do not close /
 Combined corner gap/bumper · mm
+Come back to the app
 Coming in or leaving?
 Coming in — check in
 Commands go to the tracker through Traccar
@@ -2981,6 +2984,7 @@ Goes through the normal purchasing cycle.
 Goes to the factory manager and the chosen department heads, and into the project chats.
 Goes to the purchase order comments and reaches everyone on it.
 Going back saves the current one as an older version first.
+Going on to the punch…
 Going out with a vehicle?
 Going to the site — check-out must be at the site
 Good, as approved sample
@@ -3178,6 +3182,7 @@ How was it paid?
 How will it be paid?
 How will it get here?
 Häfele: top thickness 16 or 19 mm
+I agree, open the permission
 I already stock this — link it
 I am at the site now — pin it
 I am driving this vehicle
@@ -3485,6 +3490,7 @@ It is deleted forever
 It is in the amount box — check it and approve.
 It is inside a pay batch
 It is on the project's board ✓ — add the department and people
+It is on, thank you
 It is only recorded here, no notification
 It is open until 7 PM. After that, ask the factory manager to record it.
 It is the profile picture. Someone with no picture keeps the letters.
@@ -3731,14 +3737,17 @@ Loading your attendance from
 Loading your data — one moment…
 Local preview: Codex Business is not connected here. The examples below do not call an account or interpret your description.
 Locating you during the shift — stops by itself at punch-out
+Location in work hours
 Location is allowed «while using» only, so the app can't send your place while it is closed.
 Location is off for the app
 Location is off for the app.
 Location is off on his phone
+Location is still off for the app.
 Location link (if any)
 Location must be on so the punch is saved with its place — turn on location (GPS), allow it for the app, then try again
 Location not available — you can still send
 Location on the map
+Location «all the time» is now needed before a phone punch
 Lock the screen now
 Locked for an hour after too many wrong tries
 Locked — the drawing goes on top
@@ -4828,6 +4837,7 @@ Once its price is approved, a purchase order goes on with no transfer before del
 Once on this phone — so a call shows on the screen even when the app is closed.
 Once only, and only the management sees the pictures. Not needed from who punches at the door terminal.
 Once only, half a minute, and you will not be asked again.
+Once only; you will not be asked again.
 Once orders have a «baseline» and finish, planning accuracy shows here.
 Once per server. You get a code to enter on the ChatGPT page.
 Once projects have a «baseline» and close phases, planning accuracy shows here.
@@ -4983,6 +4993,7 @@ Open the order, press “Edit”, correct it, then “Send for approval”.
 Open the original task
 Open the page and approve, then reload
 Open the pay batch
+Open the phone settings
 Open the project and you will find «Contacts»: the name, the role and the number.
 Open the project on the desk (
 Open the project, press “Work is finished — call quality” and write the number.
@@ -5466,6 +5477,7 @@ Preparing the installer for your account…
 Preparing the purchase order…
 Press a place on the model and write your note
 Press any page while it loads and it opens as soon as loading ends.
+Press the button below
 Press the first point. Near a corner it snaps to it
 Press the mark or the microphone to talk
 Press the seat part
@@ -7269,6 +7281,7 @@ The first delivery made this way appears here with its photos and place
 The first order you make with one of them puts it on your list.
 The first part stays in this request; the rest becomes a second request waiting for the transfer.
 The first report is written on Sunday morning.
+The first time you punch from the phone it asks you to open the location permission. Once only.
 The first time you punch from your phone we ask for 4 pictures: front, right, left and down.
 The fixed light is too narrow for this fan opening — make it wider or pick a smaller fan.
 The fixed part must be less than the
@@ -7597,6 +7610,7 @@ The phone fingerprint is set up again by itself at the first punch from here —
 The phone must be an 11-digit Egyptian mobile
 The phone punch did not work
 The phone refused — allow the microphone for the system in Settings
+The phone refuses? Punch this once
 The phone will ring in a few seconds. When you see the call screen come back here (or tap «Answer»).
 The photo arrives sooner and uses less of your data plan.
 The photo did not open, try again
@@ -7710,6 +7724,7 @@ The project's idea board
 The punch card and urgent alerts still show at once.
 The punch comes first, and under it the buttons you use in your work every day.
 The punch is not recorded yet — the pictures come first
+The punch is not recorded yet. Turn location on first, or use the gate terminal.
 The punch is waiting for the network
 The punch itself stays — only the hours follow this time after the final approval. After 9 PM it counts to 9 PM only.
 The punch outside the shift was rejected
@@ -9667,6 +9682,8 @@ Your account is on
 Your account was deleted and you are signed out
 Your advance was stopped
 Your app reads the vehicle positions from this link (read-only). Keep it to yourself — if it leaks, make a «new key» and the old one stops working.
+Your approximate place is sent about every 10 minutes from 9 AM to 9 PM, and later only when you have an installation or overtime. It proves your attendance and overtime if a punch is disputed. It is erased after 7 days and only the management sees it.
+Your approximate place is sent from 9 AM to 9 PM, and only the management sees it. The gate terminal works for everybody as before.
 Your assistant and the system brain are now one
 Your assistant follows up — smarter
 Your assistant now follows up for you
