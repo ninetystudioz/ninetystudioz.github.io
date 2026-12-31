@@ -1697,6 +1697,7 @@ Change the model and effort
 Change the supplier weight
 Change to an outside order
 Change what is needed below. The order changes only after the management approves.
+Change who he is
 Changed after the pack was sent — revision
 Changed the advance before approving:
 Changed ✓ — management has the new amount
@@ -2862,6 +2863,7 @@ For each input string return its translation into the OTHER language: Arabic →
 For each item return: ref (the client's item number), desc (short, max 200 chars), qty (number or null), unit, specs (materials / finish / standards, max 300 chars), dims (sizes if written), match:
 For each project: move the percent, say when you will finish and what you need. It takes a minute.
 For example: closing in 10 minutes
+For example: paint supplier, client, truck driver
 For example: the department needs it, or the count is wrong
 For hard problems, slower
 For high-set doors, STB11 guide may be lowered4 mm if needed; this is not a new drilling row
@@ -3098,6 +3100,8 @@ He gave it back in cash — into my custody
 He gets a notice to write his answer, then Said agrees. Nothing reaches the salary before that.
 He hands it to
 He has no open rounds
+He is in «Outsiders»: his picture, the times and the cameras he passed.
+He is staff, take him off
 He left and cannot confirm in the app. Write how and when he got it — it is saved with your name.
 He still works here — he confirms himself
 He was notified a moment ago — give it a little time
@@ -4550,6 +4554,7 @@ Nobody on this task can be called
 Nobody on this work can be called
 Nobody registered for tonight yet
 Nobody said how much is left, so no guessing:
+Nobody was marked that day
 Nobody with that name
 Nobody wrote how much is left in:
 Nominal geometry permits a trial; sample verification remains required.
@@ -4583,7 +4588,6 @@ Not bought yet — I need a car to take me first
 Not calculated — the price is yours
 Not cancelled — try again
 Not checked in yet
-Not clear / not one of us
 Not closed — try again
 Not completed — try again
 Not confirmed yet — the amount stays
@@ -4606,6 +4610,7 @@ Not finished — not paid
 Not fixed — try again
 Not for this material
 Not found among the people you can assign:
+Not from the factory
 Not fully recorded — contact support before trying again
 Not fully saved — contact support before trying again
 Not fully saved — try again
@@ -6166,6 +6171,7 @@ Saved ✓ — accounts were told
 Saved ✓ — all your work on this project is saved
 Saved ✓ — it plays at its time
 Saved ✓ — no network to check right now
+Saved ✓ — not from the factory
 Saved ✓ — on the factory's account
 Saved ✓ — steps copied to
 Saved ✓ — testing the connection…
@@ -9396,6 +9402,7 @@ Who has not confirmed yet
 Who holds the most open tasks
 Who in the department
 Who is absent today with no request?
+Who is he? (if you know)
 Who is here now?
 Who is here now? — short view
 Who is in the factory now
@@ -9665,6 +9672,7 @@ Write what you want and Codex follows it
 Write when each item was last done: at how many km, or the date. Without it the alert counts from zero and comes out wrong.
 Write when you left
 Write who handed them over
+Write who he is
 Write who received it
 Write who took them
 Write why it goes back
