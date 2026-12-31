@@ -6425,6 +6425,7 @@ Show me the plan with it
 Show or hide amounts
 Show the full board
 Show the main ones only
+Show the older ones (
 Show them one by one
 Showing the first 300 rows
 Shown only to the people on this job
@@ -7638,6 +7639,7 @@ The picture does not match:
 The picture goes to support only — use «Hide» for anything private.
 The picture is added — waiting for the owner
 The picture is being checked…
+The picture is kept — it is ready in the window; check it and press the button.
 The picture is needed
 The picture is not available right now
 The picture is on the PO page.
@@ -8030,6 +8032,7 @@ The token goes to the server once and is never shown again — the server pulls 
 The token is not from the Codemagic account that has the Ninety app
 The token is saved on the server only and never shown again. Never send it in a chat or to anyone.
 The top one gets the people first. Move them, then work it out.
+The total differs from what reached you. Tell support.
 The total use in kWh, the number that grows every day. Not the card balance.
 The tracker clock is
 The tracker is asleep — the command is queued and runs when it wakes (every 5 s)
@@ -8041,10 +8044,12 @@ The trackers in the vehicles report to your Traccar account and the system reads
 The transfer does not match
 The transfer does not match — sent to the owner to review
 The transfer for advance batch
+The transfer is not recorded yet —
 The transfer picture is being checked…
 The transfer picture is required — nothing is recorded yet
 The transfer picture is uploaded and attached
 The transfer picture was downloaded — drag it into the supplier's chat
+The transfer picture you uploaded at
 The transfer request to
 The transfer waits for the invoice photo. Open the task and press “Add the invoice photo”.
 The trial stops by itself after 30 days; then you see whether the number improved.
@@ -8312,6 +8317,7 @@ This is only a count. No points or deductions come from it.
 This is the bank's message
 This is the first stage — move the plan start from «Start & delivery»
 This is the last invoice — custody settled
+This is the picture you uploaded at
 This is the plan. Start?
 This is the requester's task
 This is the sign-in for the supply-tracking link
@@ -9847,6 +9853,7 @@ approved — open a version or start a new one
 arab african international bank
 are still with somebody else to review.
 arrived — waiting for dual receipt
+arrived, but the page reloaded before it was recorded.
 as if the uncounted part has not started.
 asks are not sent yet — you can change and send them here.
 asks for more permissions
@@ -10584,6 +10591,7 @@ of them shown above
 of them still waiting
 of which: Bahaa returned
 of which: Bahaa returns
+old transfers are not shown here.
 on hold — tap the right state for each project.
 on phones the top-bar buttons ran off the screen — the page button and
 on phones ≤ 414 px): the code, the name and the tag are separate boxes on a wrapping row */
@@ -11142,6 +11150,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 — pick a known place (optional) —
 — pick it from the list instead of coding it again
 — press again to send
+— press the button below, or choose another one.
 — received. Paid from the supplier account («payment on account») when due.
 — record when you left first
 — register them as partial overtime (no meal)
