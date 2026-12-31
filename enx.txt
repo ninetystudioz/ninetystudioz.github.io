@@ -572,6 +572,7 @@
 : hdUp / hdOk / hdFail / hdTtffMed +
 : mark every item as supplied?
 : more than the stock
+: more than what is still there (
 : no overtime — it will be recorded as rejected.
 : not written in mm
 : number (EGP, without fees),
@@ -610,6 +611,7 @@
 ? The fleet manager will be told.
 ? The openings are copied from
 ? The unpaid items go back to the list one by one.
+? Their trip request is cancelled.
 ? You can edit it afterwards in the production plan.
 ?await lineImageThumb(await fileToDataURL(H)):await fileToDataURL(H)
 A 4-digit PIN for the worker (optional — opens his account instead of the face)
@@ -749,6 +751,7 @@ A place not on the list
 A place we do not know —
 A place with no location is recorded by the driver when he arrives, and you are told its name.
 A problem in the system?
+A problem in the work received from the service factory —
 A product hangs under a project
 A product that is not listed
 A project file (new layer)
@@ -1017,6 +1020,8 @@ All LOF orders are already linked
 All clear — nothing needs follow-up right now ✓
 All cutting/drilling/edgework before tempering when tempered glass is selected
 All dimensions in mm. A3 landscape. NTS; use dimensions, never measure this page.
+All finished — write the value
+All finished ✓ — the trip went to the head of transport. Write the value when the invoice comes
 All good ✓ — nothing needs a retry
 All in the store
 All is moving — nothing waits for you
@@ -1159,11 +1164,13 @@ Another colour for this line
 Another item (type it)…
 Another item: write its name
 Another line (another item on the same receipt)
+Another lot coming back from a service factory
 Another paper, I will write it
 Another product is done or waits for you
 Another profile — write it
 Another project / site (type it)
 Another system — write it
+Another trip for the rest went to the head of transport ✓
 Another trip from here
 Another trip from here —
 Another trip from here: this trip closes where it is and the new one starts from the same place.
@@ -2201,6 +2208,7 @@ Delivered to the client
 Delivered — photograph the signed note
 Delivered — the signed note
 Delivered ✓ — send the note to the company
+Deliveries can now come in lots
 Deliveries that left without a note
 Delivering to a client: photograph the note and the goods
 Delivery is before the start
@@ -2417,6 +2425,7 @@ Each edit is saved on its project's board
 Each employee sees the camera and face recognition notice once; this is the answer.
 Each item runs from the start of the order to the delivery date; the dots are its tasks. Items move through the departments with the order.
 Each item shows the order, the factory and the project; issue it with «Move».
+Each lot passes quality and the head by itself, then you can hand it to the department without waiting for the rest.
 Each month you have one regular day off.
 Each note goes to the factory manager and the chosen heads and into the project chats — everyone gets one notice with all his notes.
 Each one comes off the custody when its receipt is recorded.
@@ -3260,6 +3269,7 @@ If another supplier has it, you are told which one.
 If anything has to go back to the supplier (defect, wrong item, extra) make a «Return to supplier».
 If anything in the system gets in your way — a button that does nothing, a wrong number, a page you don't get — send it from here and it reaches the management right away. Here is how, in half a minute.
 If approved: sign-in is closed and your personal data is deleted two months later.
+If fewer arrive than written, the system asks whether the rest is still at the factory.
 If he forgot, open the trip and choose where he stopped yourself.
 If it goes in, this happens
 If it holds less than the amount due, its cash is used and you see the rest.
@@ -3275,6 +3285,7 @@ If someone in your department did not come and has no leave or request, HR may o
 If something goes back to the client, press “Return to the client” in the same place.
 If something has a remark it comes back to you with the reason.
 If something is left, quality sends it back there with a comment and a photo.
+If something is wrong or broken, use «Receive with notes» as before.
 If something is wrong with your attendance, overtime, a penalty or your pay, tell us here — every step is reviewed and you get the answer.
 If the accounts find a mistake they send it back with the reason, and you get a task.
 If the answer is not in the system (a material price, a supplier) it searches the web and names the source.
@@ -3367,6 +3378,9 @@ In the store before
 In the store now
 In the store — head
 In the store — quality
+In the store — to be confirmed
+In the store — waiting for quality
+In the store — waiting for the head
 In the store ✓ — the factory manager knows
 In the store ✓ — the heads were told
 In the system, not counted here yet
@@ -4486,6 +4500,7 @@ No, it did not
 No, it is a different item
 No, let him go
 No, send it to support
+No, this is all of it
 Nobody but you sees these numbers. Fill the missing unit rates (red) — they are saved and reused in every design.
 Nobody by that name
 Nobody by that name here
@@ -4686,6 +4701,7 @@ Nothing is blocking this project now ✓
 Nothing is coming from quality now
 Nothing is due now
 Nothing is due on this order
+Nothing is left there
 Nothing is ready to enter now
 Nothing is shared and no whiteboard is open
 Nothing is shared on screen
@@ -5091,6 +5107,7 @@ Ordered — not delivered yet
 Ordered — the pickup trip finished, arrival not recorded
 Ordered — the pickup trip was cancelled
 Ordered, not arrived yet
+Orders at a factory on credit now have «Part is finished»: write how many of each line are finished.
 Orders due within 7 days:
 Orders in this payment
 Orders past the usual time
@@ -5308,6 +5325,7 @@ Photo of the transfer
 Photo of the work
 Photo of the work + condition + a short report — then the department head confirms
 Photo of the work leaving
+Photo of what came
 Photograph / upload the cheque
 Photograph any item under «photos». Any ✗ is recorded on the product for the workbench.
 Photograph it after the fix
@@ -5839,6 +5857,7 @@ Refuse the proposed solution
 Refuse the transfer picture
 Refused at receipt — with purchasing
 Refused by the factory manager
+Refused or wrong goods are as before: purchasing proposes the solution and the factory manager approves.
 Refused — back to accounts
 Refused — back to purchasing
 Refused — fix the quote and save it again from «External work»
@@ -6224,6 +6243,7 @@ Send a picture or a file
 Send a picture or file
 Send a product design (data + files) for owner review
 Send a request back to its department
+Send a vehicle for it
 Send and keep it open
 Send back the payment to
 Send back to fix
@@ -6340,6 +6360,7 @@ Sent ✓ I remind them every day until they answer
 Sent ✓ planning decides the date
 Sent ✓ — check the inbox (and spam)
 Sent ✓ — it opens in Mach3 in a few seconds; the operator starts it
+Sent ✓ — the trip went to the head of transport
 Sent ✓ — to the factory manager
 Sent ✓ — you will be notified
 Sent, no price yet
@@ -6362,6 +6383,7 @@ Service factories: the invoice after the work
 Service factory payments on their way
 Service factory payments waiting for you
 Service factory trips come by themselves
+Service factory work may come back in lots
 Service factory work — on credit
 Service factory work, step by step
 Service-factory payments go straight to the factory — tick them on their own, without advances or suppliers
@@ -7394,6 +7416,7 @@ The look is now Advanced
 The look is now Icons
 The lot changed on another device — open it again
 The lot has not started at all — every stage is zero by this paper
+The lot is in ✓ — the rest stays open, with another trip
 The lot keeps a fixed copy of the pipeline as it is now. Later edits do not change it.
 The lot quantity is wrong
 The loudspeakers are busy, one second…
@@ -7582,6 +7605,7 @@ The order was already received or cancelled, so nothing changed
 The order was cancelled
 The order was opened
 The order was paid. Follow the tax invoice for the tax period with the supplier.
+The order's page says how many are finished, in the store and still there. Write the value once, when all of it is finished.
 The order's page says how many are in the store out of the number asked for, and how many are there now.
 The other layers fade
 The other pane is clear, same thickness
@@ -7833,7 +7857,9 @@ The request went to
 The request went to the factory manager. When the note is made you get a notice; take the printed copy and go.
 The request went to your department head
 The request will not be accepted. Lateness counts as usual.
+The rest and the replacement
 The rest arrived — update my receipt
+The rest gets another trip, and purchasing is told so they can confirm its date with the supplier. Nobody has to approve a shortage.
 The rest is shared out by the system, and the twin learns nothing from it.
 The rest of home
 The rest of the AI
@@ -7900,6 +7926,7 @@ The server refused — you cannot add accounts
 The server returned an error
 The server was restarted — the engine re-reads the old messages from the log
 The server watches the vehicles every minute — anything found shows here and reaches you as a notification.
+The service factory finished a part? Send a vehicle
 The service factory is working at our factory. When it finishes, open the order, press “Work finished ✓” and take a photo — no store receipt.
 The service is busy — try again shortly
 The settlement is with accounts, waiting
@@ -8080,6 +8107,8 @@ The trial stops by itself after 30 days; then you see whether the number improve
 The trip does not close before the place is recorded.
 The trip ended with no photo
 The trip goes to the driver once the balance transfer is recorded.
+The trip goes to the head of transport with these pieces only. The rest stays open at the factory, and you write the value once, when all of it is finished.
+The trip goes to the head of transport with those pieces only, and the rest stays open at the factory.
 The trip is not in your name
 The trip is over and the place is not recorded yet. Choose where you stopped.
 The trip is over, the place is not recorded — needed before the next trip
@@ -8109,6 +8138,10 @@ The value was transferred
 The vehicle does not wait for it, but the card stays until you record it.
 The vehicle has a trip that day
 The vehicle has another task:
+The vehicle is already assigned — talk to the head of transport
+The vehicle is assigned
+The vehicle is back — the storekeeper has to receive it
+The vehicle is on the road
 The vehicle left before the trip was opened
 The vehicle needs fuel soon — about
 The vehicle on this errand
@@ -8963,6 +8996,7 @@ Waiting for the client (follow up) after
 Waiting for the client (urgent) after
 Waiting for the department head
 Waiting for the factory manager
+Waiting for the head of transport to assign a vehicle
 Waiting for the head to confirm
 Waiting for the head · no lines
 Waiting for the head's confirmation
@@ -9068,6 +9102,7 @@ Went out this month
 What (e.g. bags for the rubble)
 What I leave empty: count from today
 What are we designing?
+What came enters the store after the quality officer, and the rest stays open on the same order.
 What changed in the files
 What changed vs approved v
 What comes right after it? (optional)
@@ -9175,6 +9210,7 @@ When a cash return leaves the store you get «Receive cash from a return».
 When a client sends materials or accessories for his project, record them here.
 When a client sends materials or accessories: “Inventory” → “Client materials” → “Receive client materials”.
 When a department makes an external order you are told: count the work and press “Taken”.
+When a lot comes back press «Received»: you see that lot's count only. Photograph and count it.
 When a service factory has several payments waiting,
 When a vehicle reaches a place it is going to, you get a notification with the place, the driver and the time. Every stop of a round has its own.
 When accounts let it go: take a photo, pick the driver, press “Handed to the driver”.
@@ -9192,8 +9228,10 @@ When it is marked as arrived
 When it reaches you tap «Received» — then it enters your custody.
 When it sends again you get «Tracker back» and how long it was off.
 When off: no usage log, no adaptive screens, no suggestions, no rules and no morning report. The Smart desk and the assistant stay on.
+When part of an order arrives, it enters the store and the rest stays open on the same order.
 When purchasing or accounts record a return to a supplier, you get a notice and a task.
 When purchasing sends a request back, you get it with its lines.
+When should the vehicle go?
 When someone calls you about a request, purchase or trip,
 When the balance is used up, a request is not accepted until next month.
 When the client approves, apply it to work order
@@ -9224,6 +9262,7 @@ When the work is finished press “Work finished ✓” and take a photo — no 
 When the work is finished, open the order, press “Work finished ✓” and take a photo.
 When will it be ready?
 When will it finish?
+When will the rest come? (if you know)
 When you add the supplier, in “How do the goods arrive?” choose “The supplier brings them to the factory”; no location is asked for.
 When you approve, the store is told to let it out. When you refuse, whoever recorded it gets your reason.
 When you are done at
@@ -9254,6 +9293,7 @@ When you see “Played ✓”, it was heard in the factory.
 When you use the system most:
 When you write a remark, choose “Who worked on it?”. If you are not sure, choose “Not sure”.
 Where are my tasks?
+Where did it go?
 Where does it work?
 Where does this come from?
 Where each person's phone last was today — in the factory, at a site, or outside.
@@ -9445,10 +9485,13 @@ Write exactly what is wrong — e.g. it says 1, 24 sides are needed
 Write exactly what you need
 Write hours from a quarter to
 Write how far your work is
+Write how many are finished
+Write how many came
 Write it for him now
 Write it in two words
 Write its name (optional)
 Write its name and go on
+Write only what came. The rest stays open on the same order, with another trip.
 Write or pick the client
 Write the account holder in English — as the bank has it
 Write the activation code
@@ -9882,6 +9925,8 @@ arab african international bank
 are still with somebody else to review.
 arrived — waiting for dual receipt
 arrived, but the page reloaded before it was recorded.
+arrived, the rest is still at the factory
+arrived. Is the rest still at
 as if the uncounted part has not started.
 asks are not sent yet — you can change and send them here.
 asks for more permissions
