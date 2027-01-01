@@ -1076,6 +1076,7 @@ Already in the store
 Already in the store — pick instead of coding again:
 Already on the board — it updates by itself
 Already paid from the supplier credit
+Already paid in one transfer with other orders — recorded on
 Already paid to the supplier — save the cost only
 Already paid — the amount was not changed
 Already registered as a service factory
@@ -8483,6 +8484,7 @@ This order has no lines — add its products or link its quotation
 This order has no value and no quotation — save its value on the order page to compare.
 This order has not started yet or is already closed
 This order is not for your department
+This order was inside one transfer on
 This overtime night was cancelled
 This page is closed now
 This page is for accounts and the owner
