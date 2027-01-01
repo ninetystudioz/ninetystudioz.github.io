@@ -1996,6 +1996,7 @@ Corner cleat 11×26 (frame + sash)
 Corner joints, door motion and hardware need detail review
 Corner or alternative topology needs its own connection pattern
 Corner or split back needs a specific joint
+Corner unit: choose the hinges on the right or the left.
 Corner, glass and sliding · this unit
 Correct a forgotten punch out
 Correct the order first, or write what you did
@@ -2013,6 +2014,7 @@ Could not capture the screen
 Could not change it now
 Could not change the recording
 Could not change the secrecy
+Could not check whether this week is open — check the connection and try again.
 Could not connect — try again
 Could not create the meeting — try again
 Could not delete it
@@ -3181,6 +3183,7 @@ Hinge vertical positions from door bottom:
 Hinge — incompatible configuration / review required
 Hinge, plate & opening clearance
 Hinge/plate boring exceeds panel bounds or thickness
+Hinges and trays in the designer
 Hinges, runners and fittings fitted and working
 His other trips today wait until he is done — see the dispatch board.
 His out-of-shift punch requests come to you too.
@@ -5029,6 +5032,7 @@ Open R18 sheets for arrangement and assembly; remove V from the activator, retai
 Open Requests: the receipt and what was paid.
 Open a Friday and you will see, next to everyone who came, the hours counted × 2.
 Open a complaint: it says if the employee is right, with the evidence from punches, requests and cameras.
+Open a drawer and press a tray: it goes straight into it.
 Open a file in the preview
 Open a pay complaint: the reviewer says if the employee is right and suggests a decision.
 Open a project for overtime
@@ -7984,6 +7988,7 @@ The reviewer cannot answer right now — try again in a while.
 The reviewer is for management and the accounts & HR manager only.
 The reviewer reached today's limit — try tomorrow.
 The reviewer's opinion from the system's data
+The right hinge comes by itself and is counted in the hardware.
 The ring did not arrive
 The road of the work
 The room is not square — diagonals differ by
@@ -10448,6 +10453,7 @@ from the library? Its openings go back to manual pricing.
 from the people present and the work left. Look at it and accept it.
 from the phone of
 from the product's route
+from the product's steps and what went outside
 from the purchase approval to arrival (
 from the recorded trip
 from the same cheque on another order
@@ -11181,6 +11187,7 @@ wait for your transfer before delivery again.
 waited (drivers / factory opener). The deduction is your decision: record it from «Penalties & advances», or close the task if none.
 waiting for accounts: refund or credit
 waiting for his answer
+waiting for material to be bought
 waiting for the client for
 waiting for the department head
 waiting for the factory manager
