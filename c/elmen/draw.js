@@ -112,8 +112,8 @@ function plan(d, o) {
   return s + '</svg>';
 }
 function pull(q, a, b, w, o) {            // a line that changes a width: a wide place to catch it, and a handle when its unit is in hand
-  const px = o.px || o.sw, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, e = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], h = Math.min(px * 11, l * .22), t = Math.min(px * 5, w * .2), ln = (k, x) => L(c[0] - e[0] * k, c[1] - e[1] * k, c[0] + e[0] * k, c[1] + e[1] * k, x), tch = Math.min(px * (o.touch ? 34 : 18), w * .6);
-  return `<g class="eg${q.on ? ' on' : ''}" data-side="${q.id}:${q.s}" style="cursor:${Math.abs(e[1]) > .7 ? 'ew' : 'ns'}-resize">` + L(a[0], a[1], b[0], b[1], `stroke="transparent" stroke-width="${tch.toFixed(1)}" pointer-events="stroke"`) + L(a[0], a[1], b[0], b[1], `class="ln" stroke="${o.acc}" stroke-width="${(px * 3).toFixed(1)}"`) + (q.on ? ln(h, `stroke="#fff" stroke-width="${(t + px * 3).toFixed(1)}" stroke-linecap="round"`) + ln(h, `stroke="${o.acc}" stroke-width="${t.toFixed(1)}" stroke-linecap="round"`) : '') + '</g>';
+  const px = o.px || o.sw, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, e = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], h = Math.min(px * 15, l * .24), t = Math.min(px * 2.2, w * .2), ln = (k, x) => L(c[0] - e[0] * k, c[1] - e[1] * k, c[0] + e[0] * k, c[1] + e[1] * k, x), tch = Math.min(px * (o.touch ? 34 : 18), w * .6);
+  return `<g class="eg${q.on ? ' on' : ''}" data-side="${q.id}:${q.s}" style="cursor:${Math.abs(e[1]) > .7 ? 'ew' : 'ns'}-resize">` + L(a[0], a[1], b[0], b[1], `stroke="transparent" stroke-width="${tch.toFixed(1)}" pointer-events="stroke"`) + L(a[0], a[1], b[0], b[1], `class="ln" stroke="${o.acc}" stroke-width="${(px * 1.8).toFixed(1)}"`) + (q.on ? ln(h, `stroke="${o.acc}" stroke-width="${t.toFixed(1)}" stroke-linecap="round"`) : '') + '</g>';
 }
 function freeMarks(d, o) { // lines a unit caught, and how far a free group stands from what is round it
   let s = ''; const px = o.px || o.sw / 1.3, acc = o.acc || '#d9541e', fs = o.fs || 60; (o.G || []).forEach(g => { s += L(g.p[0], g.p[1], g.q[0], g.q[1], `stroke="${acc}" stroke-width="${px * 1.2}" stroke-dasharray="${px * 6} ${px * 4}" pointer-events="none"`); });
@@ -185,6 +185,6 @@ function plinthPlan(d, pl, o) {
   s += P.map(([c, n]) => `<rect x="${c[0] - o.fs * 1.15}" y="${c[1] - o.fs * .66}" width="${o.fs * 2.3}" height="${o.fs * 1.32}" rx="${o.fs * .3}" fill="#fff" stroke="#c8481a" stroke-width="6"/><text x="${c[0]}" y="${c[1] + o.fs * .32}" font-size="${o.fs * .84}" text-anchor="middle" fill="#141414">${n}</text>`).join(''); return plan(d, o).replace(/<\/svg>$/, s + '</svg>');
 }
 const packs = {};                       // decor pictures: a pack is fetched the first time one of its decors is used
-const tex = d => { if (d.fx) return g.Floor.tex(d); if (typeof d.t === 'string') return Promise.resolve(d.t); const p = packs[d.p] || (packs[d.p] = fetch(`tex${d.p}.json?v=7cef3a88`).then(r => { if (!r.ok) throw new Error('tex ' + r.status); return r.json(); })); return p.then(j => 'data:image/jpeg;base64,' + j[d.id], e => { delete packs[d.p]; throw e; }); };
+const tex = d => { if (d.fx) return g.Floor.tex(d); if (typeof d.t === 'string') return Promise.resolve(d.t); const p = packs[d.p] || (packs[d.p] = fetch(`tex${d.p}.json?v=9cebb47f`).then(r => { if (!r.ok) throw new Error('tex ' + r.status); return r.json(); })); return p.then(j => 'data:image/jpeg;base64,' + j[d.id], e => { delete packs[d.p]; throw e; }); };
 g.Draw = { mix, room, roomDims, planUnits, triangle, dim, opening, wallShape, ang, PT, tex, elevation, plan, plinthPlan, thumb, icon, esc: E, lum, cm };
 })(window);

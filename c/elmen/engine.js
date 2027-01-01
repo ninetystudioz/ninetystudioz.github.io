@@ -507,12 +507,10 @@ function genUp(d, r) {
 function followUp(d, r, keep) {         // after a change below: keep the designer's own uppers if they were edited
   const R = d.runs[r]; if (!R || isS(r)) return;
   if (R.upAuto !== 0) return genUp(d, r);
-  const P = keep || pos(d, r, 'up'), out = [];
-  upSegs(d, r).forEach(([a, b], k, A) => {
-    const I = P.filter(p => { const c = p.x + p.w / 2; return A.reduce((m, q, i) => { const e = c < q[0] ? q[0] - c : c > q[1] ? c - q[1] : 0; return e < m[0] ? [e, i] : m; }, [1e9, 0])[1] === k; }); let over = I.reduce((s, p) => s + p.w, 0) - (b - a);
-    while (over > .5) { const c = I.filter(p => !stiff(p.u) && p.w - 10 >= lim(p.u)[0]).sort((p, q) => q.w - p.w)[0]; if (c) { const t = Math.min(10, over, c.w - lim(c.u)[0]); c.w -= t; over -= t; continue; } const i = I.findIndex(p => p.u.t !== 'hood' && !isCorner(p.u)), q = I.splice(i < 0 ? 0 : i, 1)[0]; if (!q) break; over -= q.w; }
-    settle(I, a, b); out.push(...I);
-  });
+  /* a tall unit cuts the wall: only an upper that stands in its way changes — cut shorter, else moved to open space, else it goes */
+  const P = (keep || pos(d, r, 'up')).slice().sort((p, q) => p.x - q.x), S = upSegs(d, r), inS = p => S.some(q => p.x > q[0] - 1 && p.x + p.w < q[1] + 1), out = P.filter(inS);
+  const rest = P.filter(p => !inS(p) && !(() => { const C = S.map(q => [Math.max(q[0], p.x), Math.min(q[1], p.x + p.w)]).sort((m, n) => n[1] - n[0] - m[1] + m[0])[0], w = C ? Math.floor(C[1] - C[0]) : 0; if (stiff(p.u) || w < lim(p.u)[0]) return 0; p.x = C[0]; p.w = w; out.push(p); return 1; })());
+  rest.forEach(p => { const g = isCorner(p.u) ? null : S.flatMap(s => gapsOf(inSeg(out, s), s)).filter(q => q[1] - q[0] >= p.w - .5).map(q => clamp(p.x, q[0], q[1] - p.w)).sort((m, n) => Math.abs(m - p.x) - Math.abs(n - p.x))[0]; if (g != null) { p.x = g; out.push(p); } });
   setPos(d, r, 'up', out);
 }
 
@@ -541,12 +539,19 @@ const inSeg = (I, s) => I.filter(p => p.x + p.w / 2 > s[0] && p.x + p.w / 2 < s[
 const space = (I, s) => s[1] - s[0] - I.reduce((a, p) => a + p.w, 0);
 const freeOf = (d, r, row) => segsOf(d, r, row).reduce((a, s) => a + Math.max(0, space(inSeg(pos(d, r, row), s), s)), 0);
 function hand(d, r, row) { if (row === 'up') d.runs[r].upAuto = 0; else d.auto = 0; }
+/* every unit stands alone (owner, 1 Jan 2027: «مش عايز اي وحده تبقي مربوطه باللي جنبها»): on a wall a change of one unit never resizes or pushes
+   another; what it leaves stays open, and it grows only into open space. Units that touch in the middle of the room are still one group: there they
+   stand together, the others move along, and none changes its size. The uppers stay too, once something under them was changed by hand. */
+const alone = r => LOOSE !== r, still = (d, r) => { const R = d.runs[r]; if (R && alone(r) && !isS(r) && (R.up || []).some(u => !isGap(u))) R.upAuto = 0; };
+function gapsOf(J, s) { const G = []; let x = s[0]; J.slice().sort((p, q) => p.x - q.x).forEach(q => { if (q.x - x > .5) G.push([x, q.x]); x = Math.max(x, q.x + q.w); }); if (s[1] - x > .5) G.push([x, s[1]]); return G; }   // the open lengths between units
+const free2 = (J, s, p) => { const G = gapsOf(J, s), a = G.find(g => Math.abs(g[1] - p.x) < .6), b = G.find(g => Math.abs(g[0] - p.x - p.w) < .6); return [a ? a[1] - a[0] : 0, b ? b[1] - b[0] : 0]; };   // open space that touches it, left and right
 const padT = (u, k) => u.dk && u.dk[k] === 1 && isTall(u) ? T : 0;   // a tall unit's added panel also stands among the uppers
 const rightC = (J, s) => { const p = J[J.length - 1]; return !!p && isCorner(p.u) && (p.u.cs ? p.u.cs === 'r' : p.x > s[0] + 1); }, leftC = (J, s) => { const p = J[0]; return !!p && isCorner(p.u) && (p.u.cs ? p.u.cs === 'l' : p.x < s[0] + 1); };
 function put(d, r, spec, o) {           // o.after = beside this unit; o.at = where it was dropped; else the first gap that takes it
   o = o || {}; const up = TY[spec.t].row === 'up', row = up ? 'up' : 'low'; if (!d.runs[r] || up && (isS(r) || dress(d)) || r === 'S' && isTall(spec)) return { err: 'row' }; if (isF(r) && LOOSE !== r) return loose(d, r, () => put(d, r, spec, o && o.at != null ? Object.assign({}, o, { at: o.at + SLACK }) : o && o.after ? o : { after: (d.runs[r].low.filter(u => !isGap(u)).pop() || {}).id }), { err: 'full', free: 0 });
   const keep = pos(d, r, 'up'), I = pos(d, r, row), S = segsOf(d, r, row), u = clone(spec); ['l', 'no', 'id', 'cs'].forEach(k => delete u[k]); u.id = uid(); if (!S.length) return { err: 'full', free: 0 };
   if (u.t === 'sink' && item(d.sink)) { u.need = item(d.sink).w + 90; u.w = Math.max(u.w, Math.ceil(u.need / 50) * 50); } if (u.t === 'hob' && u.under === 'oven' && firstOf(d, 'oven')) u.under = 'draw';
+  if (alone(r) && !o.squeeze) return putAlone(d, r, row, u, o, { keep, I, S, want: spec.w });
   const af = o.after && I.find(p => p.u.id === o.after), [mn, mx] = lim(u, 1), Y = TY[u.t]; let s = af ? segAt(S, af.x + af.w / 2) : o.at != null ? segAt(S, o.at) : null;
   const best = S.slice().sort((p, q) => space(inSeg(I, q), q) - space(inSeg(I, p), p))[0]; if (!s || space(inSeg(I, s), s) < mn) s = best; const J = inSeg(I, s); let fr = Math.floor(space(J, s) + .01);
   if (o.squeeze && fr < u.w) { const k0 = af ? J.indexOf(af) : J.length; let need = (Y.fix ? u.w : Math.max(mn, Math.min(u.w, Math.max(mn, 300)))) - fr; J.map((q, k) => [Math.abs(k - k0), q]).sort((p, q) => p[0] - q[0]).forEach(([, q]) => { if (need <= 0 || stiff(q.u)) return; const t = Math.min(need, q.w - lim(q.u)[0]); if (t > 0) { q.w -= t; need -= t; fr += t; } }); }
@@ -559,8 +564,24 @@ function put(d, r, spec, o) {           // o.after = beside this unit; o.at = wh
   J.splice(i, 0, p); settle(J, s[0], s[1]); setPos(d, r, row, I.filter(q => !J.includes(q)).concat(J)); hand(d, r, row);
   if (u.t === 'cargo') { const g = fits(d, u, r)[0]; if (g) u.acc = g.id; } hinges(d); if (!up) followUp(d, r, keep); return { id: u.id, w, want: spec.w };
 }
+const reach = (d, r, u, G) => { if (!isTall(u) || dress(d) || isS(r)) return G; const S = d.fp ? segF(d, r, 'up') : [upRange(d, r)]; if (!S.length) return G; const a = Math.min(...S.map(q => q[0])), b = Math.max(...S.map(q => q[1])); return G.map(g => [Math.max(g[0], a), Math.min(g[1], b)]).filter(g => g[1] - g[0] > .5); };   // a tall unit keeps clear of the upper corner that comes round from the next wall
+function putAlone(d, r, row, u, o, { keep, I, S, want }) { // the open space nearest to where it was asked for; nobody else moves
+  const [mn, mx] = lim(u, 1), Y = TY[u.t], af = o.after && I.find(p => p.u.id === o.after), G = reach(d, r, u, S.flatMap(s => gapsOf(inSeg(I, s), s))), most = Math.floor(Math.max(0, ...G.map(g => g[1] - g[0])) + .01); let w = clamp(u.w, mn, mx);
+  if (most < w) { w = Y.fix ? [...Y.fix].reverse().find(q => q <= most) || 0 : most >= mn ? most : 0; if (!w) return { err: 'full', free: most }; } const F = G.filter(g => g[1] - g[0] >= w - .5); let g, x;
+  if (af) { const e = af.x + af.w, D = F.map(q => [q, q[0] >= e - .6 ? q[0] - e : 40 + af.x - q[1]]).sort((a, b) => a[1] - b[1])[0]; g = D[0]; x = g[0] >= e - .6 ? g[0] : g[1] - w; }
+  else if (o.at != null) { const at = o.at - w / 2, D = F.map(q => [q, clamp(at, q[0], Math.max(q[0], q[1] - w))]).sort((a, b) => Math.abs(a[1] - at) - Math.abs(b[1] - at))[0]; g = D[0]; x = D[1]; if (x - g[0] < 45) x = g[0]; else if (g[1] - x - w < 45) x = g[1] - w; }
+  else { g = F[F.length - 1]; x = g[0]; if (d.fp && (isTall(u) || u.t === 'sink')) { const W = u.t === 'sink' && wins(d, r).filter(q => q.sill >= WT - 60)[0], h = F.map(q => [q, W ? W.x > q[0] && W.x < q[1] ? clamp(W.x - w / 2, q[0], q[1] - w) : null : isTall(u) ? dodge(d, r, q[0], q[1], w) : null]).filter(z => z[1] != null).pop(); if (h) { g = h[0]; x = Math.round(h[1]); } } }
+  u.w = w; still(d, r); setPos(d, r, row, I.concat([{ u, w, x }])); hand(d, r, row); if (u.t === 'cargo') { const q = fits(d, u, r)[0]; if (q) u.acc = q.id; } hinges(d); if (row === 'low') followUp(d, r, keep); return { id: u.id, w, want };
+}
+function moveAlone(d, f, x) { // along its wall: into open space, and past a neighbour only by changing places with it
+  const { r, row } = f, keep = pos(d, r, 'up'), I = pos(d, r, row), S = segsOf(d, r, row), p = I.find(q => q.u.id === f.u.id), x0 = p.x, O = I.filter(q => q !== p), F = reach(d, r, f.u, S.flatMap(s => gapsOf(inSeg(O, s), s))).filter(g => g[1] - g[0] >= p.w - .5).map(g => { let v = clamp(x, g[0], Math.max(g[0], g[1] - p.w)); if (v - g[0] < 45) v = g[0]; else if (g[1] - v - p.w < 45) v = g[1] - p.w; return [Math.abs(v - x), v]; }).sort((a, b) => a[0] - b[0]);
+  const c = x + p.w / 2, c0 = x0 + p.w / 2, k = Math.sign(c - c0), s = segAt(S, c0), P = inSeg(O, s).filter(q => { const m = q.x + q.w / 2; return k > 0 ? m > c0 && m < c : m < c0 && m > c; });
+  if (P.length && !P.some(q => isCorner(q.u)) && !(F[0] && F[0][0] < p.w / 2)) { if (k > 0) { const e = Math.max(...P.map(q => q.x + q.w)); P.forEach(q => { q.x -= p.w; }); p.x = e - p.w; } else { const e = Math.min(...P.map(q => q.x)); P.forEach(q => { q.x += p.w; }); p.x = e; } }
+  else if (F[0]) p.x = F[0][1]; else return false;
+  still(d, r); setPos(d, r, row, I); hand(d, r, row); if (row === 'low') followUp(d, r, keep); return true;
+}
 function moveTo(d, id, x) {             // drag a unit along its wall
-  const f = find(d, id); if (!f || isCorner(f.u) || isGap(f.u)) return false; const keep = pos(d, f.r, 'up'), I = pos(d, f.r, f.row), S = segsOf(d, f.r, f.row), p = I.find(q => q.u.id === id), c = x + p.w / 2, s = segAt(S, c), J = inSeg(I, s).filter(q => q !== p);
+  const f = find(d, id); if (!f || isCorner(f.u) || isGap(f.u)) return false; if (alone(f.r)) return moveAlone(d, f, x); const keep = pos(d, f.r, 'up'), I = pos(d, f.r, f.row), S = segsOf(d, f.r, f.row), p = I.find(q => q.u.id === id), c = x + p.w / 2, s = segAt(S, c), J = inSeg(I, s).filter(q => q !== p);
   if (space(J, s) < p.w - .5) return false; p.x = clamp(x, s[0], s[1] - p.w); let i = J.findIndex(q => q.x + q.w / 2 > c); if (i < 0) i = J.length; if (rightC(J, s) && i === J.length) i--; if (leftC(J, s) && i === 0) i = 1;
   const n = J[i - 1], m = J[i]; if (n && Math.abs(p.x - n.x - n.w) < 45) p.x = n.x + n.w; else if (m && Math.abs(m.x - p.x - p.w) < 45) p.x = m.x - p.w; else if (Math.abs(p.x - s[0]) < 45) p.x = s[0]; else if (Math.abs(s[1] - p.x - p.w) < 45) p.x = s[1] - p.w;
   J.splice(i, 0, p); settle(J, s[0], s[1]); setPos(d, f.r, f.row, I.filter(q => !J.includes(q)).concat(J)); hand(d, f.r, f.row); if (f.row === 'low') followUp(d, f.r, keep); return true;
@@ -759,6 +780,10 @@ function resize(d, id, w) { { const r0 = (find(d, id) || {}).r; if (r0 && isF(r0
   const f = find(d, id); if (!f || isGap(f.u)) return 0; const { u, r, row } = f, [a, b] = lim(u, 1); w = clamp(Math.round(w), a, b);
   if (TY[u.t].fix) w = TY[u.t].fix.reduce((p, q) => Math.abs(q - w) < Math.abs(p - w) ? q : p);
   let dl = w - u.w; if (!dl) return 0; const keep = pos(d, r, 'up'), I = pos(d, r, row), S = segsOf(d, r, row), p = I.find(q => q.u === u), s = segAt(S, p.x + p.w / 2), J = inSeg(I, s), i = J.indexOf(p), fr = space(J, s);
+  if (alone(r)) {                      // into open space only: first the right side, then the left; smaller leaves its place open
+    const [l, q] = free2(J, s, p), C = isCorner(u) ? openEnd(d, f) : '', R = C === 'l' ? 0 : q, L = C === 'r' ? 0 : l; if (dl > 0) { let g = Math.floor(Math.min(dl, R + L) + .01); if (TY[u.t].fix && g < dl) g = Math.max(0, ...TY[u.t].fix.filter(z => z <= u.w + g).map(z => z - u.w)); if (g < 1) return 0; dl = g; const a1 = Math.min(dl, R); p.x -= dl - a1; } else if (C === 'l' || !C && i && Math.abs(p.x + p.w - s[1]) < .6) p.x -= dl;
+    p.w += dl; still(d, r); setPos(d, r, row, I); hand(d, r, row); if (row === 'low') followUp(d, r, keep); reacc(d, u, r); return dl;
+  }
   if (dl > 0 && fr < dl) {             // no room left: the neighbours give a little
     let need = dl - Math.max(0, fr); for (const n of [...J.slice(i + 1), ...J.slice(0, i).reverse()]) { if (stiff(n.u)) continue; const t = Math.min(need, Math.max(0, n.w - lim(n.u)[0])); n.w -= t; need -= t; if (need < .5) break; }
     if (need >= .5) { if (TY[u.t].fix) return 0; dl -= need; }
@@ -775,21 +800,18 @@ function edge(d, r, row, i, dx) {      // drag the line between unit i and i+1
   dx = Math.round(clamp(dx, Math.max(a1 - list[l].w, list[k].w - b2), Math.min(b1 - list[l].w, list[k].w - a2))); list[l].w += dx; list[k].w -= dx; [list[l], list[k]].forEach(u => reacc(d, u, r)); norm(list); hand(d, r, row);
   if (row === 'low') followUp(d, r, keep); return dx;
 }
-/* one side of a unit pulled by dx: the other side stays. A neighbour it touches gives or takes; open space is used first when it grows */
+/* one side of a unit pulled by dx: the other side stays. On a wall it takes open space only and leaves its place open; in a free group the others move along */
 const canSide = u => !isGap(u) && !u.blk && !TY[u.t].fixed && !(TY[u.t].fix && TY[u.t].fix.length < 2);
 const openEnd = (d, f) => f.u.cs ? (f.u.cs === 'r' ? 'l' : 'r') : f.x > range(d, f.r, f.row)[0] + 1 ? 'l' : 'r';   // the side of a corner unit that can move
 function side(d, id, s, dx) { { const r0 = (find(d, id) || {}).r; if (r0 && isF(r0) && LOOSE !== r0) return loose(d, r0, () => side(d, id, s, dx), 0); }
-  const f = find(d, id); if (!f || !canSide(f.u) || isCorner(f.u) && openEnd(d, f) !== s) return 0; const { u, r, row } = f, y = TY[u.t], [a, b] = lim(u, 1), k = s === 'r' ? 1 : -1, keep = pos(d, r, 'up'), I = pos(d, r, row), S = segsOf(d, r, row), p = I.find(q => q.u === u), g = segAt(S, p.x + p.w / 2), J = inSeg(I, g), i = J.indexOf(p), N = k > 0 ? J.slice(i + 1) : J.slice(0, i).reverse(), F = k > 0 ? p.x + p.w : p.x, near = n => k > 0 ? n.x - F : F - n.x - n.w, give = n => TY[n.u.t].fix || TY[n.u.t].fixed || n.u.lock || n.u.blk ? 0 : Math.max(0, n.w - lim(n.u, 1)[0]);
+  const f = find(d, id); if (!f || !canSide(f.u) || isCorner(f.u) && openEnd(d, f) !== s) return 0; const { u, r, row } = f, y = TY[u.t], [a, b] = lim(u, 1), k = s === 'r' ? 1 : -1, keep = pos(d, r, 'up'), I = pos(d, r, row), S = segsOf(d, r, row), p = I.find(q => q.u === u), g = segAt(S, p.x + p.w / 2), J = inSeg(I, g), i = J.indexOf(p), N = k > 0 ? J.slice(i + 1) : J.slice(0, i).reverse(), F = k > 0 ? p.x + p.w : p.x, near = n => k > 0 ? n.x - F : F - n.x - n.w;
   const one = w => y.fix ? y.fix.reduce((m, q) => Math.abs(q - w) < Math.abs(m - w) ? q : m) : clamp(Math.round(w), a, b); let t = one(u.w + dx * k) - u.w; if (!t) return 0;
   if (t > 0) {
-    let c = 0, e = 0, shut = 0; for (const n of N) { c += Math.max(0, near(n) - e) + give(n); e = near(n) + n.w; if (isCorner(n.u)) { shut = 1; break; } } if (!shut) c += Math.max(0, (k > 0 ? g[1] - F : F - g[0]) - e); c = Math.floor(c + .01);
+    let c = 0, e = 0; if (alone(r)) c = N.length ? Math.max(0, near(N[0])) : Math.max(0, k > 0 ? g[1] - F : F - g[0]); else { for (const n of N) { c += Math.max(0, near(n) - e); e = near(n) + n.w; } c += Math.max(0, (k > 0 ? g[1] - F : F - g[0]) - e); } c = Math.floor(c + .01);
     if (t > c) { t = c; if (y.fix) t = Math.max(0, ...y.fix.filter(q => q <= u.w + c)) - u.w; if (t <= 0) return 0; }
-    let L = t; for (const n of N) { const m = near(n); if (m >= L - .01) break; let o = L - m; const q = Math.min(o, give(n)); n.w -= q; if (k > 0) n.x += q; o -= q; n.x += k * o; L += n.w; }
-  } else {
-    let e = 0, x = null; const C = []; for (const n of N) { if (near(n) - e > 3) break; e = near(n) + n.w; if (!(TY[n.u.t].fix || TY[n.u.t].fixed || n.u.lock || n.u.blk)) { x = n; break; } if (isCorner(n.u)) break; C.push(n); }
-    if (x) { const q = Math.min(-t, Math.max(0, lim(x.u, 1)[1] - x.w)); C.forEach(n => { n.x -= k * q; }); x.w += q; if (k > 0) x.x -= q; }
+    if (!alone(r)) { let L = t; for (const n of N) { const m = near(n); if (m >= L - .01) break; const o = L - m; n.x += k * o; L = o + m + n.w; } }
   }
-  p.w += t; if (k < 0) p.x -= t; setPos(d, r, row, I); hand(d, r, row); if (row === 'low') followUp(d, r, keep); [p, ...N].forEach(q => reacc(d, q.u, r)); return t * k;
+  p.w += t; if (k < 0) p.x -= t; still(d, r); setPos(d, r, row, I); hand(d, r, row); if (row === 'low') followUp(d, r, keep); reacc(d, u, r); return t * k;
 }
 function catches(d, id, s) {            // places on the wall this side likes to stop at
   const f = find(d, id), { r, row } = f, o = row === 'up' ? 'low' : 'up', I = pos(d, r, row), i = I.findIndex(q => q.u === f.u), n = I[s === 'r' ? i + 1 : i - 1], [a, b] = range(d, r, row), A = pos(d, r, o).flatMap(q => [q.x, q.x + q.w]); if (n && !(Math.abs((s === 'r' ? n.x : n.x + n.w) - f.x - (s === 'r' ? f.u.w : 0)) < 3)) A.push(s === 'r' ? n.x : n.x + n.w); if (!n) A.push(s === 'r' ? b : a); return A;
@@ -800,18 +822,18 @@ function lines(d, r, row, sel) {        // every line on a wall that can be pull
 function change(d, id, t, spec) {       // swap a unit for another kind, in the same place
   const f = find(d, id); if (!f) return false; const { u, r, row } = f, y = TY[t], b4 = JSON.stringify([d.runs, d.auto]); if (u.t === t && !spec) return; if ((y.row === 'up') !== (row === 'up') || r === 'S' && y.row === 'tall') return false;
   if (isGap(u)) { const p = put(d, r, Object.assign({ t, w: y.fix ? y.fix[0] : clamp(u.w, y.min, y.max) }, spec), { at: f.x + u.w / 2 }); return p.id ? p.id : false; }
-  const keep = pos(d, r, 'up'); Object.keys(u).forEach(k => { if (!['id', 'w', 'm', 'mb', 'sd'].includes(k)) delete u[k]; }); u.t = t; if (spec) Object.keys(spec).forEach(k => { if (!['w', 'l', 'id', 't'].includes(k)) u[k] = clone(spec[k]); });
+  const keep = pos(d, r, 'up'); still(d, r); Object.keys(u).forEach(k => { if (!['id', 'w', 'm', 'mb', 'sd'].includes(k)) delete u[k]; }); u.t = t; if (spec) Object.keys(spec).forEach(k => { if (!['w', 'l', 'id', 't'].includes(k)) u[k] = clone(spec[k]); });
   const S = item(d.sink); if (t === 'sink' && S) u.need = S.w + 90; if (t === 'draw' && !u.n) u.n = 3; if (t === 'hob' && !u.under) u.under = firstOf(d, 'oven') ? 'draw' : 'oven'; if (['door1', 'u1', 'pantry'].includes(t)) u.hg = 'l'; if (t === 'ward' && !u.z) u.z = [Z('shelf', 0, 6)];
-  const [a, b] = lim(u, 1); let w = y.fix ? [...y.fix].reverse().find(q => q <= u.w + freeOf(d, r, row)) || y.fix[0] : clamp(u.w, a, b); if (w !== u.w) { const big = w > u.w; resize(d, id, w); if (find(d, id).u.w !== w && (y.fix || find(d, id).u.w < a)) { [d.runs, d.auto] = JSON.parse(b4); return false; } }
+  const [a, b] = lim(u, 1); const q0 = pos(d, r, row).find(q => q.u === u), s0 = segAt(segsOf(d, r, row), q0.x + q0.w / 2), fr0 = alone(r) && !isF(r) ? free2(inSeg(pos(d, r, row), s0), s0, q0).reduce((m, z) => m + z, 0) : freeOf(d, r, row); let w = y.fix ? [...y.fix].reverse().find(q => q <= u.w + fr0 + .5) || y.fix[0] : clamp(u.w, a, b); if (w !== u.w) { const big = w > u.w; resize(d, id, w); if (find(d, id).u.w !== w && (y.fix || find(d, id).u.w < a)) { [d.runs, d.auto] = JSON.parse(b4); return false; } }
   hinges(d); hand(d, r, row); if (row === 'low') followUp(d, r, keep); if (t === 'cargo') { const g = fits(d, u, r)[0]; if (g) u.acc = g.id; } return true;
 }
 function move(d, id, dir) {
   const f = find(d, id); if (!f || isCorner(f.u) || isGap(f.u)) return false; const { r, row } = f, keep = pos(d, r, 'up'), I = pos(d, r, row), S = segsOf(d, r, row), p = I.find(q => q.u.id === id), s = segAt(S, p.x + p.w / 2), J = inSeg(I, s), i = J.indexOf(p), n = J[i + dir], edge0 = dir > 0 ? (n ? n.x : s[1]) - p.x - p.w : p.x - (n ? n.x + n.w : s[0]);
   if (edge0 > .5) p.x += dir * edge0; else if (!n || isCorner(n.u)) return false; else if (dir > 0) { n.x = p.x; p.x = n.x + n.w; } else { p.x = n.x; n.x = p.x + p.w; }
-  setPos(d, r, row, I); hand(d, r, row); if (row === 'low') followUp(d, r, keep); return true;
+  still(d, r); setPos(d, r, row, I); hand(d, r, row); if (row === 'low') followUp(d, r, keep); return true;
 }
 function remove(d, id) {                // its place stays open, so another unit can go there
-  const f = find(d, id); if (!f || isCorner(f.u) && !d.fp || f.u.t === 'lcb' || isGap(f.u)) return false; const keep = pos(d, f.r, 'up'); setPos(d, f.r, f.row, pos(d, f.r, f.row).filter(p => p.u.id !== id)); hand(d, f.r, f.row); if (f.row === 'low') followUp(d, f.r, keep); return true;
+  const f = find(d, id); if (!f || isCorner(f.u) && !d.fp || f.u.t === 'lcb' || isGap(f.u)) return false; const keep = pos(d, f.r, 'up'); still(d, f.r); setPos(d, f.r, f.row, pos(d, f.r, f.row).filter(p => p.u.id !== id)); hand(d, f.r, f.row); if (f.row === 'low') followUp(d, f.r, keep); return true;
 }
 function split(d, id) {
   const f = find(d, id); if (!f) return false; const { u, list, i } = f; if (stiff(u) && !u.acc || u.w < 600) return false; const keep = pos(d, f.r, 'up');
