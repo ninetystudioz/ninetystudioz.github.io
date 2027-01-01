@@ -185,6 +185,6 @@ function plinthPlan(d, pl, o) {
   s += P.map(([c, n]) => `<rect x="${c[0] - o.fs * 1.15}" y="${c[1] - o.fs * .66}" width="${o.fs * 2.3}" height="${o.fs * 1.32}" rx="${o.fs * .3}" fill="#fff" stroke="#c8481a" stroke-width="6"/><text x="${c[0]}" y="${c[1] + o.fs * .32}" font-size="${o.fs * .84}" text-anchor="middle" fill="#141414">${n}</text>`).join(''); return plan(d, o).replace(/<\/svg>$/, s + '</svg>');
 }
 const packs = {};                       // decor pictures: a pack is fetched the first time one of its decors is used
-const tex = d => { if (d.fx) return g.Floor.tex(d); if (typeof d.t === 'string') return Promise.resolve(d.t); const p = packs[d.p] || (packs[d.p] = fetch(`tex${d.p}.json?v=9cebb47f`).then(r => { if (!r.ok) throw new Error('tex ' + r.status); return r.json(); })); return p.then(j => 'data:image/jpeg;base64,' + j[d.id], e => { delete packs[d.p]; throw e; }); };
+const tex = d => { if (d.fx) return g.Floor.tex(d); if (typeof d.t === 'string') return Promise.resolve(d.t); const p = packs[d.p] || (packs[d.p] = fetch(`tex${d.p}.json?v=d4177ff8`).then(r => { if (!r.ok) throw new Error('tex ' + r.status); return r.json(); })); return p.then(j => 'data:image/jpeg;base64,' + j[d.id], e => { delete packs[d.p]; throw e; }); };
 g.Draw = { mix, room, roomDims, planUnits, triangle, dim, opening, wallShape, ang, PT, tex, elevation, plan, plinthPlan, thumb, icon, esc: E, lum, cm };
 })(window);
