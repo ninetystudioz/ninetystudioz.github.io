@@ -570,6 +570,7 @@
 : cuts computed from the system rules — check them on the first unit before cutting the rest.
 : delivery with no transfer, payment
 : did the rest arrive? You will record the quantities again with what you have now (the old receipt is kept).
+: fast, medium, strong or maximum.
 : final handover? The project closes and leaves staff lists.
 : hdUp / hdOk / hdFail / hdTtffMed +
 : mark every item as supplied?
@@ -697,6 +698,7 @@ A new date from planning
 A new date or a late purchase? Answer it: “in time”, “I need another date”, or “it stops the work”.
 A new item already exists — use it or choose «a different item»
 A new item goes to the owner and is not counted until he approves.
+A new kitchen and dressing designer
 A new machine is approved first
 A new machine waits for your approval
 A new page «Deductions with reasons»: choose the person, place, project and reason, and write what happened.
@@ -1169,6 +1171,7 @@ Announced ✓ — everyone will see the celebration
 Another bank (type it in English)
 Another cheque (not recorded)
 Another colour for this line
+Another driver confirmed before you. Talk to the fleet manager.
 Another item (type it)…
 Another item: write its name
 Another line (another item on the same receipt)
@@ -1700,6 +1703,7 @@ Change to an outside order
 Change what is needed below. The order changes only after the management approves.
 Change who he is
 Changed after the pack was sent — revision
+Changed since it was saved for the factory
 Changed the advance before approving:
 Changed ✓ — management has the new amount
 Changed ✓ — the driver was told
@@ -1939,6 +1943,7 @@ Confirm the items are available at the supplier
 Confirm the return left the store:
 Confirm the work is finished
 Confirm when the work is finished
+Confirm you are driving with one tap
 Confirm you are the phone owner
 Confirm you received the cheque first
 Confirm your face before setting up the new phone
@@ -2382,6 +2387,9 @@ Drag up and down to zoom. Esc to leave
 Dragging boxes is quick even on a tablet, and zoomed out the boxes show their name only in big letters. The «Light» button makes it simpler still.
 Draw 3 light lines, the way you usually sketch
 Draw on the picture
+Draw the room, place the units, and get the cut list, the hardware and the data sheet.
+Draw the room, place the units, get the cut list
+Draw the walls and windows, put the units anywhere, move and turn them.
 Draw with the finger (even with a pen)
 Drawer box cannot contain its thickness, bottom and clearance
 Drawer cam implementation is bounded to 16 mm
@@ -2864,6 +2872,7 @@ For each input string return its translation into the OTHER language: Arabic →
 For each item return: ref (the client's item number), desc (short, max 200 chars), qty (number or null), unit, specs (materials / finish / standards, max 300 chars), dims (sizes if written), match:
 For each project: move the percent, say when you will finish and what you need. It takes a minute.
 For example: closing in 10 minutes
+For example: ground floor kitchen
 For example: paint supplier, client, truck driver
 For example: the department needs it, or the count is wrong
 For hard problems, slower
@@ -3285,6 +3294,7 @@ If a string is only a brand/model name that should stay as is, return it unchang
 If a trip is still open for that order you get a task and a note on the trip.
 If a window is hard or unclear, tell the office — this is collected to simplify it.
 If an item really is overdue, write its real number so the alert comes on time.
+If another driver's phone moves with the car, the trip moves to his name and you are told. If it is wrong, open the trip and press «Change the driver».
 If another supplier has it, you are told which one.
 If anything has to go back to the supplier (defect, wrong item, extra) make a «Return to supplier».
 If anything in the system gets in your way — a button that does nothing, a wrong number, a page you don't get — send it from here and it reaches the management right away. Here is how, in half a minute.
@@ -3335,6 +3345,7 @@ If the server needs OAuth, add it without a key and then «Sign in».
 If the supplier delivers now and is paid later, mark it on credit.
 If the supplier has a WhatsApp group, it goes there.
 If the supply reached the factory without a trip and the storekeeper recorded it, the task closes by itself.
+If the trip is in your name, open it and press «Yes, me». If it is not you, press «Not me» and the fleet manager is told.
 If the window closes before «Save» (back button, another app…), open it again and press «Bring it back» — every line and quantity comes back.
 If the work came back before you wrote its value, the button to write it now appears too.
 If the work is aluminium, write it in the description and the material becomes ours.
@@ -3356,6 +3367,7 @@ If you are sure, tap «Yes, add it» and it is saved.
 If you can't find something, tell support.
 If you check out less than an hour after checking in,
 If you come late, the first 8 hours from your arrival are normal work and overtime starts after them. In at 11? Your overtime starts at 7 PM.
+If you drive a car whose trip is in someone else's name, open the trip and press «I am driving».
 If you have a message or a paper from the supplier, press “Add the agreement”.
 If you need money on the job (breakdown, fuel outside PetroApp, tolls, loading): tap «Emergency cash».
 If you still don't see them, close the app and open it again.
@@ -3366,6 +3378,7 @@ If you transfer now he brings it in the same trip. If not, he goes with what is 
 If you worked past midnight choose «Next day» and write the check-out time.
 If your face is not registered, a window lets you take 3 shots, once only.
 If your fingerprint, face or place is not confirmed, the punch is saved at its time with a «to confirm» mark.
+If your phone moves with the car, the system may move the trip to your name and send you a notification.
 If «Your location during work hours» isn't being sent, a card shows at the top of Home.
 Implemented gap table is bounded to20–24 mm; other thicknesses require separate review.
 Implemented track-pitch table: door 16, 20, 25 or 30 mm
@@ -3555,6 +3568,7 @@ It proves your attendance and overtime if a punch is ever disputed. No GPS, to s
 It reaches the management with a number
 It reaches the owner in «Money waiting for you» as a payment on the supplier account on that date.
 It runs on YOUR computer (NinetyPC must be open). No computer yet? Product design → My computer.
+It saves by itself on the product, and
 It says exactly what's missing (location «all the time», battery, or an update) with a button to fix it.
 It shows a 6-digit code. Type it here.
 It shows first to whoever approves.
@@ -3634,6 +3648,7 @@ Keys saved — not tested yet
 Kindly send your best offer for the items below as specified — unit price, delivery time, payment terms, validity, and whether VAT is included.
 Kinds (pick the closest code):
 Kit/track selection is provisional until all door masses and profile compatibility are resolved. Wooden and aluminium variants are separate.
+Kitchen and dressing designer
 Know somebody in a picture? Press it and say who it is.
 Knows a job of another department
 Kuwait Finance House – Egypt (KFH)
@@ -3858,6 +3873,7 @@ Machines with no maintenance schedule:
 Machines with no schedule:
 Made by the assistant
 Made for your account: it installs the system as a desktop app (a Ninety icon on the desktop) with NinetyPC — it pairs itself and runs in the background every time Windows starts (a small icon next to the clock). Programs run hidden; if one needs an answer it comes to the front and you get a notification. Windows 10/11. The first time Windows may show «Windows protected your PC»: click More info → Run anyway.
+Made in the old designer
 Made it wrong without checking the drawing
 Made, but not recorded in the system
 Magic corner (LeMans) + 2 baskets
@@ -4237,6 +4253,7 @@ No delivery notes on this project yet.
 No delivery notes yet
 No departments with staff.
 No deposit — work started without a transfer
+No designs yet. Start a new one, or press «Designer» on an item of an elmen project.
 No designs yet. Start a new one, or press “Designer” on an item of an elmen project.
 No devices registered for you
 No difference — change the price that changed
@@ -4251,6 +4268,7 @@ No drawings linked to work orders yet
 No drawings linked to your projects yet
 No drawings on this project
 No drilling axis through the glass pocket is assumed.
+No driver is written
 No earlier day to repeat
 No editable fields in the proposal
 No external orders with this factory
@@ -4667,6 +4685,7 @@ Not saved — try again
 Not saved — try again or call HR
 Not saved. No connection, try again
 Not saved. Try again
+Not saved. Try again.
 Not saved. Weak connection? Press again
 Not saved. Weak connection? Try again
 Not sent to quality yet
@@ -4999,6 +5018,7 @@ Open advances and what each still owes
 Open an aluminium work order.
 Open an approved order that is not transferred yet.
 Open and add a remark
+Open any design, then
 Open any external work order and scroll down.
 Open any notice from the bell.
 Open any running project: the percent of every department, and the materials that did not arrive and who has them.
@@ -5486,6 +5506,7 @@ Picture or file (PDF, AutoCAD, sheet…)
 Pictures of your face
 Pictures that do not match the amount
 Pictures, PDF, AutoCAD, sheets… for this request
+Piece by piece tracking here works for designs from the old designer only. A new design has its cut list on the product page.
 Pillar drill —12.5 centre setup
 Pilot depth must be 14.5–16 mm
 Pilot depth must be 8–16 mm according to your substrate trial
@@ -6138,6 +6159,7 @@ Save to a task or a work order
 Save to current product only
 Save to the product
 Save unit & review library replacement
+Saved for the factory
 Saved for the factory ✓ — cut list, BOM and route are on the product
 Saved from your custody
 Saved in the draft; something needs fixing before approval
@@ -7255,6 +7277,7 @@ The design changed after release —
 The design changed since
 The design is complete — send it for review
 The design workbench now works like a design program
+The designer did not open. Check the internet and try again.
 The designer is for the owner and the technical office
 The designer is open
 The designer nests on these offcuts first before opening a new board.
@@ -7385,6 +7408,7 @@ The fleet manager gets a request for a vehicle for this task.
 The fleet manager picked another vehicle.
 The fleet manager was asked for a vehicle ✓
 The fleet manager was told
+The fleet manager was told ✓
 The folder is not shared with the system account — in Google Drive: Share →
 The free day of the month was cancelled because of an absence without permission.
 The free day of the month was cancelled because the leaves were 4 days or more.
@@ -7573,6 +7597,7 @@ The new version of
 The new-item request is not available here
 The next day you must write when you left before you start, even if you checked in at the terminal by the door.
 The next purchase orders of this supplier
+The next trip no longer starts by itself after 9 at night, unless its own time is at night.
 The next working day
 The note is attached.
 The note is not signed yet
@@ -7786,6 +7811,7 @@ The problems one by one — you say the fix, the bot writes the reply and sends 
 The product changed after this check. Check it again.
 The product changed after this review — review again before manufacturing
 The product details and drawings are still a «draft» — visible to the technical office and management until approved
+The product is approved and has no design from the designer.
 The product is approved — open a new version first, then ask for the fix
 The product is approved — open a new version first, then send the client notes
 The product is in review now
@@ -8891,6 +8917,7 @@ US2025 p13:20–24 mm, B3–8, all entries0 at factory setting
 Under oven, fridge and dishwasher
 Under the absence and leave line you find each day by itself: its date, the reason, and what it cost.
 Under the projects, “How far can it be trusted?” shows what it said and when the project really finished.
+Under the text box press
 Under-head screw length − assumed under-head seat. Pilot datum: panel face; verify material and seating.
 Under-head seat above wood face
 Undo the last change
@@ -9289,6 +9316,7 @@ When it is back and confirmed, press “Handed over” and it leaves the stock b
 When it is delivered you get the company, the number, the place and the time, with photos.
 When it is finished: press “Finished — write the value”. Credit goes on the account; the rest goes to the approvals and the transfer.
 When it is marked as arrived
+When it is not sure who drives a car, a card with the drivers' names appears. One tap on the name and it is done.
 When it reaches you tap «Received» — then it enters your custody.
 When it sends again you get «Tracker back» and how long it was off.
 When off: no usage log, no adaptive screens, no suggestions, no rules and no morning report. The Smart desk and the assistant stay on.
@@ -9844,6 +9872,7 @@ Your attendance day by day
 Your attendance is recorded on
 Your cancel request was approved and it left the list.
 Your choice is kept on your phone.
+Your choice stays on your device. The usual one is strong.
 Your comment (goes to
 Your custody does not cover this amount
 Your decision: the delivery date
@@ -10128,8 +10157,10 @@ change on the screen
 changed after payment — call the supplier and record the new price
 changed after this offer:
 changed parts restart. OK?
+changes it as you ask.
 changes on the screen
 cheaper — about 3 cents a minute
+checks it, then puts the cut list on the product.
 choose from the calendar
 chosen by hand stays until it is switched off by hand
 client materials: store notice
@@ -10364,6 +10395,7 @@ free regular day cancelled
 from Ninety Fabrication — please prepare it and send your invoice with this number.
 from each driver phone, during his shift only
 from his phone location
+from his phone — moving with the car
 from purchasing, accounts, transport and the store
 from the LOF template with exactly these sizes (mm):
 from the PetroApp bill
@@ -10538,6 +10570,9 @@ is waiting for the factory manager first
 is with the owner for review.
 is working on it now
 is working on this product right now — wait until they finish so the versions don't clash.
+is written, he is not checked in
+is written, his phone is elsewhere
+is written, the phone of
 isn't going back — heading to
 issued from the store
 issues at the last purchase price
@@ -10667,6 +10702,7 @@ moved into pay batch
 moved to the project
 moved to the ⋯ menu on the phone, the tabs got tighter and scroll if a small phone still can't fit
 moves with no trip (
+moves with the car
 must confirm from his own account
 m² net (before nesting/waste)
 name / code / project / brand…
@@ -10913,6 +10949,7 @@ rounds to the drivers
 rounds to the drivers now?
 running) — pick him for the next project.
 runs of the factory
+said it is not him
 salary cheque photos to
 salary cheques? From now on the month's money is in your custody until each person confirms receiving his salary.
 salary has not been handed out yet
@@ -11188,6 +11225,7 @@ worked out every day
 working hours per department)
 write the sizes on the product
 written before the decision
+written on the trip
 wrong number of people
 wrote these notes on the presentation link. Apply every number and save the new versions in out/final/ (the attached pictures carry the numbered pins):
 yesterday not checked out
