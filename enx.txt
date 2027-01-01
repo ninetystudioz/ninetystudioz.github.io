@@ -184,6 +184,7 @@
 , but it does not say who received it or the reference — it will be recorded without a number.
 , call submitProduct with every field you know: code, name, brand (lof / elm / alu), project, client, revision, issueDate, stage, summary, dims (label/value/unit), materials, manufacturing (joints & processes), bom (partCode, name, material, qty, unit, process, notes), openItems (anything not yet approved), deliverables.
 , decors from ref/_library/materials.json as the product record says.
+, get the shop drawings and the laser files
 , id: cam.id, serial: cam.serial, protocol: 2, quality: 2
 , id: cam.id, serial: cam.serial, protocol: 2, quality: q
 , idle: false, idleT: null, snapT: null
@@ -194,6 +195,7 @@
 , noteT: null, lay: null, back: null, uiT: null, uiWas: true, arr: null, hintZ: false
 , ok: false, timer: null, rm:
 , on the client's date
+, or add its drawings.
 , press this button in front of him:
 , so the order is closed. If it reached you, count it and add it to the stock.
 , the camera's full size in
@@ -569,6 +571,7 @@
 : computed from the system rules (not a printed catalogue typology) — priced on real kg; check the cuts on the first unit.
 : cuts computed from the system rules — check them on the first unit before cutting the rest.
 : delivery with no transfer, payment
+: describe the product to
 : did the rest arrive? You will record the quantities again with what you have now (the old receipt is kept).
 : fast, medium, strong or maximum.
 : final handover? The project closes and leaves staff lists.
@@ -1269,6 +1272,7 @@ Approved — the maintenance trip is open for the driver
 Approved — the request is cancelled ✓
 Approved — waiting for the money
 Approved — waiting for the owner's transfer
+Approved — waiting for the supplier's payment
 Approved — waiting for the transfer
 Approved ✓ and in the salary
 Approved ✓ — back to the accounts
@@ -1305,6 +1309,7 @@ Arrived — to be received
 Arrived — waiting for receipt
 Arrived — waiting for the receipt
 Arrived — waiting for the receipt confirmation
+Arrived — waiting for the store
 Arrived — waiting to be received
 ArtCAM: open the cutting file in it (DXF)
 Article-based hinge fit calculated; quantity and vertical placement remain a proposal pending door mass and motion review.
@@ -2255,10 +2260,12 @@ Describe the problem in your own words (or record a voice note)
 Describe the product or what you want… e.g. 1.8 m bench, 3 mm galvanized sheet with a beech slat, tapered leg
 Describe the unit first
 Description (shown next to the name)
+Design LOF products with
 Design by numbers, not by drawing: pick a unit, type its size — parts, drilling, nesting and machine files come out on their own.
 Design from a description or photo
 Design setup · customer, finishes & hardware
 Design work in this brand
+Designs come to you for approval, and so do the lessons.
 Details and pictures in «Collections». Record the payment on the project if needed.
 Details and pictures in «Collections». Record the payment on the work order.
 Developer tools are not allowed on Ninety
@@ -2668,6 +2675,7 @@ Everything from that day is already here
 Everything is checked and fine.
 Everything is on the board ✓
 Everything is on time.
+Everything is saved by itself, with its old copies and its history.
 Everything is where it was — only the look changed. If something is unclear, tell support.
 Everything left blank has not started — I am sure, by the same paper
 Everything older lives in app-base.js, which index.html loads just before this file (core.js -
@@ -2675,6 +2683,7 @@ Everything ordered for this project has arrived.
 Everything that happened on the project, who and when. Money shows without amounts here — amounts are in «Money».
 Everything that happened, in order
 Everything you are working on in one place — tabs like a browser
+Everything you asked for that is not here yet: who it is with, and for how many days.
 Exact article, diameter, head/seat, pilot depth, entry direction and centre
 Exact article9303247 identified; no machining attachment or diameter/depth displayed
 Exact backing substrate SKU required
@@ -2946,6 +2955,7 @@ From your custody — balance
 From your custody — record it with the receipt
 From your custody — record it with the receipt photo so the custody closes.
 From your photos or files
+From «Product design»: the design, the drawings and the laser files in one place.
 Front construction in this unit
 Front mass must be positive; handle mass can be zero
 Front thickness outside source range
@@ -3400,6 +3410,7 @@ In days unless stated. They drive the Smart desk, the reports and the rules.
 In full screen the side bar is hidden and the menu is a copy of it under the NINETY logo (#nffsnav). The group
 In production — any change here alerts the aluminium head and the technical office; the pack updates itself.
 In some minutes it counts
+In stock — being prepared
 In stock — being prepared for issue
 In the Gantt and the table, tap any line to edit it right there (name, department, people, days, dates) without going back to the board. «Open on the board» is there when you want it.
 In the call, say «what is late?», «follow up with Bahaa» or «tell Khaled that…» and it prepares it. Every day at 6:13 pm you get the end-of-day report.
@@ -3659,6 +3670,8 @@ L fill is bigger than the tank (
 L/100 km — over a quarter above this vehicle's usual (
 LED strip + driver + sensor
 LOCAL L / W · W measured from finished FRONT edge
+LOF Builder is now inside the system
+LOF Builder is open
 LOWER GUIDE / STB11–12 / outer long-edge datum
 Last 30 days. The system resends any notice that did not reach after one minute; what is here is what still did not reach after that.
 Last 7 days — each transfer: recorded · picture · linked to the request or the PO · the notification reached the person's phone.
@@ -4885,6 +4898,7 @@ On credit — with the supplier
 On credit — work started without a transfer
 On credit: the requester bought with this invoice. Approving records it on credit with the supplier, no transfer now — send it for payment from «Credit purchases» when you decide.
 On each picture pick the right name from the staff list, or «Right ✓» when the camera got it.
+On hold by the management
 On iPhone it opens the model at real size in the room. Elsewhere it downloads the file.
 On iPhone: it is sent when you move, and when you open the app.
 On iPhone: «Print / Share», then pick the printer or WhatsApp.
@@ -5048,6 +5062,7 @@ Open it in the workbench
 Open it with your fingerprint or your face
 Open it: transfer and he brings them, or let him go with what is ready.
 Open my attendance on
+Open my material requests
 Open on the board
 Open on the website
 Open plate and opening in3D
@@ -5166,6 +5181,7 @@ Ordered and not recorded as arrived yet. When the goods arrive press «Supply ar
 Ordered from the supplier
 Ordered tomorrow morning with the supplier's other items
 Ordered — not delivered yet
+Ordered — not here yet
 Ordered — the pickup trip finished, arrival not recorded
 Ordered — the pickup trip was cancelled
 Ordered, not arrived yet
@@ -5285,6 +5301,7 @@ Paper angle — turn with two fingers or Alt + wheel
 Paper in the system
 Paper texture in the line
 Part and material counts are not worked out yet
+Part came — the rest is with purchasing
 Part number, name or U3
 Part of a split request:
 Part of it is in the head’s custody — collect it first.
@@ -5703,6 +5720,7 @@ Purchasing confirmed with the supplier that the price is the same as last time (
 Purchasing confirms with the supplier and sends it again.
 Purchasing got no notification
 Purchasing got the notification
+Purchasing is getting quotes
 Purchasing orders it; the rest shows for the owner as due today.
 Purchasing picks the supplier
 Purchasing recorded the price after the edit
@@ -6546,6 +6564,7 @@ Sign in on the computer with your phone
 Sign in on your phone first.
 Sign in to Codex
 Sign in to Codex with the 90 Hub account
+Sign in to the system first
 Sign in with your account first
 Sign in with your factory account first
 Sign-in on this computer was refused.
@@ -6926,6 +6945,7 @@ Tap a product to see its stages and dates.
 Tap a project to open its board
 Tap a stage or a product
 Tap a stage to select it, then drag it sideways to move it, or drag its edge to make it longer or shorter. Tap the product name for details. Fridays and holidays are skipped.
+Tap a state on top to see only those, tap a material to open its request.
 Tap an employee for the full salary details
 Tap any box and its buttons show big at the bottom: edit, add, arrow, delete.
 Tap any part in the model to see where it is and who worked on it — or a unit from the list.
@@ -9133,6 +9153,7 @@ Waiting for your department head, then the factory manager — its hours count o
 Waiting for your receipt
 Waiting for your review
 Waiting for your review (
+Waiting for your technical approval
 Waiting for your transfer
 Waiting for your transfer:
 Waiting to be fetched — one trip per area
@@ -9379,6 +9400,7 @@ When you ask for a vehicle, choose «New place» and write its name and a landma
 When you choose a factory that comes to us, the order is set to “at our factory” by itself.
 When you decide to pay, tap «Send for payment» and pick the date.
 When you delete your account:
+When you finish, send it for approval, and the answer comes here.
 When you finish: «Deliver the design», then it goes to review and approval
 When you get the message asking you to approve their overtime, open it and the names are already ticked.
 When you get the money, open the purchase and tap «I received the cash».
@@ -9509,6 +9531,7 @@ With its own tune
 With people talking nearby: «Hold to talk» hears only you.
 With purchasing — collecting offers
 With purchasing — getting quotes
+With purchasing — not ordered yet
 With the accounts manager
 With the department head
 With the driver, not left yet
@@ -9900,7 +9923,9 @@ Your fingerprint is registered on your old phone. We check your face once, then 
 Your location during work hours
 Your location is not reaching the system
 Your manager's word shows while you are out
+Your materials are now on your Home
 Your materials request won't get lost again
+Your materials — where they stand
 Your new day stays free; punch in in the morning as usual.
 Your note is done
 Your notifications and registered devices are removed at once.
@@ -9949,6 +9974,8 @@ Your transfer picture is being checked…
 Your voiceprint is saved on this phone
 Your word on the reviewer's suggestions
 Your word to management
+Your work at the service factories
+Your work is saved by itself, and any old copy can come back.
 Your work-hours place isn't being sent
 Your “Edit” and “Cancel” are now a request to the management. Write why and send it.
 Yours only — connected to the system with your rights
