@@ -39,6 +39,16 @@ function crownSec(m) { const c = m.p.cr; return c && c.P.length ? `<div class="s
 const table = (H, R) => `<table class="cl" style="margin-top:12px"><thead><tr>${H.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr>${r.map((v, i) => i ? `<td class="${typeof v === 'number' ? 'n' : ''}">${typeof v === 'number' ? `<b>${v}</b>` : U.esc(v)}</td>` : `<td class="cd">${U.esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 /* ---------- a corner unit's kind, and a unit that hangs on the wall ---------- */
 function corner(f) { const d = U.d(), can = f.u.lc || U.K.legAt(d, f); return can ? U.seg('نوع الركنة', [['', 'ركنة عميا'], ['1', 'ركنة L']].map(([k, n]) => U.btn('lcor', f.u.id + ':' + k, n, ' ', on(!!f.u.lc === !!k)))) + (f.u.lc ? `<p class="sm dim" style="margin-top:8px">90 × 90 بضلفتين، كل واحدة بتفتح ناحيتها وبتقف على حرف اللي جنبها. بتاخد السلة ¾ دائرة.${U.K.lcPush(d) ? ' بالضغط من غير مقبض، عشان المقبض البارز بيخبط في الضلفة التانية.' : ''}</p>` : '') : ''; }
+/* which side the corner's door is hung on. The hinge follows by itself: an ordinary one on the unit's side, the blind-corner one on the closed part */
+function hside(f) {
+  const d = U.d(), K = U.K, q = K.cornerDoor(d, f.r, f.u); if (!q) return ''; const E = U.esc, N = i => E(i.n.replace(/ (يمين|شمال)$/, '')), nm = s => s === 'r' ? 'يمين' : 'شمال', far = q.cs === 'r' ? 'l' : 'r', i = q.it, none = q.by === 'acc';
+  const to = (s, n) => q.alt[s] === null ? '' : `لو اخترت ${n}، هيتبدّل بـ${q.alt[s] ? ` ${N(q.alt[s])}` : 'رفوف عادية'}.`, T = [];
+  if (none) T.push(`الضلفة متثبتة على ${N(q.acc)} نفسه، من غير مفصلات.`, q.alt.in && q.alt.out ? `لو اخترت ناحية، هيتبدّل باللي بياخد ضلفة بمفصلات: جنب الركن ${N(q.alt.in)}، و${nm(far)} ${N(q.alt.out)}.` : to('in', 'جنب الركن') + ' ' + to('out', nm(far)));
+  else if (q.in) T.push(q.by === 'in' ? `${N(q.acc)} محتاجها هنا. ${to('out', nm(far))}` : '', 'الضلفة وهي مفتوحة هتقف قدام أول وحدة في الحيطة التانية، فمش هيتفتحوا مع بعض.', q.wide ? `الجزء الثابت بقى ${U.cm(q.wide)} سم، عشان مقبض الضلفة مايخبطش في مقبض اللي جنبه.` : '', q.push ? 'المطبخ من غير مقابض، فمعاها صباع TIP-ON. المفصلة دي مش في قايمة المورد عندنا، اطلبها بالكود.' : '');
+  else T.push('الضلفة وهي مفتوحة بعيدة عن الحيطة التانية، فالوحدات اللي هناك بتفتح عادي.');
+  return U.seg('المفصلات', [...(none ? [['', 'من غير', 1]] : []), ['in', `${nm(q.cs)}، جنب الركن`, q.in], ['out', nm(far), !q.in && !none]].map(([k, n, o]) => k ? U.btn('hside', k, n, ' ', on(!!o)) : U.btn('hside', '', n, ' ', on(true) + ' disabled')))
+    + (i ? `<div class="li" style="border-top:0;padding-bottom:0">${U.ph(i)}<span>${E(i.n)}<small>${q.in ? 'على ضهر الجزء الثابت جنب الركن' : 'على جنب العلبة'}${i.mk || i.sku ? ` · <span class="ltr">${E(i.mk || i.sku)}</span>` : ''}</small></span><span class="q">${q.n}</span></div>` : '') + `<p class="sm dim" style="margin-top:8px">${T.filter(x => x && x.trim()).join(' ')}</p>`;
+}
 function fly(u) { return U.K.canFly(u) ? `${U.tog('fly', 'متعلقة على الحيطة من غير رجول', u.fly)}${u.fly ? U.num('fly', 'ارتفاعها من الأرض', u.fly, 5) : ''}` : ''; }
 /* ---------- wall paint ---------- */
 function paint() { const d = U.d(), c = d.wallC || PAINT[0][0]; return `<div class="sec" style="margin-top:14px"><h3>دهان الحيطة</h3><div class="sws">${PAINT.map(([k, n]) => U.btn('paint', k, `<i style="background:${k}"></i><span>${n}</span>`, ' ', on(c === k))).join('')}</div><label class="row" style="margin-top:12px"><span>لون تاني</span><input type="color" id="paintc" value="${c}"></label></div>`; }
@@ -55,6 +65,7 @@ const A = {
   flb: v => { M.all = 0; setFl(o => { o.b = v; }); }, fls: v => { const [k, z] = v.split(':'); setFl(o => { if (k === 'p') { o.p = z; const s = Fl().sizes(z)[0]; o.w = s[0]; o.h = s[1]; } if (k === 's') { const [w, h] = z.split('x'); o.w = +w; o.h = +h; } if (k === 'a') o.a = +z; if (k === 'g') o.g = z; if (k === 'w') o.w0 = +z; else if (/^up/.test(o.b)) o.w0 = o.w; }); },
   fs: v => { const [r, k] = v.split(':'); U.commit(x => { x.fs = Object.assign({}, x.fs, { [r]: k }); if (k === 'shk' && x.fsm == null) { const m = U.dec(x.m[{ low: 'base', up: 'wall', tall: 'tall' }[r]]); x.fsm = m.k === 'wood' ? 'five' : ''; } }); },
   fsall: r => U.commit(x => { const k = (x.fs || {})[r] || ''; x.fs = { low: k, up: k, tall: k }; U.K.each(x, u => { delete u.fs; }); }), fsm: v => U.commit(x => { x.fsm = v; }), ufs: v => U.commit(x => { const u = U.K.find(x, U.sel()).u; if (v === '-') delete u.fs; else u.fs = v; }),
+  hside: v => { if (!v) return; const d = U.d(), id = U.sel(), q = U.K.find(d, id), a = q && U.K.hsideAcc(d, q.r, q.u, v); U.commit(x => U.K.setHside(x, id, v), a === null ? {} : { say: a ? `المفصلات اتنقلت، واتركّب ${a.n.replace(/ (يمين|شمال)$/, '')}` : 'المفصلات اتنقلت، والركنة بقت رفوف' }); },
   lcor: v => { const [id, k] = v.split(':'), r = U.commit(x => U.K.setLc(x, id, !!k)); if (r === false) U.toast('ركنة L محتاجة 26 سم زيادة على الحيطة التانية. صغّر وحدة هناك الأول.'); },
   fly: () => U.commit(x => { const u = U.K.find(x, U.sel()).u; if (u.fly) delete u.fly; else u.fly = 300; }),
   crown: v => U.commit(x => { x.crown = v; }),
@@ -67,5 +78,5 @@ const lit = k => U.commit(x => { x.lit = Object.assign({}, x.lit, { [k]: (x.lit 
 document.addEventListener('change', async e => {
   if (e.target.id === 'paintc') { A.paint(e.target.value); return; } if (e.target.id !== 'flup') return; const f = e.target.files[0]; if (!f) return; try { const id = await Fl().add(f, 600); setFl(o => { o.b = id; o.p = 'slab'; o.w0 = 600; }); U.toast('الصورة بقت أرضية. ظبط عرضها على الطبيعة.'); } catch (x) { U.toast('الصورة دي مافتحتش. جرّب JPG أو PNG.'); }
 });
-g.More = { num, init: u => { U = u; Object.assign(u.A, A); }, corner, fly, faces, face1, faceSec, crown, crownSec, table, floor, paint, decor, light, all: () => M.all, setFl };
+g.More = { num, init: u => { U = u; Object.assign(u.A, A); }, corner, hside, fly, faces, face1, faceSec, crown, crownSec, table, floor, paint, decor, light, all: () => M.all, setFl };
 })(window);
