@@ -2,7 +2,7 @@
 (function (g) {
 'use strict';
 const K = g.K, M = .001; let U = null; const R = { key: '', L: null, run: 0, st: '' };
-const sig = d => JSON.stringify([d.fp, d.runs, d.room, d.m, d.wallH, d.handle, d.hinge, d.runner, d.lift, d.sink, d.kind, d.robe, d.wf, d.crown, d.fs, d.fsm, d.aisle, d.isl, d.win]);
+const sig = d => JSON.stringify([d.fp, d.runs, d.room, d.m, d.wallH, d.handle, d.hinge, d.runner, d.lift, d.sink, d.kind, d.robe, d.wf, d.crown, d.bat, d.led, d.lit, d.fs, d.fsm, d.aisle, d.isl, d.win]);
 const pause = () => new Promise(y => setTimeout(y, 0));
 const inside = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
 /* ---------- opening: one unit at a time, step by step, against everything that stands still ---------- */

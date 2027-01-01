@@ -35,6 +35,14 @@ function face1(u) { const d = U.d(), own = u.fs != null, cur = U.K.faceK(d, u); 
 function faceSec() { const d = U.d(), L = g.Works.facesIn(d); return L.length ? `<div class="sec"><h3>تفصيلة الضلف</h3>${L.map(q => `<div class="dw" style="margin-bottom:10px">${g.Works.facePic(d, q.s.k)}</div><p class="sm dim" style="margin-bottom:14px">${q.s.n}: ${q.n} وش${q.plain ? `، و${q.plain} وش صغير سادة` : ''}.</p>`).join('')}</div>` : ''; }
 /* ---------- over the units ---------- */
 function crown() { const d = U.d(), c = d.crown || '', I = { '': 'M6 34V16h28v18', fil: 'M6 34V16h28v18M6 16V4h28v12', cor: 'M6 34V16h28v18M6 16l-3-5h34l-3 5', cof: 'M6 34V16h28v18M6 16V9h28v7M6 9L3 4h34l-3 5' }; return `<div class="sec"><h3>فوق الوحدات</h3><div class="g g4 fc">${[['', 'فاضي'], ['fil', 'تقفيل للسقف'], ['cor', 'كورنيش'], ['cof', 'كورنيش للسقف']].map(([k, n]) => U.btn('crown', k, `<svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${I[k]}"/></svg>${n}`, 'opt', on(c === k))).join('')}</div></div>`; }
+/* the wide board under the wall units: what it changes is said in words */
+function bat(one) {
+  const d = U.d(), K = U.K, b = d.bat, H = K.item(d.handle), face = H && !['gola', 'edge'].includes(H.k), op = b && K.batOp(d), I = { 0: 'M7 6h22v22H7zM33 6v22', 18: 'M7 6h22v19H7zM33 6v22M5 25h21v3H5z', 36: 'M7 6h22v16H7zM33 6v22M5 22h21v6H5z' }, lt = !b || !d.led ? '' : b.led || 'f';
+  const pic = `<div class="g g3 fc">${[[0, 'من غير'], [18, '1.8 سم'], [36, '3.6 سم']].map(([k, n]) => U.btn('bat', k, `<svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${I[k]}"/></svg>${n}`, 'opt', on(k ? !!b && (b.th === 36 ? 36 : 18) === k : !b))).join('')}</div>`;
+  const say = !b ? '' : { grip: 'الضلفة نازلة لحد آخر البطنية، والبطنية راجعة وراها 2.4 سم: دي المسكة، من غير مقبض.', hand: 'الضلفة نازلة لحد آخر البطنية، والمقبض على وشها زي ما هو.', push: 'الضلفة نازلة لحد آخر البطنية، وبتفتح بالضغط.' }[op];
+  return `<div class="${one ? '' : 'sec'}"${one ? ' style="margin-block:14px"' : ''}><h3 style="margin-bottom:10px">بطنية عريضة تحت العلوي</h3>${pic}${b ? U.seg('الليد', [['', 'من غير'], ['f', 'أمامي'], ['b', 'خلفي'], ['fb', 'الاتنين']].map(([k, n]) => U.btn('batled', k, n, ' ', on(lt === k)))) + U.seg('العلوي بيفتح', [...(face ? [['hand', 'بالمقبض']] : []), ['grip', 'مسكة ورا الضلفة'], ['push', 'بالضغط']].map(([k, n]) => U.btn('batop', k, n, ' ', on(op === k)))) + `<p class="sm dim" style="margin-top:8px">${say}</p>` : ''}</div>`;
+}
+function batSec(m) { const c = m.p.bt; return c && c.P.length ? `<div class="sec"><h3>تفصيلة البطنية</h3><div class="dw">${g.Works.batPic(U.d())}</div>${table(['كود', 'القطعة', 'الطول مم', 'العمق'], g.Works.batRows(U.d(), c))}</div>` : ''; }
 function crownSec(m) { const c = m.p.cr; return c && c.P.length ? `<div class="sec"><h3>تفصيلة فوق الوحدات</h3><div class="dw">${g.Works.crownPic(U.d())}</div>${table(['كود', 'القطعة', 'الطول مم', 'الارتفاع'], g.Works.crownRows(U.d(), c))}</div>` : ''; }
 const table = (H, R) => `<table class="cl" style="margin-top:12px"><thead><tr>${H.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr>${r.map((v, i) => i ? `<td class="${typeof v === 'number' ? 'n' : ''}">${typeof v === 'number' ? `<b>${v}</b>` : U.esc(v)}</td>` : `<td class="cd">${U.esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 /* ---------- a corner unit's kind, and a unit that hangs on the wall ---------- */
@@ -69,6 +77,7 @@ const A = {
   lcor: v => { const [id, k] = v.split(':'), r = U.commit(x => U.K.setLc(x, id, !!k)); if (r === false) U.toast('ركنة L محتاجة 26 سم زيادة على الحيطة التانية. صغّر وحدة هناك الأول.'); },
   fly: () => U.commit(x => { const u = U.K.find(x, U.sel()).u; if (u.fly) delete u.fly; else u.fly = 300; }),
   crown: v => U.commit(x => { x.crown = v; }),
+bat: v => U.commit(x => { if (+v) { if (!x.bat) x.led = 1; x.bat = Object.assign({}, x.bat, { th: +v }); } else delete x.bat; }), batop: v => U.commit(x => { x.bat = Object.assign({}, x.bat, { op: v === 'hand' ? '' : v }); if (!x.bat.op) delete x.bat.op; }), batled: v => U.commit(x => { x.led = v ? 1 : 0; if (v) x.bat = Object.assign({}, x.bat, { led: v }); }),
   dcall: () => U.commit(x => { const D = g.Decor, L = D.list(x), v = L.every(([k]) => D.on(x, k)) ? 0 : 1; x.dc = Object.assign({}, x.dc); L.forEach(([k]) => { x.dc[k] = v; }); }), ...Object.fromEntries(['top', 'seat', 'plant', 'lamp'].map(k => ['dc:' + k, () => U.commit(x => { x.dc = Object.assign({}, x.dc, { [k]: (x.dc || {})[k] ? 0 : 1 }); })])),
   flall: () => { M.all = M.all ? 0 : 1; U.render(); }, paint: v => U.commit(x => { x.wallC = v; }),
   'lit:in': () => lit('in'), 'lit:pl': () => lit('pl'), 'lit:top': () => lit('top'),
@@ -78,5 +87,5 @@ const lit = k => U.commit(x => { x.lit = Object.assign({}, x.lit, { [k]: (x.lit 
 document.addEventListener('change', async e => {
   if (e.target.id === 'paintc') { A.paint(e.target.value); return; } if (e.target.id !== 'flup') return; const f = e.target.files[0]; if (!f) return; try { const id = await Fl().add(f, 600); setFl(o => { o.b = id; o.p = 'slab'; o.w0 = 600; }); U.toast('الصورة بقت أرضية. ظبط عرضها على الطبيعة.'); } catch (x) { U.toast('الصورة دي مافتحتش. جرّب JPG أو PNG.'); }
 });
-g.More = { num, init: u => { U = u; Object.assign(u.A, A); }, corner, hside, fly, faces, face1, faceSec, crown, crownSec, table, floor, paint, decor, light, all: () => M.all, setFl };
+g.More = { num, init: u => { U = u; Object.assign(u.A, A); }, corner, hside, fly, faces, face1, faceSec, crown, crownSec, bat, batSec, table, floor, paint, decor, light, all: () => M.all, setFl };
 })(window);

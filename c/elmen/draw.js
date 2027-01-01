@@ -49,7 +49,7 @@ function elevation(d, r, o) {
         if (f.k === 'flap' || f.k === 'tilt') q += `<path d="M${X} ${yy} L${X + f.w / 2} ${yy + f.h} L${X + f.w} ${yy}" ${da}/>`;
         const h = K.handleOf(d, f); if (h) q += R(X + h.x, yy + f.h - h.y - h.h, h.w, h.h, `fill="${o.col ? h.c : o.ink}" rx="3"`);
       });
-      if (!o.bare && SD[u.id]) { const e = K.endOf(d, r, u, SD[u.id]); ['l', 'r'].forEach(k => { if (!SD[u.id]['f' + k] && e[k] !== 'ext') return; const h = e[k] ? yt : K.PL, h0 = y === 'up' || u.fly ? yb : 0; q += R(e[k] === 'ext' ? k === 'l' ? p.x - K.T : p.x + p.w : k === 'l' ? p.x : p.x + p.w - K.T, Y(h), K.T, h - h0, `fill="${o.col ? FL(mid(u)) : '#fff'}" stroke="${o.ink}" stroke-width="${o.sw * .5}"`); }); }
+      if (!o.bare && SD[u.id]) { const e = K.endOf(d, r, u, SD[u.id]); ['l', 'r'].forEach(k => { if (!SD[u.id]['f' + k] && e[k] !== 'ext') return; const h = e[k] ? yt : K.PL, h0 = y === 'up' || u.fly ? yb - (y === 'up' && u.t !== 'hood' ? K.batT(d) : 0) : 0; q += R(e[k] === 'ext' ? k === 'l' ? p.x - K.T : p.x + p.w : k === 'l' ? p.x : p.x + p.w - K.T, Y(h), K.T, h - h0, `fill="${o.col ? FL(mid(u)) : '#fff'}" stroke="${o.ink}" stroke-width="${o.sw * .5}"`); }); }
       if (y !== 'up') PN.forEach(z => { const a = Math.max(z.x0, p.x), b = Math.min(z.x1, p.x + p.w); if (b > a) q += R(a, Y(K.PL), b - a, K.PL, `fill="${o.plinth || '#26262a'}" opacity=".9"`); });
       if (u.t === 'dw' && !o.bare) q += TX(p.x + p.w / 2, Y(K.PL + CHm), 'غسالة', fs * .62, `fill="${ln}" opacity=".75"`);
       if (u.t === 'fridge' && !o.bare) q += TX(p.x + p.w / 2, Y(K.PL + K.CH + 420), 'تلاجة', fs * .7, `fill="${ln}" opacity=".75"`);
@@ -64,6 +64,7 @@ function elevation(d, r, o) {
   };
   const CHm = 330;
   if (o.bare) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 ${Y(o.bare[1]) - 14} ${W + 28} ${o.bare[1] - o.bare[0] + 28}" direction="ltr">` + low.map(unit).join('') + up.map(unit).join('') + seg.map(q => low.some(p => p.u.t === 'sp') ? '' : R(q.x, Y(K.WT), q.w, K.TOP, `fill="${topc}" stroke="${o.ink}" stroke-width="${o.sw}"`)).join('') + '</svg>';
+  const BT = K.under(d); BT.P.forEach(q => { if (q.r === r) s += R(q.x0, Y(K.UB), q.x1 - q.x0, BT.th, `fill="${o.col ? FL(q.m) : '#fff'}" stroke="${o.ink}" stroke-width="${o.sw}"`); });
   s += low.map(unit).join('') + up.map(unit).join('');
   K.crown(d).P.forEach(q => { if (q.r !== r || q.k !== 'front') return; const e = K.CRN.p, c = o.col ? FL(q.m) : '#fff', st = `stroke="${o.ink}" stroke-width="${o.sw}"`; if (q.t === 'fil') { s += R(q.x0, Y(q.y + q.h), q.x1 - q.x0, q.h, `fill="${c}" ${st}`); return; } const a = q.l === 'out' ? e : 0, b = q.r1 === 'out' ? e : 0; s += `<path d="M${q.x0} ${Y(q.y)}H${q.x1}L${q.x1 + b} ${Y(q.y + 60)}V${Y(q.y + q.h)}H${q.x0 - a}V${Y(q.y + 60)}Z" fill="${c}" ${st}/>` + L(q.x0 - a, Y(q.y + 68), q.x1 + b, Y(q.y + 68), `stroke="${o.ink}" stroke-width="${o.sw * .5}"`) + L(q.x0 - a * .35, Y(q.y + 22), q.x1 + b * .35, Y(q.y + 22), `stroke="${o.ink}" stroke-width="${o.sw * .5}"`); });
   if (!K.isS(r) && d.fp) ['l', 'r'].forEach(z => { const j = K.joint(d, r, z); if (!K.square(j)) return; const L = d.runs[j.r].len, near = (row, D) => K.pos(d, j.r, row).filter(p => (j.s === 'l' ? p.x : L - p.x - p.w) < 1500).sort((p, q) => (j.s === 'l' ? p.x - q.x : q.x - p.x))[0], a = near('low'), b = !K.dress(d) && near('up'); if (a) s += sec(z === 'l' ? 0 : W - K.DT, K.DT, 0, K.isTall(a.u) ? K.topU(d, a.u) : K.WT); if (b && b.u.t !== 'hood') s += sec(z === 'l' ? 0 : W - K.DW, K.DW, K.UB, K.topU(d, b.u) - K.UB); });
@@ -83,7 +84,7 @@ function elevation(d, r, o) {
   if (o.dims) {
     s += dimRow(low.filter(p => p.w), H + fs * 1.5, fs, o) + dimRow([{ x: 0, w: W }], H + fs * 2.9, fs, o); if (up.some(p => p.u.t !== 'gap')) s += dimRow(up.filter(p => !p.u.blk), -fs * .45, fs, o);
     const v = (a, b, x) => { const m = (Y(a) + Y(b)) / 2; return L(x, Y(a), x, Y(b), `stroke="${o.ink}" stroke-width="${o.sw}"`) + [a, b].map(q => L(x - fs * .25, Y(q) + fs * .25, x + fs * .25, Y(q) - fs * .25, `stroke="${o.ink}" stroke-width="${o.sw * 1.6}"`)).join('') + `<text x="${x - fs * .35}" y="${m}" font-size="${fs}" text-anchor="middle" transform="rotate(-90 ${x - fs * .35} ${m})" fill="${o.ink}">${cm(b - a)}</text>`; };
-    if (K.dress(d)) { s += v(0, ty, -fs * .7) + (H - ty > 120 ? v(ty, H, -fs * .7) : ''); } else s += v(0, K.WT, -fs * .7); if (!K.dress(d)) if (!K.isS(r) && up.some(p => p.u.t !== 'gap')) s += v(K.WT, K.UB, -fs * .7) + v(K.UB, ty, -fs * .7) + (H - ty > 120 ? v(ty, H, -fs * .7) : '');
+    if (K.dress(d)) { s += v(0, ty, -fs * .7) + (H - ty > 120 ? v(ty, H, -fs * .7) : ''); } else s += v(0, K.WT, -fs * .7); if (!K.dress(d)) if (!K.isS(r) && up.some(p => p.u.t !== 'gap')) s += v(K.WT, K.UB - K.batT(d), -fs * .7) + v(K.UB - K.batT(d), ty, -fs * .7) + (H - ty > 120 ? v(ty, H, -fs * .7) : '');
   }
   if (o.edit) for (const row of ['low', 'up']) K.lines(d, r, row, o.sel).forEach(q => { const y1 = row === 'up' ? K.UB : 0, y2 = Math.max(...q.h.map(p => row === 'up' || K.isTall(p.u) ? K.topU(d, p.u) : K.WT)); s += pull(q, [q.x, Y(y2)], [q.x, Y(y1)], Math.min(...q.h.map(p => p.w)), o); });
   return s + '</svg>';
@@ -185,6 +186,6 @@ function plinthPlan(d, pl, o) {
   s += P.map(([c, n]) => `<rect x="${c[0] - o.fs * 1.15}" y="${c[1] - o.fs * .66}" width="${o.fs * 2.3}" height="${o.fs * 1.32}" rx="${o.fs * .3}" fill="#fff" stroke="#c8481a" stroke-width="6"/><text x="${c[0]}" y="${c[1] + o.fs * .32}" font-size="${o.fs * .84}" text-anchor="middle" fill="#141414">${n}</text>`).join(''); return plan(d, o).replace(/<\/svg>$/, s + '</svg>');
 }
 const packs = {};                       // decor pictures: a pack is fetched the first time one of its decors is used
-const tex = d => { if (d.fx) return g.Floor.tex(d); if (typeof d.t === 'string') return Promise.resolve(d.t); const p = packs[d.p] || (packs[d.p] = fetch(`tex${d.p}.json?v=e14fc208`).then(r => { if (!r.ok) throw new Error('tex ' + r.status); return r.json(); })); return p.then(j => 'data:image/jpeg;base64,' + j[d.id], e => { delete packs[d.p]; throw e; }); };
+const tex = d => { if (d.fx) return g.Floor.tex(d); if (typeof d.t === 'string') return Promise.resolve(d.t); const p = packs[d.p] || (packs[d.p] = fetch(`tex${d.p}.json?v=7de2f81a`).then(r => { if (!r.ok) throw new Error('tex ' + r.status); return r.json(); })); return p.then(j => 'data:image/jpeg;base64,' + j[d.id], e => { delete packs[d.p]; throw e; }); };
 g.Draw = { mix, room, roomDims, planUnits, triangle, dim, opening, wallShape, ang, PT, tex, elevation, plan, plinthPlan, thumb, icon, esc: E, lum, cm };
 })(window);

@@ -39,6 +39,19 @@ function crownPic(d) { // a slice from the top of a wall unit to the ceiling: th
   if (kind !== 'fil') N.push(`الكورنيش بيتلزق ويتسمّر ${kind === 'cor' ? 'على المدادة' : 'على لوح التقفيل'}، والأركان 45`); const VW = 680, Y = Math.max(yT + 190, kind === 'fil' ? 0 : (kind === 'cof' ? y0 + 80 * q : yT) + 90); N.forEach((z, i) => { o += X(VW - 16, Y + i * 46, `${i + 1}. ${z}`, S * 1.02, 'text-anchor="end"'); });
   return SV([0, 0, VW, Y + (N.length - 1) * 46 + 24], o);
 }
+/* the wide board under a wall unit: a slice from the front, with the door's gap, the strip and the screws */
+const batRows = (d, c) => c.P.map(q => [q.code, `بطنية ${c.th > 18 ? 'طبقتين 18' : '18 مم'} · ${K.nm(d, q.r)}${q.n ? `، ${q.n === 2 ? 'طرفين ظاهرين' : 'طرف ظاهر'}` : ''}`, q.len, Math.round(q.z)]);
+function batPic(d) {
+  const th = K.batT(d), op = K.batOp(d), lt = d.led ? d.bat.led || 'f' : '', q = 1.72, S = 23, x0 = 52, D = 330, yB = 200, T = 18 * q, st = `stroke="${INK}" stroke-width="2.5"`, wood = '#d9c3a5', body = '#e9e5de', X1 = v => x0 + v * q, zb = D + 2 - 24, yb = yB + th * q, note = (n, x, y) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="16" fill="#fff" stroke="${ACC}" stroke-width="3"/>` + X(x, y + 8, n, 22, `text-anchor="middle" font-weight="700" fill="${ACC}"`), N = [], put = (x, y, t) => { N.push(t); o += note(N.length, x, y); };
+  let o = R(x0 - 22, 20, 22, yb + 70, `fill="#d7d6d2" stroke="none"`) + L(x0, 20, x0, yb + 90, `stroke="${INK}" stroke-width="5"`) + R(x0, yB - T, D * q, T, `fill="${body}" ${st}`) + R(X1(D + 2), 40, T, yb - 40, `fill="${wood}" ${st}`) + `<path d="M${X1(D + 2) - 10} 40l10 -10 11 20 11 -20 10 10" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  for (let i = 0; i < th / 18; i++) o += R(x0, yB + i * T, zb * q, T, `fill="${wood}" ${st}`);
+  [85, 200].forEach(v => { o += L(X1(v), yB - T - 8, X1(v), yB + th * q - 12, `stroke="#4b5257" stroke-width="5"`) + L(X1(v) - 9, yB - T - 7, X1(v) + 9, yB - T - 7, `stroke="#4b5257" stroke-width="5"`); });
+  lt.split('').forEach(k => { const a = X1(k === 'f' ? zb - 32 : 27), w = 17.5 * q; o += `<path d="M${a - 24} ${yb + 62}L${a + 5} ${yb + 4}H${a + w - 5}L${a + w + 24} ${yb + 62}Z" fill="#ffe3a8" opacity=".75"/>` + R(a, yb - 8 * q, w, 8 * q, `fill="#fff" ${st}`) + R(a + 5, yb - 5 * q, w - 10, 5 * q - 2, `fill="#ffcf75" stroke="none"`); });
+  o += X(X1(150), yB - T - 26, 'أرضية العلوي', S) + X(X1(D + 24), 92, 'الضلفة', S, 'text-anchor="start"') + X(x0 - 11, 14, 'الحيطة', S * .85) + hd(X1(zb), X1(D + 2), yb + 30, 24, S, ACC) + vd(yB, yb, X1(D + 20) + 26, th, S, ACC);
+  put(X1(D + 11), yB - 46, 'الضلفة نازلة لحد آخر البطنية من تحت'); put(X1(zb + 12), yb + 62, `${op === 'push' ? 'فراغ' : 'المسكة:'} 24 مم بين البطنية وضهر الضلفة`); if (lt) put(X1(lt === 'b' ? 66 : zb - 52), yb + 22, `مجرى ليد 17.5 × 8 من تحت: ${lt === 'f' ? '14.5 مم من حرف البطنية' : lt === 'b' ? '27 مم من الحيطة' : '14.5 مم من الحرف، و27 من الحيطة'}`); put(X1(142), yB - T / 2, `مسمار 4 × 30 من جوه الوحدة، بعيد عن مجرى الليد`);
+  N.push({ grip: 'من غير مقبض، والمفصلة عادية بسوستة', hand: 'المقبض على وش الضلفة', push: 'مفصلة من غير سوستة وصباع TIP-ON' }[op]); if (th > 18) N.push('طبقتين 18 بيتلزقوا ويتشطفوا، وبعدها شريط 42 مم'); N.push('الحرف اللي ورا الضلفة والأطراف الظاهرة عليها شريط');
+  const VW = 740, Y = yb + 142; N.forEach((z, i) => { o += X(VW - 16, Y + i * 42, `${i + 1}. ${z}`, S, 'text-anchor="end"'); }); return SV([0, -12, VW, Y + (N.length - 1) * 42 + 36], o);
+}
 /* ---------- the worktop: pieces, holes, joints ---------- */
 const SLAB = 3000, HOBH = [560, 490], TAP = 35;
 function tops(d) {
@@ -130,6 +143,6 @@ async function site(d, m, dec) {
 const table2 = (x, t, F, H0, rows, y, rh, fs, r) => { H0.forEach(q => t(x, q[0], q[1], y, F(fs - 3), DIM, 'right', q[2])); rows.forEach(v => { x.fillStyle = '#e3e2de'; x.fillRect(r - 1100, y + 11, 1100, 2); y += rh; v.forEach((s, i) => t(x, String(s), H0[i][1], y, F(fs, i ? 400 : 700), 0, 'right', H0[i][2])); }); return y; };
 function wrap(x, t, s, a, y, w, f, lh) { x.font = f; let l = ''; s.split(' ').forEach(q => { const n = l ? l + ' ' + q : q; if (x.measureText(n).width > w && l) { t(x, l, a, y, f); y += lh; l = q; } else l = n; }); if (l) { t(x, l, a, y, f); y += lh; } return y; }
 const jobs = q => [q.gr ? 'مجرى 8 × 10' : '', q.cutout ? 'تفريغ ' + q.cutout : '', q.site ? 'تشطيف' : ''].filter(Boolean).join('، ') || '—';
-const API = { jobs, topBad, tops, topPic, topRows, TOPN, services, servePic, serveRows, SK, steps, stepText, wallBase, stickers, labels, site, crownPic, crownRows, facesIn, facePic, hd, vd, SV, L, R, X };
+const API = { jobs, topBad, tops, topPic, topRows, TOPN, services, servePic, serveRows, SK, steps, stepText, wallBase, stickers, labels, site, crownPic, crownRows, batPic, batRows, facesIn, facePic, hd, vd, SV, L, R, X };
 if (typeof module !== 'undefined') module.exports = API; else g.Works = API;
 })(typeof window !== 'undefined' ? window : globalThis);
