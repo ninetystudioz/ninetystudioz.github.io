@@ -1168,6 +1168,7 @@ And it is first on your list: «You were called about these».
 And one number everywhere: the card, the call and the end-of-day report read the same pass.
 And where to check out: the factory, or the project site.
 Announced ✓ — everyone will see the celebration
+Another advance not handed to him yet, it counts once he has it:
 Another bank (type it in English)
 Another cheque (not recorded)
 Another colour for this line
@@ -2460,6 +2461,7 @@ Each product's stages with dates
 Each product's time in every department until installation.
 Each suggestion comes with its number. «Apply» is recorded and built in a coming update, «Try a month» is measured after 30 days, and «No» will not come back.
 Each system has «rules» that compute any layout (sashes, fixed on any side, tilt, tilt & turn, doors) — a printed catalogue typology wins when it exists.
+Each unit in the designer stands alone
 Each unit sits in the column of the station it is at now. «Done here» finishes all its parts at that station; on a computer you can drag the card to a later column.
 Each working day a task is late
 Each working day a task is still open after its due date
@@ -3696,6 +3698,7 @@ Leave: 24 hours before, and approved
 Leavers' overtime and attendance
 Leaving (I forgot to punch)
 Left + right locking devices for
+Left and still owe
 Left for the factory
 Left for the service factory
 Left his place or a running machine
@@ -4461,6 +4464,7 @@ No route recorded today
 No runner length fits the available depth
 No running projects with items
 No running work orders
+No salary to take it from. The number is after their dues were taken.
 No sample yet. Tap «New sample» — captures from the last week come up and you say right or wrong for each. Your answers do not teach the camera; they only measure.
 No saved location for the destination
 No saved parts for this product yet — enter them once and save (counts per one product).
@@ -4829,6 +4833,8 @@ OK, take it away
 ONE-PIECE BOTTOM / TOP · NO DIAGONAL SEAM
 ORIENTED DOOR / INSIDE FACE
 Odometer from the tracker:
+Of it, never taken by the salary by itself:
+Of it, taken from the weekly pay:
 Of the shift spent cutting
 Of the wrong ones:
 Off for this vehicle
@@ -5091,6 +5097,7 @@ Open the request and answer there
 Open the request for details.
 Open the request from here.
 Open the request to read the reply and answer it there.
+Open the salaries and press «Open the sheet»: what each person owes, what this month takes, and what is left.
 Open the salary payout page
 Open the salary payout page, upload one or more cheque photos, then press «Send to HR».
 Open the settings on the phone itself
@@ -6009,6 +6016,7 @@ Required minimum glass clearance
 Requires frame face≥60 mm; thickness alone does not establish fitting compatibility
 Reset closing-damper clips. Fit M and N; align track/adapter holes, then fix P through the track into Q.
 Reset every rule to the original factory numbers?
+Resize or move a unit: the ones beside it stay as they are.
 Resource owner: ninetystudioz · Expiration: No expiration.
 Responsible: not set yet
 Rest after a night / mission / injury: paid
@@ -7079,6 +7087,7 @@ The advance must be a multiple of
 The advance of this request was already registered — the request is closed as approved
 The advance transfer for
 The advance was stopped — reason:
+The advances sheet is on the salaries page
 The agent sees the product data and files. Ask for a datasheet, a shop drawing, a 3D model or a dimensions review — any change to the product data is shown to you first.
 The aluminium project in 5 cards
 The amount above was typed by the requester — check it against the quote photo.
@@ -7256,6 +7265,7 @@ The day so far
 The day started with no approval — it counts as an absence. Only HR can change it
 The day, your punch and what is next
 The decision was not saved — try again
+The deduction itself did not change; it happens when you approve the month.
 The deduction was removed
 The default — GPT-Live with an Egyptian voice; the heavy work by Astra. «Hold to talk» not on it yet
 The delete request was refused
@@ -8491,6 +8501,7 @@ This month's cost (approx.)
 This month's permission balance (4 h) is used up
 This month’s 10 dollars are used. The brief and the alerts go on, talking comes back next month.
 This month’s payroll is not locked yet — lock it in «Payroll» first
+This month’s salary does not cover the whole deduction
 This note carries no prices.
 This notice is about it — open it and carry on there
 This number belongs to
@@ -9230,6 +9241,7 @@ What is it waiting for?
 What is it? e.g. a veneer piece, the paint colour, a fabric swatch
 What is late in this project?
 What is late today?
+What is left stays open. Fill it from the + on it.
 What is next — current status
 What is stuck, most important first
 What is the problem?
@@ -9442,6 +9454,7 @@ Who is on each vehicle
 Who is riding with you?
 Who is the supplier?
 Who is told: the Project Owner and the two of you.
+Who left and still owes is listed apart, below.
 Who may open and when
 Who may open it
 Who sees this request
@@ -10606,6 +10619,7 @@ learned from a PetroApp bill
 leave under 24 hours refused
 leave, advances or punches
 leaving with no trip in working hours → alert · back → the driver is reminded to close the trip
+left and still owe
 left and were paid, so their days are not in the list
 left for the client
 left in the contract
@@ -11102,6 +11116,7 @@ to correct; then the management approves and it returns to you.
 to finish a day earlier
 to hand it over
 to manufacturing? The aluminium head and the factory manager get a task with the drawings and the cutting list (no prices).
+to open its doors and drawers.
 to receive the cheques
 to review. If the picture is wrong, wait until it comes back and upload the right one.
 to the punched check-out
