@@ -39,8 +39,10 @@ X.MeshStandardMaterial.prototype.onBeforeCompile = function (s, r) {
   s.vertexShader = 'varying vec3 vLW;\n' + s.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvLW = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;'); s.fragmentShader = '#define LTE\nuniform float ltE; varying vec3 vLW;\n' + LIT(l.U.ltD.value.length / 4, l.nl) + s.fragmentShader.replace(at, at + '\n{ vec4 e = lit( vLW, inverseTransformDirection( geometry.normal, viewMatrix ), receiveShadow ? 1.0 : 0.0 ); vis = e.a; visN = 1.0; reflectedLight.directDiffuse += e.rgb * material.diffuseColor; }\n');
 };
 const base = (d, u, v) => { const g = d.z >= 0 ? 1 : -1, a = -1 / (g + d.z), b = d.x * d.y * a; u.set(1 + g * d.x * d.x * a, g * b, -g * d.x); v.set(b, g + d.y * d.y * a, -d.y); };
+/* when a picture drawn with smooth edges is handed over, three.js also hands over its depth and its stencil. Nobody reads them, and on Windows the stencil alone goes through the processor and back: 25 of the 32 milliseconds of a frame on the owner's laptop (2 Jan 2027, «لسع تقيل») */
+function quickBlit(r) { const c = r && r.getContext && r.getContext(); if (!c || c.kxq || !c.blitFramebuffer) return; c.kxq = 1; const f = c.blitFramebuffer.bind(c); c.blitFramebuffer = (a, b, d, e, g1, h, i, j, m, q) => { const z = m & c.COLOR_BUFFER_BIT; if (z) f(a, b, d, e, g1, h, i, j, z, q); }; }
 class Light {
-  constructor(r, scene, cam, o) {
+  constructor(r, scene, cam, o) { quickBlit(r);
     o = o || {}; this.r = r; this.scene = scene; this.cam = cam; this.o = o; this.n = 0; const gl = r.getContext(), w2 = this.s2 = r.capabilities.isWebGL2, hf = w2 && (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')); this.ok = !!hf; gl.getExtension('OES_texture_float_linear');
     r.outputEncoding = X.sRGBEncoding; r.toneMapping = X.NoToneMapping; r.shadowMap.enabled = false; r.physicallyCorrectLights = false; r.__lt = this;
     const T = this.T = o.t || 8, n = T * T; this.px = Math.min(o.px || 512, Math.floor(r.capabilities.maxTextureSize / T)); this.per = o.per || 8; this.stale = 0; this.all = 1; this.i = 0; this.nb = o.nb || .012; this.R = o.rounds || 4; this.rd = 0; this.lv = 0; this.tx = o.tx || .0125; this.lw = o.lw || 2048; this.nl = o.nl || 3; this.mk = 1; this.turn = 0;
