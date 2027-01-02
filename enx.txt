@@ -8008,6 +8008,7 @@ The receipt photo is required
 The receipt tasks are closed but the receipt is not recorded on the order — check with purchasing
 The receiver in the picture (
 The receiver must sign
+The receiving card and the trip page now show the driver and whoever will receive, or received.
 The recording is empty, try again
 The recording is taking too long. The factory internet may be down, or nothing was recorded at that time.
 The recording would not open. Maybe nothing was recorded at that time, or the factory internet is down.
@@ -8089,6 +8090,7 @@ The same crew is not free
 The same drawing is on more than one part:
 The same library model was updated ✓
 The same name exists:
+The same on the receiving part of a purchase and of outside work.
 The same paper is recorded with other numbers
 The same people are elsewhere that day
 The same permission is already there for that day. To change it, cancel it first.
@@ -9565,6 +9567,7 @@ While your stylus draws, you can set your finger to do something else.
 Who brings the material?
 Who came is on top (
 Who did what and when — with a step-by-step walkthrough
+Who drives, and who receives
 Who gets the week's meals
 Who handed them over?
 Who has not answered my reminders?
