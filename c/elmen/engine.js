@@ -576,9 +576,10 @@ function putAlone(d, r, row, u, o, { keep, I, S, want }) { // the open space nea
   u.w = w; still(d, r); setPos(d, r, row, I.concat([{ u, w, x }])); hand(d, r, row); if (u.t === 'cargo') { const G = fits(d, u, r), q = G.find(z => z.id === u.acc) || G[0]; if (q) u.acc = q.id; } hinges(d); if (row === 'low') followUp(d, r, keep); return { id: u.id, w, want };
 }
 function moveAlone(d, f, x) { // along its wall: into open space, and past a neighbour only by changing places with it
-  const { r, row } = f, keep = pos(d, r, 'up'), I = pos(d, r, row), S = segsOf(d, r, row), p = I.find(q => q.u.id === f.u.id), x0 = p.x, O = I.filter(q => q !== p), F = reach(d, r, f.u, S.flatMap(s => gapsOf(inSeg(O, s), s))).filter(g => g[1] - g[0] >= p.w - .5).map(g => { let v = clamp(x, g[0], Math.max(g[0], g[1] - p.w)); if (v - g[0] < 45) v = g[0]; else if (g[1] - v - p.w < 45) v = g[1] - p.w; return [Math.abs(v - x), v]; }).sort((a, b) => a[0] - b[0]);
-  const c = x + p.w / 2, c0 = x0 + p.w / 2, k = Math.sign(c - c0), s = segAt(S, c0), P = inSeg(O, s).filter(q => { const m = q.x + q.w / 2; return k > 0 ? m > c0 && m < c : m < c0 && m > c; });
-  if (P.length && !P.some(q => isCorner(q.u)) && !(F[0] && F[0][0] < p.w / 2)) { if (k > 0) { const e = Math.max(...P.map(q => q.x + q.w)); P.forEach(q => { q.x -= p.w; }); p.x = e - p.w; } else { const e = Math.min(...P.map(q => q.x)); P.forEach(q => { q.x += p.w; }); p.x = e; } }
+  const { r, row } = f, keep = pos(d, r, 'up'), I = pos(d, r, row), S = segsOf(d, r, row), p = I.find(q => q.u.id === f.u.id), x0 = p.x, O = I.filter(q => q !== p), F = reach(d, r, f.u, S.flatMap(s => gapsOf(inSeg(O, s), s))).filter(g => g[1] - g[0] >= p.w - .5).map(g => { const e = Math.max(g[0], g[1] - p.w); let v = clamp(x, g[0], e); const a = v - g[0], b = e - v; if (Math.min(a, b) < 45) v = b < a ? e : g[0]; return [Math.abs(v - x), v]; }).sort((a, b) => a[0] - b[0]);
+  const c0 = x0 + p.w / 2, k = Math.sign(x - x0), s = segAt(S, c0), P = inSeg(O, s).filter(q => { const m = q.x + q.w / 2; return k > 0 ? m > c0 && m < x + p.w : m < c0 && m > x; });   // its front edge is past the middle of the neighbour
+  const e = P.length && (k > 0 ? Math.max(...P.map(q => q.x + q.w)) - p.w : Math.min(...P.map(q => q.x)));
+  if (P.length && !P.some(q => isCorner(q.u)) && !(F[0] && F[0][0] < Math.abs(e - x))) { P.forEach(q => { q.x -= k * p.w; }); p.x = e; }
   else if (F[0]) p.x = F[0][1]; else return false;
   still(d, r); setPos(d, r, row, I); hand(d, r, row); if (row === 'low') followUp(d, r, keep); return true;
 }
