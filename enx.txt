@@ -781,6 +781,7 @@ A question before an early check-out
 A receipt goes into the store once
 A receipt waiting for your check no longer moves to someone else after 24 hours. It stays on your list until you close it.
 A recurring task that opens by itself
+A reminder needs internet — try again shortly
 A reminder on the board
 A request came back to you
 A request for this day is still waiting
@@ -1612,6 +1613,7 @@ Call about this purchase
 Call about this request
 Call about this task
 Call about this work
+Call and remind on anything
 Call in the app
 Call me at each stop.
 Call the fleet manager or pick a PetroApp station.
@@ -1621,6 +1623,7 @@ Call through the system anyway
 Calls and requests will not reach you. Turn on notifications for Ninety — one tap.
 Calls are not available on this device right now
 Calls from the system — they pop up with sound
+Calls go over the internet, and the system records neither sound nor picture.
 Calls of the system in the phone's log
 Calls of the system will show in the phone's log ✓
 Calls show full screen
@@ -2402,6 +2405,7 @@ Drag a coloured arrow or type the number. Shift + drag makes a copy
 Drag a coloured circle or type the angle
 Drag a coloured square or type the size
 Drag it into place in 3D or the plan
+Drag the arrows circle: the unit moves with you, orange marks its place.
 Drag the blue lines or type the size
 Drag the four dots onto the paper corners.
 Drag the two points until the line feels right and try it on the small sheet. Kept for you on this device (an iPad feels different from a tablet).
@@ -3134,6 +3138,7 @@ Hardware complete and working (locks / hinges / rollers)
 Has a password? Use it
 Has not connected yet
 Has not ticked his task yet
+Has the system open now
 Hasn't agreed to the work place
 Hasn't opened the app in 3 days
 Hasn't opened the new version yet
@@ -3143,6 +3148,8 @@ He did not answer in time.
 He does not have it
 He gave it back in cash — into my custody
 He gets a notice to write his answer, then Said agrees. Nothing reaches the salary before that.
+He gets a phone notification that opens what he has to do, and you see whether he opened it.
+He gets a phone notification that opens what he has to do.
 He hands it to
 He has no open rounds
 He is in «Outsiders»: his picture, the times and the cameras he passed.
@@ -3150,6 +3157,7 @@ He is staff, take him off
 He left and cannot confirm in the app. Write how and when he got it — it is saved with your name.
 He still works here — he confirms himself
 He was notified a moment ago — give it a little time
+He was reminded a short while ago — again in
 He will only get a notification — it will not ring like a phone (old or closed app)
 He wrote no answer.
 Head confirmed · no lines — type them and they go into the store
@@ -3591,6 +3599,7 @@ It is open until 7 PM. After that, ask the factory manager to record it.
 It is the profile picture. Someone with no picture keeps the letters.
 It is written for you to read before sending
 It is written on the machine and goes by itself to management to be transferred.
+It is your turn now
 It lists the open projects. Open one to find its place and the people we talk to there.
 It makes no difference now.
 It may be the same request recorded twice. Pay anyway?
@@ -4609,6 +4618,7 @@ Nobody in this department — tick «all departments»
 Nobody in this filter
 Nobody in this period
 Nobody is registered in this department
+Nobody on this can be reminded from here
 Nobody on this order can be called
 Nobody on this purchase can be called
 Nobody on this request can be called
@@ -4700,6 +4710,9 @@ Not on credit — I will transfer
 Not on credit — back to a transfer before delivery
 Not on the cameras
 Not open to your account
+Not open — a call will ring
+Not open — notification only
+Not open, but a call rings
 Not opened — the PC did not answer
 Not paid out to the people yet
 Not paired — try again
@@ -4909,6 +4922,7 @@ On Android: a small notification «Ninety — work hours» shows while it runs.
 On Android: the PDF opens in Chrome, print or send it from there.
 On a concrete base (anchors)
 On a phone: tap the microphone on the keyboard and talk
+On a purchase, a transfer, a request, a task or a trip you find two signs: a phone and a bell.
 On an installation job, check-out entered by request
 On an installation job, checked out at the factory
 On any phone or computer, even on a weak connection.
@@ -5349,6 +5363,7 @@ Parts may turn 90° (no grain direction)
 Parts, joints and checks
 Passed to the next step
 Past the agreed date
+Past the middle of its neighbour, the two change places.
 Paste it from the PetroApp letter
 Paste the App ID and the App Token
 Patchi Park Street now has an expected date, measured on the City Stars branch.
@@ -6994,11 +7009,14 @@ Tap any zone in the drawing to edit it.
 Tap each stage to attach to the project — tap the empty space when done
 Tap for the order details
 Tap for the salary details
+Tap it again to show everyone
 Tap it and add its stages
 Tap it to open the thing itself.
 Tap it: send another trip from there (the nearest first), call him, tell him to wait, or to come back.
 Tap on the model itself
+Tap one to see only its people
 Tap the assistant — type or talk.
+Tap the bell to see whose turn it is now, then «Remind» beside the name.
 Tap the box the arrow goes to
 Tap the box the arrow should go to
 Tap the box the arrow should start from
@@ -7240,6 +7258,7 @@ The camera learns from your choice; the days are split between you and your coll
 The camera must see your real face — try again
 The camera only names people whose face it has. These people attended this week and it does not know them (or rarely does). Tap a name and pick his picture from the ones taken around his check-in — once; after that the camera names him itself.
 The camera or the recorder is offline right now.
+The cameras paused after 5 minutes without a touch — tap to continue
 The cameras started on
 The cameras' link needs a look
 The cancel request closed — the request was edited instead
@@ -7300,6 +7319,7 @@ The computer shows a QR code.
 The computer thinks it is:
 The computer watches these cameras too, but did not recognise him there that day.
 The connection dropped — press the mark to go on
+The connection is weak — try again in a moment
 The connection to the server is down — retrying by itself
 The contract photo is needed
 The conversation was compacted to free context
@@ -7823,6 +7843,7 @@ The photo is not on this device
 The photo is right — send with a reason
 The photo is still loading — try in a second
 The photo is up and the custody is cleared.
+The photo of the invoice is required
 The photo of the offer is needed now
 The photo was not accepted. Try another
 The photo was not saved — try again
@@ -7973,6 +7994,7 @@ The recording would not open. Maybe nothing was recorded at that time, or the fa
 The reference from the screenshot
 The remark changed, refresh the page
 The remark was removed
+The reminder was not sent — try again
 The reminders you sent: who, about what, the last action — and «+» to remind someone in a second
 The render needs the server
 The reply is empty
@@ -8585,6 +8607,7 @@ This one came out different from the ones before — read it again somewhere qui
 This one needs a look — finish it in the window
 This one was cancelled or finished. Refresh the page
 This order becomes “work done at our factory”: no store receipt and no trip. The department head confirms the work is finished with a photo, and that closes the order.
+This order came back with no value
 This order can't take a payment request now
 This order goes back to “work that comes back to us”: the storekeeper receives it and writes what came in, and the department head confirms.
 This order has no items recorded.
@@ -8814,6 +8837,7 @@ Too few or too spread
 Too little data — no suggestion yet
 Too many codes — wait an hour or ask the owner for one
 Too many pieces — split them into more than one plan
+Too many reminders today — better to call him
 Too many requests — try again in a minute
 Too many requests — wait a little and try again.
 Too short or too quiet — bring the phone closer and read it again.
@@ -8910,6 +8934,7 @@ Trying the options on every project…
 Trying to find your location again… a few seconds
 Trying to send now…
 Turn Token ID (Key ID)
+Turn it from below, or pick that view from the menu, to see the LED lines.
 Turn it into a rule that runs by itself
 Turn it on in the AI settings
 Turn light mode on
@@ -9009,6 +9034,7 @@ Unit / deductions / hardware register
 Unit sheet — project copy
 Unit status: engineering/sample review — not manufacturing release
 Units by size → cut list, drilling, machine files
+Units follow your hand, LED lines show
 Unknown Hafele guide edition
 Unknown bifold cup tool
 Unknown bifold screw template
@@ -9100,6 +9126,7 @@ V from outer long edge
 V has two distinct uses: temporary activator positioning, and retained opening-damper mounting. Confirm anti-derailment locking before travel checks. Do not interchange2-door and3-door closing arrangements.
 V1 is the first offer — nothing to go back to
 Validate actual mass, overhead/wall clearance, full travel and spring setting on sample
+Value of the work
 Vehicle + day → the route and the stops
 Vehicle GPS and fleet-alert settings (including «My own notifications: vehicles moving after») are on the Fleet page → Vehicle GPS
 Vehicle codes — who is on what
@@ -9550,6 +9577,7 @@ Who works on it? (crew of
 Whoever installs it opens Terminal on the computer and types this command:
 Whole project / no product
 Whom does the computer know?
+Whose turn it is now
 Whose work was this?
 Why (the requester is told)
 Why did it stop?
@@ -9708,6 +9736,7 @@ Write the fact first
 Write the first comment
 Write the invoice amount
 Write the invoice value
+Write the invoice value so it goes on the factory's account.
 Write the item name first — there are sizes or files with no item name
 Write the job name
 Write the kind, quantity, price and the buyer.
@@ -10585,6 +10614,7 @@ hidden there; what stays (look switch, quick actions, alerts) is one rounded car
 hidden. Alt+U shows them
 high — 5 hinges and a straightener
 higher power in overlapping ranges
+his approval of the value
 his check-in was logged there
 his phone entered a site
 his phone left the factory
@@ -10754,6 +10784,7 @@ min in the shift
 min late on Friday
 min old — the tracker lost its network and is uploading its backlog now; the vehicle is really further ahead
 min — using the server time
+min, or call him
 minutes once — the path may be missing there.
 mm + 2 vertical posts M953 around the fan
 mm above the worktop — at least 500 (550–600 is comfortable)
@@ -10858,6 +10889,8 @@ not in the catalogue
 not in yet today
 not linked to a project
 not marked stainless or galvanised (outdoor)
+not open — notification only
+not open — will ring
 not punched in yet
 not seen for a while
 not sent (see the card)
@@ -11178,6 +11211,7 @@ the transport and factory managers
 the value of the damage
 the vehicle's main driver
 the whole G-code file
+the work is ready to be picked up
 the work is ready. Approve so the owner pays.
 the work started; purchasing and accounts were told
 the yard and vehicle gate
