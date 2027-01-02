@@ -755,6 +755,8 @@ A photo of the finished work + its condition + a short report — this closes th
 A photo of the finished work is needed
 A photo of the material is needed
 A photo of the offer or the message, or a PDF. Whoever reviews sees it beside the price.
+A picture is missing or something is wrong? Send it back to him with the reason.
+A picture of the receipt or invoice is required
 A pin has no note
 A place not on the list
 A place we do not know —
@@ -762,6 +764,7 @@ A place with no location is recorded by the driver when he arrives, and you are 
 A problem in the system?
 A problem in the work received from the service factory —
 A product hangs under a project
+A product that does not fit says why, with a button that fixes the unit.
 A product that is not listed
 A project file (new layer)
 A project is required — you may pick more than one.
@@ -785,6 +788,7 @@ A request is being raised
 A request is waiting for you — advance
 A request of a department with no head comes to you
 A request on this order is waiting for the management
+A request that is still waiting shows whose approval it waits for.
 A request you were typing was not saved (
 A return waits for the factory manager
 A return waits for your approval
@@ -1159,6 +1163,7 @@ An instant alert with your current position, vehicle and trip goes to the owner,
 An item management can change
 An item not on the list
 An opening has no price — set its manual rate first
+An order already being made changes only when you choose to update it.
 An order whose buyer photographed the invoice closes by itself, so there was no receive button.
 An order with no client. What is finished goes into the store, and later contracts are taken from it.
 An outside order can come back to you to correct
@@ -1191,12 +1196,14 @@ Another trip from here —
 Another trip from here: this trip closes where it is and the new one starts from the same place.
 Another trip from there
 Answer ONLY with a JSON array of the same length, each element the translated string.
+Answer to the accounts
 Answer with ONLY one JSON object, no prose:
 Answered — waits for you
 Answers in writing only
 Anti-tip bracket to the wall + tie to the neighbour
 Any call about something shows in the bell
 Any change in quantity or design will require re-pricing the project.
+Any change updates the product's cut list and materials by itself.
 Any edit there is saved on the project's own board. A project with no board yet can be planned from there.
 Any employee can delete his account from the app (an Apple requirement). Sign-in is blocked at once; you can restore it if it was a mistake, or delete it for good now. After 30 days it is deleted for good automatically.
 Any new supplier you make an order with joins your list by himself.
@@ -1405,6 +1412,7 @@ Attendance and requests say “Emergency leave”, not just “Leave”.
 Attendance follow-up with HR
 Attendance follow-up: chat and closing the day
 Attendance loaded in the app starts at
+Attendance now: the permission shows beside the name
 Attendance request: the time was edited
 Attendance requests still open
 Attendance tasks open on the right day, and an outside order opens from its task.
@@ -1455,6 +1463,7 @@ Back to a transfer before delivery
 Back to product design
 Back to purchasing to talk to the supplier
 Back to that version — the current one is kept as an older version
+Back to the accounts
 Back to the factory
 Back to the factory numbers
 Back to the normal picture to spare the factory SIM — touch the picture for the detail again
@@ -1494,6 +1503,7 @@ Battery saving closes the app so calls do not arrive
 Before 18 Oct the delivery was not recorded
 Before I start the model
 Before approving: check the supplier's transfer number. Change it or add it here if it is wrong or missing.
+Before cutting, open the last tab and run the review.
 Before joining / after leaving
 Before linking: in Google Drive, share the folder with this e-mail as Viewer:
 Before moving the project
@@ -1660,6 +1670,9 @@ Capacity per person (open tasks + shots)
 Capacity, gasket retention, actual extrusion cavities and connector screw remain unverified. Trial topology does not override known incompatible Hafele envelopes. Keep glass out during the scrap drilling trial; compare real section and hardware against this proposal.
 Capture your screen or a window
 Captures the camera named:
+Car maintenance now comes to you for review
+Car maintenance waiting for your review
+Car maintenance: did you pay it?
 Car moves with no planned trip
 Carcass dimensions cannot contain panels and clearances
 Carcass thickness outside reviewed detail
@@ -1678,6 +1691,7 @@ Casement/tilt — starts from the M940 rules
 Cash back from a supplier
 Cash back from the supplier
 Cash from a return goes into your custody
+Cash from my custody
 Cash from the custody of
 Cash purchases (site purchases)
 Cash return to the supplier
@@ -1709,7 +1723,6 @@ Change to an outside order
 Change what is needed below. The order changes only after the management approves.
 Change who he is
 Changed after the pack was sent — revision
-Changed since it was saved for the factory
 Changed the advance before approving:
 Changed ✓ — management has the new amount
 Changed ✓ — the driver was told
@@ -1799,6 +1812,7 @@ Choose a supported soft-close runner /
 Choose at least one advance
 Choose at least one department
 Choose from the actual fitting, not leaf hand. Pilot and screw engagement are not released.
+Choose how it was paid
 Choose the contract and write the number
 Choose the custody to send to
 Choose the cutting file
@@ -1863,6 +1877,7 @@ Closed by itself — the action is done
 Closed by itself: the employee's number is the payer's own, so it was handed over
 Closed the task without confirming
 Closed — 10 minutes without a tap
+Closed ✓ — from the PetroApp balance
 Closes only with a photo of the new licence + its expiry date.
 Closes with a photo of the new licence + its expiry date.
 Code identifies the profile; section drawing, corner connector and gasket are required before cutting frame or glass.
@@ -2207,6 +2222,7 @@ Decisions waiting for you
 Declared applicability on cover
 Decline the trip request
 Decor picture size (mm)
+Decor side and corner type: press again and all goes back as it was.
 Deducted from this month
 Deductions and hardware drawing book
 Deductions returned after the month was locked — transferred on their own. Only the owner and Said see this.
@@ -2471,6 +2487,7 @@ Each product's time in every department until installation.
 Each suggestion comes with its number. «Apply» is recorded and built in a coming update, «Try a month» is measured after 30 days, and «No» will not come back.
 Each system has «rules» that compute any layout (sashes, fixed on any side, tilt, tilt & turn, doors) — a printed catalogue typology wins when it exists.
 Each unit in the designer stands alone
+Each unit its own door and handle
 Each unit sits in the column of the station it is at now. «Done here» finishes all its parts at that station; on a computer you can drag the card to a later column.
 Each working day a task is late
 Each working day a task is still open after its due date
@@ -2708,6 +2725,7 @@ Expat allowance paid ahead, day not worked
 Expected finish per order
 Expected time with traffic
 Expenses on the order
+Expenses recorded for the same car around this date:
 Expenses that look entered twice:
 Export Development Bank of Egypt (EBE)
 Export page as PDF
@@ -2927,12 +2945,14 @@ From department pace, no movement, waiting purchases and department load — com
 From it open the measurements or «Cutting list & purchase».
 From punch-in to punch-out the app stays running in the background so calls always ring
 From the PO page ← «Payment difference»: choose a credit on the supplier wallet, or a refund.
+From the PetroApp balance
 From the approved fabrication sizes
 From the brand's latest product (
 From the camera or the phone
 From the car tracker
 From the client BOQ (
 From the custody of
+From the custody of:
 From the cutting plan:
 From the design workbench — product
 From the design workbench. In-store items are issued at production time; missing ones go through the «new item request» cycle.
@@ -3411,6 +3431,7 @@ In charge of quality (put by itself on every «quality check» step)
 In console.cloud.google.com: create a project (or use one) and enable the «Google Drive API».
 In days unless stated. They drive the Smart desk, the reports and the rules.
 In full screen the side bar is hidden and the menu is a copy of it under the NINETY logo (#nffsnav). The group
+In its third tab, add a shelf or a divider, or cut a corner for a pipe.
 In production — any change here alerts the aluminium head and the technical office; the pack updates itself.
 In some minutes it counts
 In stock — being prepared
@@ -3904,6 +3925,7 @@ Main library — owner edits only
 Main Ø5 bore confirmed by Blum Europe.
 Maintenance alerts that are right
 Maintenance requests are for drivers and the fleet manager
+Maintenance sent back by the accounts
 Make a 3D model (GLB) of a
 Make a 3D model (GLB) of the product with the dimensions in the record
 Make a 3D model (GLB) of the product with the sizes in its data
@@ -4687,6 +4709,7 @@ Not possible — fewer people than the step needs
 Not posted to the supplier account
 Not punched in yet
 Not ready to manufacture
+Not recorded again — write where it is
 Not recorded as paid yet.
 Not recorded — try again
 Not recorded — try again.
@@ -5370,6 +5393,7 @@ Permissions → Contents: Read and write.
 Person and comfort sizes
 Person-hours per piece from Start to End less the pauses. Needs at least 5 close samples, and the number only goes to a draft.
 Person-hours recorded on the stages
+PetroApp (from the app)
 PetroApp answers — token style:
 PetroApp is not linked yet — refuels are pulled every hour once you link it.
 PetroApp refused the token:
@@ -5449,6 +5473,7 @@ Pick a project or anything
 Pick a time in the future
 Pick a unit and type its size — every part is recalculated, nothing is stretched.
 Pick a unit in the model to edit it, or change the materials used by every unit here.
+Pick a unit, then its second tab: glass or mirror, handle, hinge.
 Pick advances or pay-batch items — not both
 Pick all the days on the calendar at once, then write the problem once below for all of them — no times, no project.
 Pick at least one answer
@@ -5528,6 +5553,7 @@ Picture (receipt / cash) — optional
 Picture (report / prescription) — optional
 Picture (the cash / weighbridge slip) — optional
 Picture of the cheque / transfer / receipt (front and back for a cheque)
+Picture of the receipt or invoice
 Picture of the supplier's new offer (required)
 Picture of the view
 Picture or file (PDF, AutoCAD, sheet…)
@@ -5595,8 +5621,10 @@ Press the first point. Near a corner it snaps to it
 Press the mark or the microphone to talk
 Press the seat part
 Press the second point
+Press «Correct it», complete what is missing and send it again.
 Press «Done» — after approval the cutting list opens.
 Press «Download the program» — two files: door-bridge.js (with the office key inside) and install-windows.bat. IT puts them in one folder on the office server and runs install-windows.bat as Administrator (needs Node.js 18+). It starts with the server. A new download cancels the old key.
+Press «Review» and choose how it was paid: your custody, the PetroApp balance, or recorded before.
 Press «Suggest a plan»: the AI groups the requests, picks vehicle, driver and time, and writes the messages. You decide.
 Press “Change the plan” or “Keep the date”. The dates of the departments after it move by themselves.
 Press “Issue to a product” and pick the quantity and the product.
@@ -5822,6 +5850,7 @@ Ready to enter now:
 Ready — send to quality
 Ready — waiting for pickup
 Ready-made rules (the twin runs them)
+Real sizes and a wide board
 Rear fixing face datum:21.2 − front lip
 Rear fixing face → nearest glass
 Rear hook Ø6 × 10; exact left/right catches. Runner screws, drawer joints and front fixings remain to be completed.
@@ -5842,6 +5871,7 @@ Rebate is a workshop proposal. Glazing retention, corner tooling and sample appr
 Recalculate from today's prices
 Recalculated and sent to the management ✓
 Receipt or transfer picture
+Receipt picture (optional — the invoice is there)
 Receipt problem — partly accepted
 Receipt signed by the owner
 Receipt uploaded — waiting for accounts
@@ -5904,6 +5934,8 @@ Record your department’s overtime yourself
 Record your missed punch-out of
 Recorded and approved ✓ — get well soon
 Recorded as an expense
+Recorded as an expense of the car
+Recorded as an expense of the car, taken off your custody
 Recorded as matching ✓ — sent to the head
 Recorded by the accounts officer himself — no notice needed
 Recorded from the custody
@@ -6189,7 +6221,6 @@ Save to a task or a work order
 Save to current product only
 Save to the product
 Save unit & review library replacement
-Saved for the factory
 Saved for the factory ✓ — cut list, BOM and route are on the product
 Saved from your custody
 Saved in the draft; something needs fixing before approval
@@ -6403,6 +6434,7 @@ Sent back before by the accounts:
 Sent back to correct
 Sent back to fix
 Sent back to purchasing
+Sent back to the fleet head ✓
 Sent back to the head of department
 Sent for approval again after the edit
 Sent from outside — just log it
@@ -6413,6 +6445,7 @@ Sent there before — it will be updated
 Sent through Brevo (free up to 300 emails a day). The key is kept on the server only and never shown again.
 Sent to Mr Mohamed
 Sent to him again
+Sent to management to confirm and record
 Sent to the camera before 3 Dec — its state was not kept
 Sent to the client
 Sent to the company
@@ -6666,6 +6699,7 @@ Something else? Write it (optional)
 Something failing on several people's screens:
 Something here did not pass quality and the store
 Something is missing / wrong
+Something is missing or wrong
 Something is still missing — see the steps
 Something jumps on the page
 Something new and serious? You get an alert with the message ready, and you press «Send». What you sent or postponed stops coming back in the brain or the morning message.
@@ -7026,6 +7060,7 @@ Technical approval for new items
 Technical approval of the new item
 Technical approval — department head
 Technical-office drafts — approve or return
+Tell Ninety what is wrong: it fixes the unit and keeps a copy for you.
 Tell me it’s done
 Tell me who to start with
 Tell the next department
@@ -7103,6 +7138,7 @@ The account is not activated yet — use “First time? Activate”
 The accounts approval is with
 The accounts on this phone. Tap one to open it — every account opens with its owner's confirmation.
 The accounts pages are side by side in one bar at the top: projects, collections, invoices, expenses, suppliers, balances, summary.
+The accounts review it after you. If they send it back, it shows on your Home.
 The activation code is wrong or expired
 The advance batch is funded
 The advance is saved — it joins its batch as soon as the owner or the HR manager opens the app
@@ -7161,6 +7197,7 @@ The assistant keeps in mind
 The assistant now does things
 The assistant reached today's limit — try tomorrow.
 The assistant's view today
+The balance was recorded when it was transferred — not recorded again
 The bank is not saved for this company — write it and it is kept
 The batch is paid for the rest (
 The batch now waits for your transfer — upload the transfer picture
@@ -7277,6 +7314,8 @@ The custody is missing
 The custody is not settled with the traffic receipts yet — you can still do it from this task after closing.
 The custody request is closed
 The cut and the part already done
+The cut list comes with the next save of the design
+The cut list follows the design
 The cutting files are not made yet
 The cutting files need a check
 The date is in the future
@@ -7308,6 +7347,7 @@ The department's orders with pictures — start · done · photo a step
 The deposit is paid and recorded ✓ — nothing to record again
 The deposit is paid by the owner after the factory manager and accounts approve
 The design changed after release —
+The design changed after this cut list
 The design changed since
 The design is complete — send it for review
 The design workbench now works like a design program
@@ -7540,6 +7580,7 @@ The main look for everyone in this system — content and permissions stay the s
 The main look is now Advanced
 The main look is now Classic
 The maintenance alerts are not right
+The maintenance cost now reaches the accounts
 The maintenance trip is open for the driver
 The making department can request the materials it needs for this order here — it follows the normal materials-request approvals.
 The management approves the fabrication sizes, then the cutting list opens.
@@ -7815,6 +7856,7 @@ The place is not on the list? Write it
 The place is then on the «Places» page and in every request.
 The place of the work cannot be changed now
 The place of the work cannot be changed now — the order is received or waiting for the receipt
+The place written points to PetroApp — check
 The place, the time, the date and your name are written on the pictures by themselves.
 The plan changed since it was approved. The heads follow the old one.
 The plan changed ✓ the delivery date went to the management
@@ -8484,6 +8526,7 @@ This is not a person
 This is not an automatic trip
 This is not here, or was taken back
 This is not the email on your account — use the same one or ask the owner to change it
+This is not with you now — refresh
 This is not your phone (
 This is not your phone — its fingerprint belongs to its owner, so open your payslip with your face or your PIN.
 This is not your phone, so you punch from it with your own face. Your face is not registered yet.
@@ -8702,6 +8745,7 @@ This version was approved and merged into the product.
 This voice note cannot be played on this device
 This voice note was recorded as WebM, which this iPhone cannot play — update iOS or play it on a computer/Android
 This waits for management first
+This was already handled
 This way the cost of each order goes to its own project.
 This work is closed
 This work is done at our factory — the department head confirms it with a photo
@@ -9369,6 +9413,7 @@ When the client's materials reach the store you are told, and you find them on t
 When the department head confirms it is finished, you are told to write the value; then the approvals and the transfer.
 When the factory manager makes the note, you choose the vehicle and the driver.
 When the factory manager stays, you get «Approve the factory manager's overtime».
+When the fleet head writes what a car's maintenance cost, a card shows on top of your Home.
 When the goods arrive (even if the supplier brought them) press «Supply arrived».
 When the goods arrive with a sample, take it and tap «It came back».
 When the goods arrive, open “Purchases” and press “Supply arrived” next to the order.
@@ -9418,6 +9463,7 @@ When you open it, the system waits for all the data.
 When you open the app, your last screen stays still until everything has arrived, then the page appears complete.
 When you receive aluminium you see the bars and the expected weight.
 When you receive it you get a confirmation.
+When you record a car's maintenance, choose «Who paid?» and take a picture of the invoice.
 When you record a supplier's offer: take a photo of the offer or the message, or add a PDF.
 When you save the order, the store and accounts are told by themselves.
 When you see “Played ✓”, it was heard in the factory.
@@ -9468,6 +9514,7 @@ Who gets the week's meals
 Who handed them over?
 Who has not answered my reminders?
 Who has not confirmed yet
+Who has not punched but has a permission shows it: how many hours, and until when.
 Who holds the most open tasks
 Who in the department
 Who is absent today with no request?
@@ -9511,6 +9558,7 @@ Why is this photo right?
 Why move with something missing
 Why? (the accounts see it)
 Why? (the maker sees it)
+Wide board under the wall units: grip behind the door, light front or back.
 Wide-angle main mounting plates: additional wood screw
 Wide-angle main plate: extra wood screw still required
 Width exceeds reviewed track stock
@@ -9723,6 +9771,7 @@ Write what happened to the difference
 Write what has a remark and send it back; the department is told by itself.
 Write what is carried
 Write what is left
+Write what is missing
 Write what is missing in the note
 Write what is needed
 Write what is right (e.g. in 9:00 out 5:00 / approved leave)
@@ -9742,6 +9791,7 @@ Write what you did (needed: nothing changed)
 Write what you want and Codex follows it
 Write when each item was last done: at how many km, or the date. Without it the alert counts from zero and comes out wrong.
 Write when you left
+Write where it is recorded
 Write who handed them over
 Write who he is
 Write who received it
@@ -9864,6 +9914,7 @@ You have a missed punch-out on
 You have a trip running (
 You have a trip running — finish it first
 You have an advance that is not paid yet
+You have no custody registered
 You have no custody registered — ask management
 You have the transfer picture of
 You haven't agreed to «Your location during work hours» yet.
@@ -11016,6 +11067,7 @@ seen by the cameras without punching in
 seen, not checked in
 seen, not checked in: pictures
 sees it in place of «back to the factory» as soon as he is done at
+self petro dup owner back
 send to the system
 sent back after the fix
 sent back by the accounts, now corrected
@@ -11129,6 +11181,7 @@ the yard and vehicle gate
 the yes to pay in cash
 them; an empty tasks card no longer sits over the chat; the chips row fades at its end so it reads as scrollable; the chats list opens
 there is a gap, check it
+things to fix before cutting
 things wait for you
 this browser can't play it
 three quarters of a day
@@ -11276,6 +11329,7 @@ write the sizes on the product
 written before the decision
 written on the trip
 wrong number of people
+wrote it was paid:
 wrote these notes on the presentation link. Apply every number and save the new versions in out/final/ (the attached pictures carry the numbered pins):
 yesterday not checked out
 yesterday's shift ending after midnight
@@ -11434,6 +11488,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 — waiting for your approval
 — when the items arrive tap «I received the items» on the order.
 — write the same name to change its password.
+— write what is missing
 — you can ask for a new one after it is transferred
 — you can transfer it now
 — you could move some.
