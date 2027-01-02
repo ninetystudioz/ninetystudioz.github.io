@@ -1,10 +1,10 @@
 /* Ninety Fabrication — service worker (app shell cache). Data never lives here: it is on the server. */
-const BUILD = '20270102-0949-164a05';
+const BUILD = '20270102-1004-6ba1c9';
 /* v4.17: several Ninety apps share one origin (/ = factory, /studioz/ = office) — each service worker keeps to its own scope and its own cache prefix */
 const SCOPE = new URL(self.registration.scope).pathname;
 const TAG = SCOPE.replace(/^\/|\/$/g, '').replace(/\//g, '-');
 const CACHE = 'nf-shell-' + (TAG ? TAG + '-' : '') + BUILD;
-const SHELL = ["./core.js?v=cd0429d5d1", "./app-base.js?v=142601de05", "./app-lib.js?v=5fedbefd82", "./app.js?v=20270102-0949-164a05", "./index.html", "./config.js", "./manifest.json", "./vendor/supabase.js", "./icons/icon-192.png", "./icons/icon-512.png"];
+const SHELL = ["./core.js?v=cd0429d5d1", "./app-base.js?v=142601de05", "./app-lib.js?v=5fedbefd82", "./app.js?v=20270102-1004-6ba1c9", "./index.html", "./config.js", "./manifest.json", "./vendor/supabase.js", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener('install', e => {
   /* v8.87: a new worker no longer takes over an open app by itself (that was a second reload in front of the person) —
      it waits until the app is closed, or the page asks for it («حدّث» or the app going to the background with an update) */
@@ -146,5 +146,5 @@ self.addEventListener('notificationclick', e => {
   e.notification.close(); try { caches.open('nf-badge').then(c => c.put('count', new Response('0'))); if ('clearAppBadge' in navigator) navigator.clearAppBadge(); } catch (x) { /* ignore */ } let url = (e.notification.data && e.notification.data.url) || './'; if (e.notification.data && e.notification.data.call && (e.action === 'accept' || e.action === 'decline')) url = './#/calls/' + e.notification.data.call + '/' + e.action; url = nfAppUrl(url);
   /* v6.86: iOS rejects WindowClient.navigate() asynchronously (the old try/catch never caught it, so a tapped notification just
      brought the app forward without opening its page) — the page itself now sets the hash from the message; navigate is not used */
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => { for (const c of cs) { if ('focus' in c) { try { c.postMessage({ nfOpen: url }); } catch (x) { /* ignore */ } return c.focus().catch(() => { }); } } return self.clients.openWindow(url); }));
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => { for (const c of cs) { if (/[?&]win=cams\b/.test(c.url || '')) continue; if ('focus' in c) { try { c.postMessage({ nfOpen: url }); } catch (x) { /* ignore */ } return c.focus().catch(() => { }); } } return self.clients.openWindow(url); }));
 });

@@ -86,6 +86,7 @@
 (only the order value changes — payments stay).
 (or tap the empty space to cancel)
 (overtime not approved yet)
+(pointer: fine) and (min-width: 900px)
 (printed in the offer):
 (public.hik_events — Edge hik-hook
 (r.deptId — the one the notification goes to) got the dialog with no approve / reject buttons.
@@ -5102,6 +5103,7 @@ Open tasks with the department
 Open tasks with transport:
 Open that attendance day
 Open the advance batch
+Open the cameras in their own window
 Open the cheque photo
 Open the comment, read it and answer.
 Open the complaint and set the settlement
@@ -7214,6 +7216,7 @@ The board was not saved — try again
 The brain learned from
 The brief comes every day at 8:30, except Friday.
 The browser blocked the window — allow pop-ups
+The browser blocks new windows — allow them for the system and try again
 The browser cannot reach its push service
 The build started — you will get a notification when it is done (about 10–15 minutes)
 The button is not showing now — refresh the page and try again
