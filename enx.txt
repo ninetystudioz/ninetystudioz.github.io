@@ -586,6 +586,7 @@
 : pick the project site or a department
 : simple table or drawn bars */
 : somebody else changed it while you had no network. Open it and check
+: the amount is right —
 : the design is not delivered yet — the workbench files won't show in the review. Deliver it first?
 : the fixed light is too narrow for the fan opening
 : the leaving time is before the arrival. If you left after midnight tick «I left the next day», or fix the time.
@@ -1082,6 +1083,7 @@ Allow the microphone once
 Allow the microphone: Settings → the app → Microphone
 Allowance — week of Saturday
 Already attached to this project
+Already checked or corrected — refresh
 Already due? Mark it due
 Already in the store
 Already in the store — pick instead of coding again:
@@ -1188,6 +1190,7 @@ Another item: write its name
 Another line (another item on the same receipt)
 Another lot coming back from a service factory
 Another paper, I will write it
+Another picture (if the first is wrong)
 Another product is done or waits for you
 Another profile — write it
 Another project / site (type it)
@@ -1391,6 +1394,7 @@ At least one stage
 At month end the sheet books itself: a warning the first time, then a deduction or bonus as a share of the salary. You can decide a line now, and undo any line until the payroll is locked.
 At most 6 attachments per message
 At our factory — no store receipt
+At the end of the day you see who finished, who did not and why. The cars are under them.
 At the factory gate (
 At the factory — waiting for the technical receipt (item by item)
 At the project site today
@@ -2645,6 +2649,7 @@ Every line was deferred or stopped
 Every line was stopped
 Every month HR approves it and it is paid as a salary line. If refused, it is cancelled for good.
 Every month management picks one star from each department.
+Every morning each department's work is suggested from the open projects, with how many are in.
 Every morning it tells you which project is late or at risk — and why.
 Every morning «Today's plan» of your department is on top once planning accepts it.
 Every new external work order reaches you
@@ -3153,6 +3158,7 @@ He gets a phone notification that opens what he has to do.
 He hands it to
 He has no open rounds
 He is in «Outsiders»: his picture, the times and the cameras he passed.
+He is notified to correct the amount or the picture, or to say why it is right.
 He is staff, take him off
 He left and cannot confirm in the app. Write how and when he got it — it is saved with your name.
 He still works here — he confirms himself
@@ -3362,6 +3368,7 @@ If something is left, quality sends it back there with a comment and a photo.
 If something is wrong or broken, use «Receive with notes» as before.
 If something is wrong with your attendance, overtime, a penalty or your pay, tell us here — every step is reviewed and you get the answer.
 If the accounts find a mistake they send it back with the reason, and you get a task.
+If the amount is right he tells you why, and it comes back to you.
 If the answer is not in the system (a material price, a supplier) it searches the web and names the source.
 If the browser asks «Open NinetyPC?», allow it — the PC connects in a few seconds
 If the connection drops while you save, just press again. It will not be repeated.
@@ -3450,6 +3457,7 @@ In the call, say «what is late?», «follow up with Bahaa» or «tell Khaled th
 In the chat press
 In the last 30 days no day had nearby trips that could be combined.
 In the menu you will find “Tonight’s overtime”. Tick who is staying, choose the project and the work, and press “Save and send”.
+In the morning the factory manager sends what your department should do, on one page.
 In the permission request tick «Emergency permission».
 In the side menu «CNC machine»: the cutting queue and the machine right now.
 In the side menu «Face review»: camera pictures of your days.
@@ -3559,6 +3567,7 @@ It delays nobody after it.
 It did not arrive — try again
 It did not get through. Try again or type your question
 It did not open here. Opening it on its own
+It did not open — try again
 It did not open. Try again
 It did not work. Try again
 It does not fit in the car
@@ -4573,6 +4582,7 @@ No trips for this day yet.
 No trips in this period
 No trips recorded in this period
 No trips recorded today.
+No trips recorded yet
 No trips waiting right now
 No unapproved overtime days
 No unknown pictures at the entrance around his check-in in the last 8 days. Try tomorrow after he arrives, or name him on the page with “Name”.
@@ -4618,6 +4628,7 @@ Nobody in this department — tick «all departments»
 Nobody in this filter
 Nobody in this period
 Nobody is registered in this department
+Nobody is written on it — ask directly
 Nobody on this can be reminded from here
 Nobody on this order can be called
 Nobody on this purchase can be called
@@ -4796,6 +4807,7 @@ Notes: pipes, tiles, dropped ceiling, narrow access for the van…
 Nothing approved in the last 30 days.
 Nothing booked — counts are missing
 Nothing changed in the cards themselves or in the punch.
+Nothing changed. Change the amount, add a picture, or choose «The amount is right»
 Nothing changes in attendance or dues until you press «Done». Attendance notes go into the dues request.
 Nothing for this day
 Nothing found in what your account can open.
@@ -6296,6 +6308,7 @@ Say or type the message
 Say what to change in the plan
 Say what you want and it lands on the board
 Say why in two words
+Say why it differs from the picture
 Say why: choose what you need, or write it below
 Say «Make a material request…» and the form opens filled in.
 Scale photo — actual weight
@@ -6453,6 +6466,7 @@ Sent back to fix
 Sent back to purchasing
 Sent back to the fleet head ✓
 Sent back to the head of department
+Sent back ✓ his answer will reach you
 Sent for approval again after the edit
 Sent from outside — just log it
 Sent from the office address; replies come back to you.
@@ -6498,6 +6512,7 @@ Sent — late, so the factory manager approves it first
 Sent — the factory manager approves it first
 Sent — the owner gets it on
 Sent ✓ I remind them every day until they answer
+Sent ✓ every head has his work
 Sent ✓ planning decides the date
 Sent ✓ — check the inbox (and spam)
 Sent ✓ — it opens in Mach3 in a few seconds; the operator starts it
@@ -7172,11 +7187,13 @@ The agent sees the product data and files. Ask for a datasheet, a shop drawing, 
 The aluminium project in 5 cards
 The amount above was typed by the requester — check it against the quote photo.
 The amount changed after the approval — ask again
+The amount differs from the picture? Send it back
 The amount goes into
 The amount goes into your cash custody.
 The amount goes straight into your cash custody.
 The amount in the picture (
 The amount is more than we owe the supplier (
+The amount is right
 The amount is written on the purchase order page.
 The amount leaves your custody now and enters theirs when they press «Received ✓».
 The amount must be up to
@@ -7424,6 +7441,7 @@ The end of the week
 The end time must be after the start
 The engine may search the web (specs, standards, references).
 The engine's reasoning summary shows in the steps.
+The expense sent back to you
 The expense was booked by itself
 The expiry must be after today
 The extension files are missing from this build
@@ -7872,6 +7890,7 @@ The picture is still loading — open the task and attach it there
 The picture is taken by itself when your face is in place
 The picture says the transfer did not go through
 The picture stopped — trying again
+The picture was not uploaded — try again
 The picture you shared to
 The pictures are kept on the camera recorder and on the system's server, and they pass through the camera company's service.
 The place (if not the factory)
@@ -7981,6 +8000,7 @@ The real check-out time (if different)
 The real hardware and decors the factory uses — Codex picks from them, puts the maker's model in the design, drills from the maker's drawing and renders the real decor.
 The real odometer reading (km)
 The real protection is the server deciding what each person can read and change. */
+The reason in two words
 The reason or a note
 The reason the employee will read
 The receipt is made from the employee and the time saved on the server — when someone says «I punched and it did not save», compare the receipt he has.
@@ -8425,6 +8445,7 @@ There is no phone number on your account — ask HR
 There is no «quality» account right now — if you switch it on, stages stop until he has one. Switch on anyway?
 These are not counted in the cost. Save their purchase price on the purchase order and the numbers fix themselves.
 These are not transfers yet: after your approval they go to accounts, then they appear below.
+These are suggestions from the open projects. Tick what should be done today, write the target if you like, and send it.
 These are the assistant's words on the numbers below — the numbers themselves come from the system.
 These are the pages you open most, one tap away. The system orders them from your own use, and only you see them. You can turn them off from «What the system learned».
 These are the pricing sizes — preview only.
@@ -8567,6 +8588,7 @@ This is the summary the management will get — edit it as you like.
 This is the unit copy in the current product. Saving changes only this unit. Library replacement has a separate review action.
 This is what Codex wrote in the workbench and has not gone to the product yet. The checked files are uploaded; the rest stays in the workbench and can be exported later.
 This is your own account
+This is your own expense
 This is yours only — nobody else sees it.
 This item is already in the store
 This item is paid
@@ -8793,6 +8815,7 @@ Tick the ones the department works with.
 Tick what goes in one transfer.
 Tick what to pay
 Tick what to send and change any message. Nothing goes out until you press «Send selected».
+Tick what you want, write the target if you like, and one press sends it to all the heads.
 Tick who should be transferred earlier; the others stay on their day.
 Tick who you transferred to
 Tied as one tender (
@@ -8829,6 +8852,7 @@ Today's brief — start with these
 Today's limit was reached. Try tomorrow
 Today's live minutes are used — going on the usual way
 Today's trips and the state of each
+Today's work was not sent yet
 Told to come back
 Told to wait there
 Tomorrow's trips are requested by 4 PM. A request after 4 PM or for the same day goes to the factory manager first. The head of transport sets the vehicle, driver and time.
@@ -9326,6 +9350,7 @@ What else can he do?
 What exactly happened, and what did you expect?
 What exactly is wrong?
 What follows is an assumption on your device only. Nothing was recorded.
+What for today… (optional)
 What happened to the difference?
 What he said when asked
 What holds the date
@@ -9772,9 +9797,11 @@ Write the reason clearly, such as «I forgot to punch when leaving»
 Write the reason for rejecting
 Write the reason for the emergency leave
 Write the reason for the exception
+Write the reason: whoever holds the custody corrects the amount or the picture.
 Write the remark first
 Write the reply first
 Write the returned quantity of at least one item
+Write the right amount
 Write the right time and a clear reason; the system tells you if it is morning or night.
 Write the rule in your words…
 Write the sizes or a specification on the product first
@@ -11160,6 +11187,7 @@ the accounts & HR manager
 the accounts approval goes to Saeed
 the actual weight was approved
 the actual weight was refused
+the amount differs, the picture is unclear…
 the and for company shop store street wood steel glass
 the approval goes to the management
 the artist and the project lead
@@ -11382,6 +11410,7 @@ zero-weight default size, so a missing size can never blow an icon up again (eve
 «Picture»: photograph the paper or the chat; the assistant reads it and compares it with the system.
 «Remind» opens his task again and sends him a notice.
 «Speak»: your words are written, you read them, then send.
+«Today's work»: all departments and cars on one page
 «Transfer photos» lists every payment with its picture — tap to enlarge.
 «Your shortcuts» on top of the home page, from the pages you open most.
 · about 40 MB a minute of the factory SIM
